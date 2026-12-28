@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="samudra" data-mode="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panduan Kontribusi Nilai Tuton, TMK &amp; UAS UT — RADAMERTA</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts Global (Accent & Angka/Kode) + Font Utama Default -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    id="rm-dynamic-font"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheet Kustom RADAMERTA -->
+  <link rel="stylesheet" href="css/radamerta.css" />
+</head>
+<body id="top" class="rm-body min-h-screen antialiased selection:bg-[var(--rm-primary)] selection:text-[var(--rm-on-primary)]">
+
+  <!-- TOP BAR -->
+  <section id="sec-topbar" class="rm-topbar border-b border-white/10" aria-label="Kontak dan Media Sosial">
+    <div class="rm-container py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-slate-300">
+        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white transition-colors">
+          <svg class="w-3.5 h-3.5 text-[var(--rm-accent)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+          <span class="rm-mono text-[13px]">+62 812-3456-7890</span>
+        </a>
+        <a href="mailto:redaksi@radamerta.id" class="inline-flex items-center gap-1.5 hover:text-white transition-colors">
+          <svg class="w-3.5 h-3.5 text-[var(--rm-accent)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span class="text-[12px]">redaksi@radamerta.id</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <a href="#facebook" aria-label="Facebook RADAMERTA" class="rm-social-icon">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0022 12z"/></svg>
+        </a>
+        <a href="#instagram" aria-label="Instagram RADAMERTA" class="rm-social-icon">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 2A3.75 3.75 0 004 7.75v8.5A3.75 3.75 0 007.75 20h8.5A3.75 3.75 0 0020 16.25v-8.5A3.75 3.75 0 0016.25 4h-8.5zm8.75 1.5a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z"/></svg>
+        </a>
+        <a href="#youtube" aria-label="YouTube RADAMERTA" class="rm-social-icon">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2 31.4 31.4 0 000 12a31.4 31.4 0 00.5 5.8 3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1A31.4 31.4 0 0024 12a31.4 31.4 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        </a>
+        <a href="#tiktok" aria-label="TikTok RADAMERTA" class="rm-social-icon">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V8.7a8.18 8.18 0 004.76 1.52V6.79a4.84 4.84 0 01-1-.1z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HEADER & NAVBAR STICKY -->
+  <header id="sec-header" class="rm-navbar sticky top-0 z-40">
+    <div class="rm-container">
+      <div class="flex items-center justify-between gap-3 py-2.5">
+        <a href="index.html" class="flex items-center gap-2.5 min-w-0 shrink-0 group">
+          <span class="rm-logo-mark shrink-0">
+            <svg class="w-5 h-5 text-[var(--rm-on-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </span>
+          <span class="min-w-0">
+            <span class="rm-h1 block text-base sm:text-lg font-extrabold tracking-tight text-white leading-none">RADAMERTA</span>
+            <span class="block text-[11px] text-slate-300 truncate max-w-[140px] sm:max-w-[220px] mt-1 leading-none">
+              Literasi Digital, CBT &amp; Edukasi
+            </span>
+          </span>
+        </a>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <nav class="hidden lg:flex items-center gap-0.5" aria-label="Navigasi Utama">
+            <a href="index.html" class="rm-nav-link" data-i18n="nav_home">Beranda</a>
+            <a href="index.html#sec-main" class="rm-nav-link is-active" data-i18n="nav_article">Artikel</a>
+
+            <div class="relative rm-dropdown" data-dropdown="profil">
+              <button type="button" class="rm-nav-link inline-flex items-center gap-1" data-dropdown-trigger="profil" aria-expanded="false">
+                <span data-i18n="nav_profile">Profil</span>
+                <svg class="w-3.5 h-3.5 transition-transform duration-200 rm-caret" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="rm-dropdown-menu hidden" data-dropdown-menu="profil">
+                <a href="page.html" class="rm-dropdown-item">Tentang RADAMERTA</a>
+                <a href="index.html#sec-fondasi" class="rm-dropdown-item">Filosofi &amp; 3 Pilar Utama</a>
+                <a href="index.html#sec-teacher" class="rm-dropdown-item">Tim Pengajar &amp; Kontributor</a>
+              </div>
+            </div>
+
+            <div class="relative rm-dropdown" data-dropdown="informasi">
+              <button type="button" class="rm-nav-link inline-flex items-center gap-1" data-dropdown-trigger="informasi" aria-expanded="false">
+                <span data-i18n="nav_info">Informasi</span>
+                <svg class="w-3.5 h-3.5 transition-transform duration-200 rm-caret" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="rm-dropdown-menu hidden" data-dropdown-menu="informasi">
+                <a href="index.html#sec-economy" class="rm-dropdown-item">Lensa Ekonomi</a>
+                <a href="index.html#sec-social" class="rm-dropdown-item">Lensa Sosial</a>
+                <a href="index.html#sec-technology" class="rm-dropdown-item">Literasi &amp; Teknologi</a>
+                <a href="index.html#sec-video" class="rm-dropdown-item">Galeri Kegiatan &amp; Video</a>
+              </div>
+            </div>
+
+            <a href="index.html#sec-banner" class="rm-nav-link" data-i18n="nav_cbt">Simulasi CBT</a>
+          </nav>
+
+          <span class="hidden lg:inline-block w-px h-5 bg-white/15 mx-1" aria-hidden="true"></span>
+
+          <!-- 3 Ikon Utilitas: Preset | Mode | Search -->
+          <div class="flex items-center gap-1 sm:gap-1.5">
+            <button type="button" id="rm-header-preset-btn" class="rm-icon-btn" data-open-drawer="color" title="Preset Tampilan, Font & Bahasa" aria-label="Buka Panel Preset" aria-controls="rm-top-drawer" aria-expanded="false">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+              </svg>
+            </button>
+
+            <button type="button" id="rm-mode-toggle" class="rm-icon-btn" title="Ganti Mode Gelap / Terang" aria-label="Ganti Mode Gelap atau Terang" aria-pressed="false">
+              <svg id="rm-icon-sun" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+              <svg id="rm-icon-moon" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+              </svg>
+            </button>
+
+            <button type="button" id="rm-search-toggle" class="rm-icon-btn" title="Cari Artikel & Simulasi" aria-label="Buka Pencarian" aria-controls="rm-search-bar" aria-expanded="false">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+              </svg>
+            </button>
+
+            <button type="button" id="rm-mobile-toggle" class="rm-icon-btn lg:hidden" title="Menu Navigasi" aria-label="Buka Menu Mobile" aria-controls="rm-mobile-drawer" aria-expanded="false">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="rm-search-bar" class="hidden pb-3 pt-1 border-t border-white/10">
+        <form id="rm-search-form" class="flex items-center gap-2">
+          <div class="relative flex-1">
+            <input type="search" id="rm-search-input" placeholder="Cari simulasi CBT, kalkulator UT/SE2026, atau artikel..." class="rm-search-input w-full rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm focus:outline-none" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+          </div>
+          <button type="submit" class="rm-btn-primary px-4 py-2 rounded-xl text-xs">Cari</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- TOP DROPDOWN DRAWER (TANPA SCROLLBAR) -->
+    <div id="rm-top-drawer" class="rm-top-drawer hidden" role="region" aria-label="Panel Pilihan Bahasa, Font, dan Tampilan">
+      <div class="rm-container py-4">
+        <div class="rm-top-drawer-card rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+            <div class="flex items-center gap-3">
+              <h2 id="rm-drawer-title" class="rm-sub text-sm sm:text-base font-bold text-white">Pilih Tampilan</h2>
+              <div class="flex items-center gap-1 rounded-full p-0.5 bg-white/5 border border-white/10">
+                <button type="button" class="rm-drawer-tab" data-drawer-tab="lang">Bahasa</button>
+                <button type="button" class="rm-drawer-tab" data-drawer-tab="font">Font</button>
+                <button type="button" class="rm-drawer-tab is-active" data-drawer-tab="color">Tampilan</button>
+              </div>
+            </div>
+            <button type="button" id="rm-drawer-close" class="rm-drawer-close-btn" aria-label="Tutup Panel Pilihan">&times;</button>
+          </div>
+          <div id="rm-drawer-default-wrap" class="mt-3"></div>
+          <div id="rm-drawer-grid" class="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-2.5 mt-2.5"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="rm-mobile-drawer" class="hidden lg:hidden border-t border-white/10 rm-mobile-drawer-bg">
+      <div class="rm-container py-3 space-y-1.5">
+        <a href="index.html" class="rm-mobile-link" data-i18n="nav_home">Beranda</a>
+        <a href="index.html#sec-main" class="rm-mobile-link" data-i18n="nav_article">Artikel</a>
+        <a href="page.html" class="rm-mobile-link">Tentang RADAMERTA</a>
+        <a href="index.html#sec-banner" class="rm-mobile-link" data-i18n="nav_cbt">Simulasi CBT</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       KONTEN POSTINGAN ARTIKEL (2 KOLOM: 70% ARTIKEL | 30% SIDEBAR)
+       ========================================================= -->
+  <main class="py-5 sm:py-7">
+    <div class="rm-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- KOLOM KIRI (70% -> ~8.5 col, menggunakan 8 dari 12 kolom + gap proporsional) -->
+        <div class="lg:col-span-8 space-y-6 min-w-0">
+
+          <!-- KARTU ARTIKEL UTAMA -->
+          <article class="rm-glass-card rounded-3xl p-5 sm:p-8">
+            <!-- Header Artikel: Breadcrumb -->
+            <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-[12px] text-slate-400">
+              <a href="index.html" class="hover:text-[var(--rm-tint)] transition-colors">Beranda</a>
+              <span aria-hidden="true">&gt;</span>
+              <a href="index.html#sec-main" class="hover:text-[var(--rm-tint)] transition-colors">Pendidikan</a>
+              <span aria-hidden="true">&gt;</span>
+              <span class="text-[var(--rm-tint)] font-semibold">Mahasiswa</span>
+            </nav>
+
+            <!-- Badge Kategori -->
+            <div class="mt-3.5">
+              <span class="rm-identity-badge">MAHASISWA &bull; AKADEMIK UT</span>
+            </div>
+
+            <!-- Judul Artikel (H1 Maksimal 32px di Desktop) -->
+            <h1 class="rm-h1-locked text-2xl md:text-[32px] font-extrabold text-white mt-3">
+              Panduan Lengkap Menghitung Kontribusi Nilai Tuton, TMK, dan UAS Universitas Terbuka
+            </h1>
+
+            <!-- Baris Info: Penulis, Tanggal, Estimasi Waktu Baca -->
+            <div class="mt-4 pb-5 border-b border-white/10 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-slate-300">
+              <span class="inline-flex items-center gap-1.5 font-semibold text-white">
+                <span class="w-6 h-6 rounded-full bg-[var(--rm-primary)] text-[var(--rm-on-primary)] inline-flex items-center justify-center text-[11px] font-bold">TA</span>
+                Tim Akademik UT
+              </span>
+              <span class="rm-mono-locked text-slate-400">03 Mei 2025</span>
+              <span class="rm-mono-locked text-[var(--rm-tint)]">7 mnt baca</span>
+            </div>
+
+            <!-- Area Isi Artikel (Uji Lengkap 9 Font & Skala Terkunci) -->
+            <div class="rm-prose mt-5">
+              <p class="rm-dropcap">
+                Memahami skema pembobotan nilai akhir merupakan langkah krusial bagi setiap mahasiswa Universitas Terbuka agar dapat menyusun strategi belajar secara terukur. Banyak mahasiswa telah mengikuti seluruh sesi Tutorial Online (Tuton) dengan disiplin, namun masih keliru saat memperkirakan berapa skor minimal Ujian Akhir Semester (UAS) yang dibutuhkan untuk meraih nilai mutu A atau B.
+              </p>
+
+              <h2 id="toc-skema">1. Mengenal Komponen Penilaian Utama</h2>
+              <p>
+                Secara umum, perhitungan nilai akhir mata kuliah non-praktikum menggabungkan kontribusi aktivitas tutorial dengan hasil ujian akhir. Kontribusi tutorial hanya diperhitungkan apabila nilai UAS memenuhi ambang batas kelayakan ujian sesuai pedoman katalog akademik yang berlaku.
+              </p>
+
+              <h3 id="toc-bobot">1.1 Rincian Bobot Tuton, Tuweb, dan TMK</h3>
+              <p>
+                Setiap jalur layanan belajar memiliki persentase kontribusi yang berbeda. Pastikan Anda memeriksa jenis tutorial yang Anda ikuti pada semester berjalan:
+              </p>
+              <ul>
+                <li><strong>Tutorial Online (Tuton):</strong> Memberikan kontribusi hingga <code>30%</code> apabila nilai rata-rata diskusi dan tugas lebih besar daripada nilai UAS.</li>
+                <li><strong>Tutorial Tatap Muka / Webinar (TTM/Tuweb):</strong> Memiliki porsi kontribusi maksimal <code>50%</code> dengan syarat keaktifan dan penyelesaian 3 tugas wajib.</li>
+                <li><strong>Tugas Mata Kuliah (TMK):</strong> Berperan sebagai alternatif kontribusi maksimal <code>20%</code> bagi mahasiswa yang tidak mengikuti Tuton maupun TTM.</li>
+              </ul>
+
+              <blockquote class="rm-quote-box">
+                &ldquo;Perencanaan target nilai sejak minggu pertama tutorial jauh lebih efektif daripada menebak hasil akhir setelah ujian selesai dilaksanakan.&rdquo;
+              </blockquote>
+
+              <h2 id="toc-tabel">2. Tabel Simulasi Perbandingan Kontribusi</h2>
+              <p>
+                Berikut ringkasan perbandingan bobot dan rumus dasar yang digunakan pada perangkat <code>Kalkulator Nilai UAS UT</code> di beranda RADAMERTA:
+              </p>
+
+              <div class="rm-table-wrap">
+                <table class="rm-table">
+                  <thead>
+                    <tr>
+                      <th>Skema Layanan</th>
+                      <th>Bobot Tutorial</th>
+                      <th>Bobot UAS</th>
+                      <th>Syarat Aktivasi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Tutorial Online (Tuton)</td>
+                      <td class="rm-mono-locked">30%</td>
+                      <td class="rm-mono-locked">70%</td>
+                      <td>Skor UAS &ge; 30%</td>
+                    </tr>
+                    <tr>
+                      <td>Tuweb / TTM</td>
+                      <td class="rm-mono-locked">50%</td>
+                      <td class="rm-mono-locked">50%</td>
+                      <td>Kehadiran &amp; Tugas Lengkap</td>
+                    </tr>
+                    <tr>
+                      <td>Tugas Mata Kuliah (TMK)</td>
+                      <td class="rm-mono-locked">20%</td>
+                      <td class="rm-mono-locked">80%</td>
+                      <td>Skor UAS &ge; 30%</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3 id="toc-langkah">2.1 Langkah Praktis Mengamankan Nilai Mutu</h3>
+              <ol>
+                <li>Selesaikan seluruh sesi diskusi dan tiga tugas utama tepat waktu sebelum batas penutupan mingguan.</li>
+                <li>Gunakan rumus proyeksi <code>NA = (0.30 &times; Tuton) + (0.70 &times; UAS)</code> untuk melihat jarak menuju rentang nilai <code>80.00</code>.</li>
+                <li>Latih pemahaman modul melalui soal latihan mandiri agar skor UAS melampaui ambang batas kontribusi.</li>
+              </ol>
+
+              <div class="rm-callout">
+                <h4 class="!mt-0">Catatan Penting Redaksi</h4>
+                <p class="!mb-0 text-[14px]">
+                  Apabila skor UAS berada di bawah batas minimal <code>30%</code> dari jumlah soal benar, sistem penilaian tidak mengaktifkan kontribusi Tuton atau TMK sehingga nilai akhir mengikuti nilai murni UAS.
+                </p>
+              </div>
+            </div>
+
+            <!-- BAGIAN BAWAH ARTIKEL: TAG & TOMBOL SALIN/BAGIKAN -->
+            <div class="mt-7 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-semibold text-slate-400 mr-1">Tag:</span>
+                <a href="index.html#sec-main" class="rm-tag-pill">#UniversitasTerbuka</a>
+                <a href="index.html#sec-main" class="rm-tag-pill">#KalkulatorUAS</a>
+                <a href="index.html#sec-main" class="rm-tag-pill">#Mahasiswa</a>
+                <a href="index.html#sec-main" class="rm-tag-pill">#PanduanTuton</a>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="rm-copy-link-btn" class="rm-tag-pill cursor-pointer">
+                  Salin Tautan
+                </button>
+                <a href="#share-wa" class="rm-btn-primary px-3.5 py-1.5 rounded-full text-[12px]">
+                  Bagikan
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ARTIKEL TERKAIT (3 KOLOM) -->
+          <section class="rm-glass-card rounded-3xl p-5 sm:p-7" aria-label="Artikel Terkait">
+            <h2 class="rm-sub text-lg font-bold text-white pb-3 border-b border-white/10">
+              Artikel Terkait
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mt-4">
+              <article class="rm-study-card">
+                <div>
+                  <span class="rm-subtopic-badge">Mahasiswa</span>
+                  <h3 class="rm-sub text-base font-bold text-white mt-2 leading-snug line-clamp-2">
+                    <a href="post.html" class="hover:text-[var(--rm-tint)] transition-colors">Teknik Mengolah Data Survei untuk Persiapan Skripsi</a>
+                  </h3>
+                  <p class="rm-card-summary text-slate-300 mt-1.5 line-clamp-2">
+                    Panduan ringkas membaca mean, median, dan simpangan baku tanpa bias pencacahan.
+                  </p>
+                </div>
+                <span class="rm-mono-locked text-slate-400 mt-3 block">01 Mei 2025</span>
+              </article>
+
+              <article class="rm-study-card">
+                <div>
+                  <span class="rm-subtopic-badge">Simulasi CBT</span>
+                  <h3 class="rm-sub text-base font-bold text-white mt-2 leading-snug line-clamp-2">
+                    <a href="post.html" class="hover:text-[var(--rm-tint)] transition-colors">Strategi Cepat Menguasai Deret Angka CAT</a>
+                  </h3>
+                  <p class="rm-card-summary text-slate-300 mt-1.5 line-clamp-2">
+                    Pola umum barisan aritmetika bertingkat dan trik eliminasi jawaban tercepat.
+                  </p>
+                </div>
+                <span class="rm-mono-locked text-slate-400 mt-3 block">09 Mei 2025</span>
+              </article>
+
+              <article class="rm-study-card">
+                <div>
+                  <span class="rm-subtopic-badge">Lensa Ekonomi</span>
+                  <h3 class="rm-sub text-base font-bold text-white mt-2 leading-snug line-clamp-2">
+                    <a href="post.html" class="hover:text-[var(--rm-tint)] transition-colors">Mengenal Kode KBLI 5 Digit Menjelang SE2026</a>
+                  </h3>
+                  <p class="rm-card-summary text-slate-300 mt-1.5 line-clamp-2">
+                    Cara mencocokkan deskripsi kegiatan usaha mikro dan perdagangan daring.
+                  </p>
+                </div>
+                <span class="rm-mono-locked text-slate-400 mt-3 block">11 Mei 2025</span>
+              </article>
+            </div>
+          </section>
+
+          <!-- KOMENTAR PEMBACA -->
+          <section class="rm-glass-card rounded-3xl p-5 sm:p-7" aria-label="Komentar Pembaca">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+              <h2 class="rm-sub text-lg font-bold text-white">Komentar Pembaca</h2>
+              <span class="rm-feed-count-badge rm-mono-locked">2 Komentar</span>
+            </div>
+
+            <div class="space-y-3 mt-4">
+              <article class="rm-comment-card">
+                <p class="rm-accent-locked text-slate-200">
+                  &ldquo;Penjelasan syarat batas 30% skor UAS sangat meluruskan kesalahpahaman saya selama ini. Terima kasih atas tabel perbandingannya.&rdquo;
+                </p>
+                <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center gap-2.5">
+                  <span class="rm-comment-avatar">AP</span>
+                  <div>
+                    <strong class="block text-xs font-bold text-white">Andini Pratiwi</strong>
+                    <span class="block text-[11px] text-[var(--rm-tint)]">Mahasiswa UT</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="rm-comment-card">
+                <p class="rm-accent-locked text-slate-200">
+                  &ldquo;Sangat rapi jika dipadukan dengan font Aksesibilitas untuk membaca panduan rumus di ponsel.&rdquo;
+                </p>
+                <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center gap-2.5">
+                  <span class="rm-comment-avatar">FN</span>
+                  <div>
+                    <strong class="block text-xs font-bold text-white">Fauzan Nugraha</strong>
+                    <span class="block text-[11px] text-[var(--rm-tint)]">Mahasiswa Manajemen</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- KOLOM KANAN (30% -> 4 KOLOM: SIDEBAR RINGKAS TOC & DIREKTORI KANAL) -->
+        <aside class="lg:col-span-4 space-y-5 lg:sticky lg:top-20">
+
+          <!-- Daftar Isi / Table of Contents (TOC) -->
+          <div class="rm-glass-card rounded-3xl p-5 sm:p-6">
+            <h2 class="rm-sub text-base font-bold text-white pb-3 border-b border-white/10">
+              Daftar Isi Artikel
+            </h2>
+            <nav aria-label="Daftar Isi" class="mt-3 space-y-1">
+              <a href="#toc-skema" class="rm-toc-link">1. Mengenal Komponen Penilaian Utama</a>
+              <a href="#toc-bobot" class="rm-toc-link pl-5">1.1 Rincian Bobot Tuton, Tuweb, dan TMK</a>
+              <a href="#toc-tabel" class="rm-toc-link">2. Tabel Simulasi Perbandingan Kontribusi</a>
+              <a href="#toc-langkah" class="rm-toc-link pl-5">2.1 Langkah Praktis Mengamankan Nilai Mutu</a>
+            </nav>
+          </div>
+
+          <!-- Direktori Kanal Ringkas -->
+          <div class="rm-glass-card rounded-3xl p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+              <h2 class="rm-sub text-base font-bold text-white">Direktori Kanal</h2>
+              <span class="rm-mono-locked text-[var(--rm-tint)]">7 Jenjang</span>
+            </div>
+            <div class="mt-3 space-y-1.5">
+              <a href="index.html#sec-main" class="rm-channel-btn"><span>Pendidikan</span><span class="rm-channel-count">12</span></a>
+              <a href="index.html#sec-main" class="rm-channel-btn"><span>Sekolah Dasar</span><span class="rm-channel-count">2</span></a>
+              <a href="index.html#sec-main" class="rm-channel-btn"><span>Menengah Pertama</span><span class="rm-channel-count">2</span></a>
+              <a href="index.html#sec-main" class="rm-channel-btn"><span>Menengah Atas</span><span class="rm-channel-count">2</span></a>
+              <a href="index.html#sec-main" class="rm-channel-btn"><span>Menengah Kejuruan</span><span class="rm-channel-count">2</span></a>
+              <a href="index.html#sec-main" class="rm-channel-btn is-active"><span>Mahasiswa</span><span class="rm-channel-count">2</span></a>
+              <a href="index.html#sec-main" class="rm-channel-btn"><span>Tenaga Pendidik</span><span class="rm-channel-count">2</span></a>
+            </div>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER 3 KOLOM -->
+  <footer id="sec-footer" class="bg-slate-950 border-t border-white/10 mt-8" aria-label="Footer RADAMERTA">
+    <div class="rm-container py-10 sm:py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+        <div>
+          <a href="index.html" class="inline-flex items-center gap-2.5">
+            <span class="rm-logo-mark shrink-0">
+              <svg class="w-5 h-5 text-[var(--rm-on-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </span>
+            <span class="rm-h1 text-lg font-extrabold tracking-tight text-white">RADAMERTA</span>
+          </a>
+          <p class="mt-3.5 text-sm text-slate-400 leading-relaxed">
+            Portal blog pendidikan, simulasi tes CBT CAT, dan artikel kajian umum untuk mendukung kemandirian belajar.
+          </p>
+          <div class="mt-4 flex flex-wrap items-center gap-2">
+            <span class="rm-footer-badge">Eduzaid Layout</span>
+            <span class="rm-footer-badge">Responsif 360px+</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="rm-mono-locked font-semibold uppercase tracking-widest text-slate-300">INFORMASI SITUS</h3>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 mt-4 text-sm">
+            <div class="space-y-2.5">
+              <a href="page.html" class="rm-footer-link">Tentang RADAMERTA</a>
+              <a href="index.html#sec-main" class="rm-footer-link">Ruang Pelajar</a>
+              <a href="page.html" class="rm-footer-link">Pedoman Redaksi</a>
+            </div>
+            <div class="space-y-2.5">
+              <a href="index.html#sec-main" class="rm-footer-link">Indeks Artikel</a>
+              <a href="index.html#sec-main" class="rm-footer-link">Ruang Mahasiswa</a>
+              <a href="page.html" class="rm-footer-link">Kebijakan Privasi</a>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="rm-mono-locked font-semibold uppercase tracking-widest text-slate-300">ALAMAT KAMI &amp; MEDIA SOSIAL</h3>
+          <div class="mt-4 space-y-2 text-sm text-slate-400">
+            <p class="leading-relaxed">Jl. Literasi Akademik No. 26, Ruang Kolaborasi Digital, Indonesia</p>
+            <p>Email: <a href="mailto:redaksi@radamerta.id" class="text-[var(--rm-tint)] hover:text-white transition-colors font-medium">redaksi@radamerta.id</a></p>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center gap-2">
+            <a href="#youtube" class="rm-footer-social-pill">YouTube</a>
+            <a href="#instagram" class="rm-footer-social-pill">Instagram</a>
+            <a href="#telegram" class="rm-footer-social-pill">Telegram</a>
+            <a href="#rss" class="rm-footer-social-pill">RSS</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-9 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+        <p>&copy; 2026 RADAMERTA &mdash; All Rights Reserved</p>
+        <button type="button" id="rm-back-to-top" class="rm-back-top-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold">
+          <span>Kembali ke Atas</span><span aria-hidden="true">&uarr;</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NAVFLOAT BAWAH -->
+  <nav id="rm-navfloat" class="rm-navfloat" aria-label="Navigasi Cepat dan Pengaturan Tampilan">
+    <a href="index.html" class="rm-navfloat-btn" title="Beranda">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+      <span class="hidden sm:inline">Beranda</span>
+    </a>
+    <a href="index.html#sec-main" class="rm-navfloat-btn" title="Kanal Edukasi">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+      <span class="hidden sm:inline">Kanal</span>
+    </a>
+    <span class="w-px h-5 bg-white/15 mx-0.5" aria-hidden="true"></span>
+    <button type="button" class="rm-navfloat-btn" data-open-drawer="lang" title="Pilih Bahasa" aria-label="Pilih Bahasa">
+      <span class="text-[11px] font-bold leading-none">文A</span>
+      <span class="hidden sm:inline">Bahasa</span>
+    </button>
+    <button type="button" class="rm-navfloat-btn" data-open-drawer="font" title="Pilih Font" aria-label="Pilih Font">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7V4h16v3M9 20h6M12 4v16" /></svg>
+      <span class="hidden sm:inline">Font</span>
+    </button>
+    <button type="button" class="rm-navfloat-btn" data-open-drawer="color" title="Pilih Tampilan Warna" aria-label="Pilih Tampilan Warna">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" /></svg>
+      <span class="hidden sm:inline">Tampilan</span>
+    </button>
+  </nav>
+
+  <script src="js/radamerta.js"></script>
+  <script>
+    (function () {
+      const copyBtn = document.getElementById("rm-copy-link-btn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(window.location.href).catch(() => {});
+          }
+          const original = copyBtn.textContent;
+          copyBtn.textContent = "Tautan Disalin!";
+          setTimeout(() => {
+            copyBtn.textContent = original;
+          }, 1800);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
