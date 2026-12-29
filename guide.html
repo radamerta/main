@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="samudra" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kamus Kode, Class &amp; Atribut RADAMERTA V1.1</title>
+  <meta name="description" content="Tabel referensi lengkap seluruh tag HTML, class CSS, dan atribut data-* untuk menulis artikel, halaman, seri, kuis, dan konfigurasi tema RADAMERTA." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#1D4ED8" />
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("rm_theme_color");
+        var m = localStorage.getItem("rm_color_mode");
+        var h = (window.location.hash || "").toLowerCase();
+        if (t) document.documentElement.setAttribute("data-theme", t);
+        if (m === "dark" || m === "light") document.documentElement.setAttribute("data-mode", m);
+        if (/#!(clean|app)(\/|$)/.test(h)) {
+          document.documentElement.classList.add("rm-hide-header", "rm-hide-footer");
+          if (/#!app(\/|$)/.test(h)) document.documentElement.classList.add("rm-app-navfloat-mode");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link id="rm-dynamic-font" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/radamerta.css" />
+</head>
+<body id="top" class="rm-body min-h-screen antialiased selection:bg-[var(--rm-primary)] selection:text-[var(--rm-on-primary)]">
+
+  <section id="sec-preloader" class="rm-preloader" aria-label="Memuat Kamus Kode">
+    <div class="rm-preloader-inner">
+      <div class="rm-preloader-logo" aria-hidden="true">
+        <svg class="w-8 h-8 text-[var(--rm-on-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+      </div>
+      <span class="rm-h1 block text-lg font-extrabold tracking-widest text-white mt-3">RADAMERTA</span>
+      <div class="rm-preloader-bar mt-3"><span class="rm-preloader-progress"></span></div>
+      <span id="rm-license-status" class="rm-mono-locked text-slate-300 mt-2 block">Memverifikasi Lisensi Blog...</span>
+    </div>
+  </section>
+
+  <div id="sec-custom-top" class="hidden" aria-hidden="true" data-default-theme="samudra" data-default-font="main" data-default-lang="id" data-default-mode="light" data-preloader="fast">
+    <div id="rm-upload-image-slot" data-hero-bg-url="" data-logo-url=""></div>
+    <div id="rm-license-slot" data-blog-id="RDM-2026-001" data-license-key=""></div>
+  </div>
+
+  <!-- Header Ringkas -->
+  <div id="rm-hero-header-shell" class="rm-hero-header-shell relative" style="background: linear-gradient(135deg, var(--rm-primary) 0%, color-mix(in srgb, var(--rm-accent) 45%, var(--rm-secondary)) 100%);">
+    <header id="sec-header" class="rm-navbar relative z-40 border-b border-white/20">
+      <div class="rm-container">
+        <div class="flex items-center justify-between gap-3 py-3">
+          <a href="index.html" class="flex items-center gap-2.5 min-w-0 shrink-0">
+            <img id="rm-site-logo" src="" alt="Logo RADAMERTA" width="36" height="36" decoding="async" class="rm-site-logo shrink-0" />
+            <span class="rm-h1 block text-base sm:text-xl font-extrabold tracking-tight text-white leading-none whitespace-nowrap">RADAMERTA</span>
+          </a>
+          <div class="flex items-center gap-2 shrink-0">
+            <nav class="hidden lg:flex items-center gap-0.5">
+              <a href="index.html" class="rm-nav-link">Beranda</a>
+              <a href="panduan.html" class="rm-nav-link">Panduan Visual</a>
+              <a href="panduan-kode.html" class="rm-nav-link is-active">Kamus Kode</a>
+            </nav>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="rm-header-preset-btn" class="rm-icon-btn" data-open-drawer="all" title="Preset" aria-label="Buka Panel Preset" aria-controls="rm-top-drawer" aria-expanded="false"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" /></svg></button>
+              <button type="button" id="rm-mode-toggle" class="rm-icon-btn" title="Ganti Mode Terang / Gelap" aria-label="Ganti Mode Terang atau Gelap" aria-pressed="true"><svg id="rm-icon-sun" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg><svg id="rm-icon-moon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="rm-top-drawer" class="rm-top-drawer hidden" role="region" aria-label="Panel Preset">
+        <div class="rm-container py-3">
+          <div class="rm-top-drawer-card rm-thin-scroll rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-current/10 rm-preset-header-divider">
+              <h2 class="rm-sub text-sm sm:text-base font-bold">Preset</h2>
+              <button type="button" id="rm-drawer-close" class="rm-drawer-close-btn" aria-label="Tutup Panel Preset"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></button>
+            </div>
+            <div id="rm-preset-stacked-list" class="mt-3 space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main id="rm-main-content">
+    <section class="rm-b1-headline py-8 sm:py-11">
+      <div class="rm-hero-tech-pattern" aria-hidden="true"></div>
+      <div class="rm-b1-headline-orb" aria-hidden="true"></div>
+      <div class="rm-container relative z-10">
+        <nav class="rm-b1-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Beranda</a><span aria-hidden="true">/</span>
+          <a href="panduan.html">Panduan</a><span aria-hidden="true">/</span>
+          <span class="text-white/95 font-medium">Kamus Kode &amp; Atribut</span>
+        </nav>
+        <h1 class="rm-b1-title rm-h1-locked text-2xl sm:text-3xl font-extrabold text-white mt-3">
+          Kamus Lengkap Kode, Class &amp; Atribut RADAMERTA V1.1
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-white/85 max-w-3xl">
+          Referensi praktis seluruh tag HTML, class CSS, dan atribut <code>data-*</code> untuk menulis post, page, seri, kuis, serta konfigurasi tema. Tampil tanpa horizontal bar maupun vertical bar di desktop maupun mobile.
+        </p>
+      </div>
+    </section>
+
+    <section class="py-8 sm:py-10">
+      <div class="rm-container">
+        <div class="rm-ref-wrap">
+          <table class="rm-ref-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Kode</th>
+                <th>Fungsi</th>
+                <th>Contoh Pemakaian</th>
+                <th>Keterangan / Aturan</th>
+              </tr>
+            </thead>
+            <tbody id="rm-ref-tbody">
+              <!-- KATEGORI A: STRUKTUR ARTIKEL & TIPOGRAFI DASAR -->
+              <tr class="rm-ref-cat-row"><td colspan="5">A. Struktur Artikel &amp; Tipografi Dasar (Post &amp; Page)</td></tr>
+              <tr>
+                <td class="rm-ref-no">1</td>
+                <td class="rm-ref-code"><code>&lt;article class="rm-prose"&gt;</code></td>
+                <td class="rm-ref-func">Wadah utama isi artikel/halaman</td>
+                <td class="rm-ref-example"><code>&lt;article id="rm-b1-article-body" class="rm-prose"&gt;...&lt;/article&gt;</code></td>
+                <td class="rm-ref-note">Otomatis dipasang tema XML; wajib ada untuk Dropcap, TOC &amp; gaya tipografi.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">2</td>
+                <td class="rm-ref-code"><code>&lt;p&gt;</code></td>
+                <td class="rm-ref-func">Paragraf teks isi artikel</td>
+                <td class="rm-ref-example"><code>&lt;p&gt;Paragraf pembuka artikel.&lt;/p&gt;</code></td>
+                <td class="rm-ref-note">Paragraf pertama otomatis menjadi Dropcap &amp; diikuti TOC bila aktif.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">3</td>
+                <td class="rm-ref-code"><code>.rm-dropcap</code></td>
+                <td class="rm-ref-func">Huruf besar awal paragraf</td>
+                <td class="rm-ref-example"><code>&lt;p class="rm-dropcap"&gt;Awal...&lt;/p&gt;</code></td>
+                <td class="rm-ref-note">Otomatis aktif di paragraf ke-1; matikan per URL dengan hash <code>#!nodropcap</code>.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">4</td>
+                <td class="rm-ref-code"><code>&lt;h1&gt;</code></td>
+                <td class="rm-ref-func">Judul utama halaman</td>
+                <td class="rm-ref-example"><code>&lt;h1 class="rm-b1-title"&gt;Judul&lt;/h1&gt;</code></td>
+                <td class="rm-ref-note">Wajib hanya 1 buah per halaman untuk SEO; jangan dipakai di dalam isi artikel.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">5</td>
+                <td class="rm-ref-code"><code>&lt;h2&gt;</code></td>
+                <td class="rm-ref-func">Sub bab utama artikel</td>
+                <td class="rm-ref-example"><code>&lt;h2&gt;1. Konsep Dasar&lt;/h2&gt;</code></td>
+                <td class="rm-ref-note">Otomatis masuk level utama Accordion TOC dan diberi garis bawah.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">6</td>
+                <td class="rm-ref-code"><code>&lt;h3&gt;</code></td>
+                <td class="rm-ref-func">Sub topik di bawah H2</td>
+                <td class="rm-ref-example"><code>&lt;h3&gt;a. Rincian Materi&lt;/h3&gt;</code></td>
+                <td class="rm-ref-note">Otomatis masuk ke TOC dengan indentasi menjorok ke dalam.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">7</td>
+                <td class="rm-ref-code"><code>&lt;h4&gt;–&lt;h6&gt;</code></td>
+                <td class="rm-ref-func">Sub judul kecil / keterangan</td>
+                <td class="rm-ref-example"><code>&lt;h4&gt;Poin Tambahan&lt;/h4&gt;</code></td>
+                <td class="rm-ref-note">Tidak masuk ke TOC agar daftar isi tetap ringkas dan bersih.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">8</td>
+                <td class="rm-ref-code"><code>&lt;strong&gt;</code></td>
+                <td class="rm-ref-func">Teks tebal (bold)</td>
+                <td class="rm-ref-example"><code>&lt;strong&gt;Penting&lt;/strong&gt;</code></td>
+                <td class="rm-ref-note">Gunakan untuk kata kunci utama, bukan seluruh paragraf.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">9</td>
+                <td class="rm-ref-code"><code>&lt;em&gt;</code></td>
+                <td class="rm-ref-func">Teks miring (italic)</td>
+                <td class="rm-ref-example"><code>&lt;em&gt;engagement&lt;/em&gt;</code></td>
+                <td class="rm-ref-note">Gunakan untuk istilah asing, judul buku, atau penekanan halus.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">10</td>
+                <td class="rm-ref-code"><code>&lt;u&gt;</code> / <code>&lt;del&gt;</code></td>
+                <td class="rm-ref-func">Garis bawah / teks dicoret</td>
+                <td class="rm-ref-example"><code>&lt;del&gt;Rp99.000&lt;/del&gt;</code></td>
+                <td class="rm-ref-note"><code>&lt;del&gt;</code> cocok untuk harga coret atau koreksi informasi lama.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">11</td>
+                <td class="rm-ref-code"><code>.rm-pg-mark</code></td>
+                <td class="rm-ref-func">Highlight / stabilo teks</td>
+                <td class="rm-ref-example"><code>&lt;mark class="rm-pg-mark"&gt;Kunci&lt;/mark&gt;</code></td>
+                <td class="rm-ref-note">Warna stabilo otomatis mengikuti aksen tema aktif.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">12</td>
+                <td class="rm-ref-code"><code>&lt;code&gt;</code></td>
+                <td class="rm-ref-func">Kode / istilah teknis inline</td>
+                <td class="rm-ref-example"><code>&lt;code&gt;data-value="yes"&lt;/code&gt;</code></td>
+                <td class="rm-ref-note">Otomatis memakai font monospace &amp; dilindungi dari Google Translate.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">13</td>
+                <td class="rm-ref-code"><code>.rm-pg-kbd</code></td>
+                <td class="rm-ref-func">Tampilan tombol keyboard</td>
+                <td class="rm-ref-example"><code>&lt;kbd class="rm-pg-kbd"&gt;Ctrl&lt;/kbd&gt;</code></td>
+                <td class="rm-ref-note">Cocok untuk tutorial aplikasi, Excel, maupun pintasan komputer.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">14</td>
+                <td class="rm-ref-code"><code>&lt;blockquote&gt;</code></td>
+                <td class="rm-ref-func">Kutipan / quotes aksen</td>
+                <td class="rm-ref-example"><code>&lt;blockquote&gt;“Kutipan...”&lt;/blockquote&gt;</code></td>
+                <td class="rm-ref-note">Otomatis memakai font aksen miring &amp; garis aksen kiri tema aktif.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">15</td>
+                <td class="rm-ref-code"><code>&lt;ul&gt;</code> / <code>&lt;ol&gt;</code></td>
+                <td class="rm-ref-func">Daftar poin / daftar bernomor</td>
+                <td class="rm-ref-example"><code>&lt;ul&gt;&lt;li&gt;Item 1&lt;/li&gt;&lt;/ul&gt;</code></td>
+                <td class="rm-ref-note">Warna bullet/angka otomatis mengikuti <code>--rm-accent</code> tema.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">16</td>
+                <td class="rm-ref-code"><code>.rm-accent-locked</code></td>
+                <td class="rm-ref-func">Teks font aksen miring (tagline)</td>
+                <td class="rm-ref-example"><code>&lt;p class="rm-accent-locked"&gt;Slogan&lt;/p&gt;</code></td>
+                <td class="rm-ref-note">Mengikuti pilihan font aksen pada 9 preset font.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">17</td>
+                <td class="rm-ref-code"><code>.rm-mono-locked</code></td>
+                <td class="rm-ref-func">Font monospace ukuran terkunci</td>
+                <td class="rm-ref-example"><code>&lt;span class="rm-mono-locked"&gt;12 Mei&lt;/span&gt;</code></td>
+                <td class="rm-ref-note">Ideal untuk tanggal, angka statistik, harga, nomor, dan durasi.</td>
+              </tr>
+
+              <!-- KATEGORI B: MEDIA (GAMBAR, SLIDER & YOUTUBE) -->
+              <tr class="rm-ref-cat-row"><td colspan="5">B. Media: Gambar, Slider Gambar &amp; Embed YouTube</td></tr>
+              <tr>
+                <td class="rm-ref-no">18</td>
+                <td class="rm-ref-code"><code>loading="lazy" decoding="async"</code></td>
+                <td class="rm-ref-func">Optimasi kecepatan muat gambar</td>
+                <td class="rm-ref-example"><code>&lt;img src="..." width="800" height="450" loading="lazy" decoding="async" alt="..."&gt;</code></td>
+                <td class="rm-ref-note">Wajib pada gambar bawah layar; sertakan <code>width</code> &amp; <code>height</code> agar anti-CLS.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">19</td>
+                <td class="rm-ref-code"><code>data-pg-slider</code></td>
+                <td class="rm-ref-func">Mengaktifkan slider gambar artikel</td>
+                <td class="rm-ref-example"><code>&lt;div class="rm-pg-slider" data-pg-slider&gt;...&lt;/div&gt;</code></td>
+                <td class="rm-ref-note">Wajib berisi <code>.rm-pg-slider-track</code>, <code>.rm-pg-slide</code>, dan tombol <code>.is-prev/.is-next</code>.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">20</td>
+                <td class="rm-ref-code"><code>.rm-pg-yt</code></td>
+                <td class="rm-ref-func">Wadah embed YouTube 16:9</td>
+                <td class="rm-ref-example"><code>&lt;div class="rm-pg-yt"&gt;&lt;iframe src="https://www.youtube.com/embed/ID"&gt;&lt;/iframe&gt;&lt;/div&gt;</code></td>
+                <td class="rm-ref-note">Otomatis responsif rasio 16:9 di semua ukuran layar.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">21</td>
+                <td class="rm-ref-code"><code>yt</code> (JSON Galeri)</td>
+                <td class="rm-ref-func">Kode/URL singkat YT di Galeri</td>
+                <td class="rm-ref-example"><code>"yt": "M7lc1UVf-VE"</code> atau <code>youtu.be/...</code></td>
+                <td class="rm-ref-note">Otomatis mengambil thumbnail YT &amp; mengaktifkan Mini Player draggable.</td>
+              </tr>
+
+              <!-- KATEGORI C: OUTLINE, BUTTON, ACCORDION, RADIO & SHOW/HIDE -->
+              <tr class="rm-ref-cat-row"><td colspan="5">C. Outline Berwarna, Tombol, Accordion, Radio &amp; Show/Hide Kode</td></tr>
+              <tr>
+                <td class="rm-ref-no">22</td>
+                <td class="rm-ref-code"><code>.rm-callout</code></td>
+                <td class="rm-ref-func">Kotak catatan bertema aktif</td>
+                <td class="rm-ref-example"><code>&lt;div class="rm-callout"&gt;Catatan...&lt;/div&gt;</code></td>
+                <td class="rm-ref-note">Warna latar &amp; border selalu mengikuti <code>--rm-primary</code> &amp; <code>--rm-accent</code>.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">23</td>
+                <td class="rm-ref-code"><code>.rm-pg-outline</code></td>
+                <td class="rm-ref-func">Kotak outline warna-warni</td>
+                <td class="rm-ref-example"><code>&lt;div class="rm-pg-outline is-green"&gt;...&lt;/div&gt;</code></td>
+                <td class="rm-ref-note">Varian warna: <code>is-theme</code>, <code>is-blue</code>, <code>is-green</code>, <code>is-amber</code>, <code>is-rose</code>, <code>is-purple</code>.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">24</td>
+                <td class="rm-ref-code"><code>.rm-pg-btn</code></td>
+                <td class="rm-ref-func">Tombol umum / berikon</td>
+                <td class="rm-ref-example"><code>&lt;a class="rm-pg-btn is-grad is-pill"&gt;Klik&lt;/a&gt;</code></td>
+                <td class="rm-ref-note">Varian: <code>is-solid</code>, <code>is-grad</code>, <code>is-outline</code>, <code>is-soft</code>, <code>is-pill</code>.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">25</td>
+                <td class="rm-ref-code"><code>.rm-btn-primary</code></td>
+                <td class="rm-ref-func">Tombol CTA utama tema</td>
+                <td class="rm-ref-example"><code>&lt;a class="rm-btn-primary px-5 py-2 rounded-full"&gt;Mulai&lt;/a&gt;</code></td>
+                <td class="rm-ref-note">Otomatis memakai gradasi tema &amp; teks putih aman di Light/Dark Mode.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">26</td>
+                <td class="rm-ref-code"><code>.rm-pg-acc</code></td>
+                <td class="rm-ref-func">Accordion lipat (FAQ/materi)</td>
+                <td class="rm-ref-example"><code>&lt;details class="rm-pg-acc"&gt;&lt;summary&gt;Judul&lt;/summary&gt;&lt;div class="rm-pg-acc-body"&gt;Isi&lt;/div&gt;&lt;/details&gt;</code></td>
+                <td class="rm-ref-note">Murni HTML5 tanpa JS tambahan; tertutup default, klik untuk membuka.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">27</td>
+                <td class="rm-ref-code"><code>.rm-pg-option</code></td>
+                <td class="rm-ref-func">Opsi radio button / checkbox</td>
+                <td class="rm-ref-example"><code>&lt;label class="rm-pg-option"&gt;&lt;input type="radio" name="q1"&gt;&lt;span&gt;A&lt;/span&gt;&lt;/label&gt;</code></td>
+                <td class="rm-ref-note">Warna titik centang otomatis mengikuti <code>--rm-primary</code> tema aktif.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">28</td>
+                <td class="rm-ref-code"><code>.rm-b1-tag-btn</code></td>
+                <td class="rm-ref-func">Label/tagar warna bervariasi</td>
+                <td class="rm-ref-example"><code>&lt;span class="rm-b1-tag-btn rm-b1-tag-v2"&gt;#IPA&lt;/span&gt;</code></td>
+                <td class="rm-ref-note">Varian <code>v1</code>–<code>v6</code>; hover otomatis berubah menjadi gradasi tema aktif.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">29</td>
+                <td class="rm-ref-code"><code>data-pg-toggle</code> / <code>data-pg-copy</code></td>
+                <td class="rm-ref-func">Tombol Show/Hide &amp; Salin Kode</td>
+                <td class="rm-ref-example"><code>&lt;button data-pg-toggle&gt;Show&lt;/button&gt;</code></td>
+                <td class="rm-ref-note">Harus berada di dalam <code>.rm-pg-item</code> bersama <code>.rm-pg-preview</code> &amp; <code>.rm-pg-code</code>.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">30</td>
+                <td class="rm-ref-code"><code>notranslate</code></td>
+                <td class="rm-ref-func">Cegah Google Translate mengubah teks</td>
+                <td class="rm-ref-example"><code>&lt;span class="notranslate" translate="no"&gt;RADAMERTA&lt;/span&gt;</code></td>
+                <td class="rm-ref-note">Otomatis dipasang JS pada merek, <code>code</code>, angka statistik, dan kode lisensi.</td>
+              </tr>
+
+              <!-- KATEGORI D: TABEL, SCROLL X/Y, SERIES POST, KUIS & BLOG1 -->
+              <tr class="rm-ref-cat-row"><td colspan="5">D. Tabel, Scroll X/Y, Series Post, Kuis &amp; Blog1</td></tr>
+              <tr>
+                <td class="rm-ref-no">31</td>
+                <td class="rm-ref-code"><code>.rm-table-wrap</code> + <code>.rm-table</code></td>
+                <td class="rm-ref-func">Tabel standar bertema aktif</td>
+                <td class="rm-ref-example"><code>&lt;div class="rm-table-wrap"&gt;&lt;table class="rm-table"&gt;...&lt;/table&gt;&lt;/div&gt;</code></td>
+                <td class="rm-ref-note">Header tabel otomatis memakai <code>--rm-primary</code>; default bisa scroll horizontal jika kolom sangat lebar.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">32</td>
+                <td class="rm-ref-code"><code>.rm-table-responsive</code> + <code>data-label</code></td>
+                <td class="rm-ref-func">Tabel responsif tanpa horizontal bar</td>
+                <td class="rm-ref-example"><code>&lt;td data-label="Nama"&gt;Andini&lt;/td&gt;</code></td>
+                <td class="rm-ref-note">Di mobile (&lt; 768px) setiap baris berubah jadi kartu label–nilai. Wajib isi <code>data-label</code> pada tiap <code>&lt;td&gt;</code>.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">33</td>
+                <td class="rm-ref-code"><code>.rm-pg-status</code></td>
+                <td class="rm-ref-func">Badge status tabel nilai/guru</td>
+                <td class="rm-ref-example"><code>&lt;span class="rm-pg-status is-pass"&gt;Lulus&lt;/span&gt;</code></td>
+                <td class="rm-ref-note">Varian warna: <code>is-pass</code> (hijau), <code>is-mid</code> (kuning), <code>is-low</code> (merah).</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">34</td>
+                <td class="rm-ref-code"><code>.rm-scroll-x</code></td>
+                <td class="rm-ref-func">Kotak teks dengan horizontal bar</td>
+                <td class="rm-ref-example"><code>&lt;div class="rm-scroll-x"&gt;Rumus panjang...&lt;/div&gt;</code></td>
+                <td class="rm-ref-note">Hanya gunakan jika teks/rumus memang sengaja satu baris memanjang.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">35</td>
+                <td class="rm-ref-code"><code>.rm-scroll-y</code></td>
+                <td class="rm-ref-func">Kotak teks dengan vertical bar</td>
+                <td class="rm-ref-example"><code>&lt;div class="rm-scroll-y"&gt;Catatan panjang...&lt;/div&gt;</code></td>
+                <td class="rm-ref-note">Tinggi maksimal <code>11rem</code> dengan warna scrollbar mengikuti aksen tema aktif.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">36</td>
+                <td class="rm-ref-code"><code>data-series-current</code> &amp; <code>data-series-total</code></td>
+                <td class="rm-ref-func">Menghitung persentase progres seri</td>
+                <td class="rm-ref-example"><code>&lt;div data-series-current="2" data-series-total="5"&gt;</code></td>
+                <td class="rm-ref-note">Gunakan hanya pada pembungkus kotak Peta Seri di template <code>series.html</code>.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">37</td>
+                <td class="rm-ref-code"><code>data-series-label</code></td>
+                <td class="rm-ref-func">Menampilkan teks progres seri</td>
+                <td class="rm-ref-example"><code>&lt;span data-series-label&gt;Bab 2 / 5&lt;/span&gt;</code></td>
+                <td class="rm-ref-note">Otomatis diisi JS menjadi format <code>Bab X / Y (Z%)</code>.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">38</td>
+                <td class="rm-ref-code"><code>data-series-fill</code></td>
+                <td class="rm-ref-func">Batang animasi progress bar seri</td>
+                <td class="rm-ref-example"><code>&lt;div data-series-fill style="width:0%"&gt;&lt;/div&gt;</code></td>
+                <td class="rm-ref-note">Harus berada di dalam elemen <code>data-series-current</code> agar teranimasi otomatis.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">39</td>
+                <td class="rm-ref-code"><code>data-quiz-q</code> &amp; <code>data-quiz-ans</code></td>
+                <td class="rm-ref-func">Penanda soal &amp; kunci jawaban kuis</td>
+                <td class="rm-ref-example"><code>&lt;div data-quiz-q="0" data-quiz-ans="2"&gt;</code></td>
+                <td class="rm-ref-note">Nilai indeks mulai dari <code>0</code> (A=0, B=1, C=2, D=3) khusus template <code>quiz.html</code>.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">40</td>
+                <td class="rm-ref-code"><code>data-b1-label</code></td>
+                <td class="rm-ref-func">Penanda label untuk Related Posts</td>
+                <td class="rm-ref-example"><code>&lt;a data-b1-label="Bisnis"&gt;#Bisnis&lt;/a&gt;</code></td>
+                <td class="rm-ref-note">Dibaca JS untuk mencocokkan 3 Postingan Terkait berdasarkan label artikel.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">41</td>
+                <td class="rm-ref-code"><code>data-b1-share</code></td>
+                <td class="rm-ref-func">Link otomatis tombol berbagi</td>
+                <td class="rm-ref-example"><code>&lt;a data-b1-share="wa"&gt;...&lt;/a&gt;</code></td>
+                <td class="rm-ref-note">Nilai valid: <code>wa</code>, <code>threads</code>, <code>fb</code>, <code>tg</code>, <code>x</code>.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">42</td>
+                <td class="rm-ref-code"><code>data-b1-block</code></td>
+                <td class="rm-ref-func">Penanda blok agar bisa di-ON/OFF-kan</td>
+                <td class="rm-ref-example"><code>&lt;div data-b1-block="comments"&gt;</code></td>
+                <td class="rm-ref-note">Nilai: <code>labels</code>, <code>share</code>, <code>save-pdf</code>, <code>related</code>, <code>pager</code>, <code>comments</code>.</td>
+              </tr>
+
+              <!-- KATEGORI E: KONFIGURASI GLOBAL, SAKLAR #rm-theme-config & HASH URL -->
+              <tr class="rm-ref-cat-row"><td colspan="5">E. Konfigurasi Global, Saklar Tema ("yes" | "no") &amp; Penanda URL/Hash</td></tr>
+              <tr>
+                <td class="rm-ref-no">43</td>
+                <td class="rm-ref-code"><code>data-default-theme</code> / <code>font</code> / <code>lang</code> / <code>mode</code></td>
+                <td class="rm-ref-func">Pengaturan awal blog</td>
+                <td class="rm-ref-example"><code>data-default-theme="samudra" data-default-mode="light"</code></td>
+                <td class="rm-ref-note">Ditaruh pada <code>#sec-custom-top</code>; berlaku bila pengunjung belum memilih preset sendiri.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">44</td>
+                <td class="rm-ref-code"><code>data-preloader</code></td>
+                <td class="rm-ref-func">Kecepatan layar preloader awal</td>
+                <td class="rm-ref-example"><code>data-preloader="fast"</code></td>
+                <td class="rm-ref-note">Pilihan: <code>fast</code> (tercepat untuk SEO), <code>smooth</code> (jeda 350ms), atau <code>off</code>.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">45</td>
+                <td class="rm-ref-code"><code>#rm-upload-image-slot</code></td>
+                <td class="rm-ref-func">URL logo &amp; background hero</td>
+                <td class="rm-ref-example"><code>data-logo-url="https://.../logo.png"</code></td>
+                <td class="rm-ref-note">Jika kosong, otomatis memakai SVG dummy di Header, Identitas, dan Footer.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">46</td>
+                <td class="rm-ref-code"><code>#rm-license-slot</code></td>
+                <td class="rm-ref-func">Kode lisensi resmi (1 Blog ID)</td>
+                <td class="rm-ref-example"><code>data-blog-id="..." data-license-key="RDM-..."</code></td>
+                <td class="rm-ref-note">Bila kosong/tidak cocok, tema memberi masa uji coba 2 menit lalu mengunci layar.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">47</td>
+                <td class="rm-ref-code"><code>#rm-blog-feed-slot</code></td>
+                <td class="rm-ref-func">Sumber feed artikel Blogspot</td>
+                <td class="rm-ref-example"><code>data-feed-source="auto" data-feed-url=""</code></td>
+                <td class="rm-ref-note"><code>auto</code> = feed asli di Blogger &amp; data sampel di lokal; isi URL untuk uji via JSONP.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">48</td>
+                <td class="rm-ref-code"><code>#rm-adsense-slot</code></td>
+                <td class="rm-ref-func">Saklar global iklan AdSense</td>
+                <td class="rm-ref-example"><code>data-ad-enabled="false" data-ad-preview="false"</code></td>
+                <td class="rm-ref-note">Isi <code>data-ad-client="ca-pub-..."</code> saat tayang; otomatis anti-gap bila nonaktif.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">49</td>
+                <td class="rm-ref-code"><code>showTopbar</code> / <code>showNavfloat</code> / <code>showMobileMenuBtn</code></td>
+                <td class="rm-ref-func">Tampil/sembunyi Topbar, Navfloat, Menu Mobile</td>
+                <td class="rm-ref-example"><code>&lt;div data-cfg="showTopbar" data-value="no"&gt;</code></td>
+                <td class="rm-ref-note">Ditaruh di dalam <code>#rm-theme-config</code>; nilai hanya <code>"yes"</code> atau <code>"no"</code>.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">50</td>
+                <td class="rm-ref-code"><code>showPresetBtn</code> / <code>showModeBtn</code> / <code>showSearchBtn</code></td>
+                <td class="rm-ref-func">Kontrol 3 ikon utilitas kanan atas</td>
+                <td class="rm-ref-example"><code>&lt;div data-cfg="showPresetBtn" data-value="no"&gt;</code></td>
+                <td class="rm-ref-note">Bisa dikunci dari Tata Letak Blogger tanpa mengedit HTML header.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">51</td>
+                <td class="rm-ref-code"><code>hideHeaderOn</code> / <code>hideFooterOn</code></td>
+                <td class="rm-ref-func">Sembunyikan header/footer halaman khusus</td>
+                <td class="rm-ref-example"><code>data-value="yes" data-targets="#!clean, /p/cbt.html"</code></td>
+                <td class="rm-ref-note">Cocok untuk halaman aplikasi, kuis penuh, atau landing page bebas distraksi.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">52</td>
+                <td class="rm-ref-code"><code>appNavfloatOn</code></td>
+                <td class="rm-ref-func">Mode Navfloat khusus aplikasi</td>
+                <td class="rm-ref-example"><code>data-value="yes" data-targets="#!app"</code></td>
+                <td class="rm-ref-note">Desktop: Navfloat hanya muncul di paling bawah scroll; mobile tetap statis.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">53</td>
+                <td class="rm-ref-code"><code>autoToc</code> + <code>data-open</code></td>
+                <td class="rm-ref-func">Saklar daftar isi otomatis</td>
+                <td class="rm-ref-example"><code>data-cfg="autoToc" data-value="yes" data-open="no"</code></td>
+                <td class="rm-ref-note"><code>data-open="no"</code> membuat TOC tertutup awal; ubah ke <code>"yes"</code> untuk terbuka awal.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">54</td>
+                <td class="rm-ref-code"><code>showDropcap</code> / <code>protectArticleCopy</code></td>
+                <td class="rm-ref-func">Dropcap &amp; proteksi anti-copy teks</td>
+                <td class="rm-ref-example"><code>data-cfg="protectArticleCopy" data-value="yes"</code></td>
+                <td class="rm-ref-note">Jika aktif, blok/salin &amp; klik kanan pada <code>#rm-b1-article-body</code> dicegah.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">55</td>
+                <td class="rm-ref-code"><code>data-targets</code> &amp; <code>data-exclude</code></td>
+                <td class="rm-ref-func">Filter URL/Hash untuk semua saklar</td>
+                <td class="rm-ref-example"><code>data-targets="*" data-exclude="#!notoc"</code></td>
+                <td class="rm-ref-note"><code>*</code> = semua halaman. Pisahkan beberapa URL/hash dengan tanda koma (<code>,</code>).</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">56</td>
+                <td class="rm-ref-code"><code>#!clean</code> / <code>#!app</code> / <code>#!notoc</code> / <code>#!nodropcap</code></td>
+                <td class="rm-ref-func">Penanda cepat langsung di akhir URL</td>
+                <td class="rm-ref-example"><code>post.html#!notoc</code> atau <code>page.html#!clean</code></td>
+                <td class="rm-ref-note">Bekerja real-time lewat <code>hashchange</code>; khusus <code>#!clean</code>/<code>#!app</code> bebas FOUC.</td>
+              </tr>
+
+              <!-- KATEGORI F: PENANDA TATA LETAK BLOGGER & INJEKSI JSON WIDGET -->
+              <tr class="rm-ref-cat-row"><td colspan="5">F. Penanda Tata Letak Blogger &amp; Injeksi JSON Widget</td></tr>
+              <tr>
+                <td class="rm-ref-no">57</td>
+                <td class="rm-ref-code"><code>data-b-section</code> &amp; <code>data-showaddelement</code></td>
+                <td class="rm-ref-func">Penanda section XML &amp; anti-gap</td>
+                <td class="rm-ref-example"><code>data-b-section="teacher" data-showaddelement="yes"</code></td>
+                <td class="rm-ref-note">Jika bernilai <code>"no"</code> atau kosong, CSS otomatis menghapus jarak kosongnya.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">58</td>
+                <td class="rm-ref-code"><code>data-b-widget</code> &amp; <code>data-showwidget</code></td>
+                <td class="rm-ref-func">Penanda widget XML &amp; saklar tampil</td>
+                <td class="rm-ref-example"><code>data-b-widget="header-logo" data-showwidget="yes"</code></td>
+                <td class="rm-ref-note">Akan dikonversi menjadi tag <code>&lt;b:widget&gt;</code> saat tahap XML final.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">59</td>
+                <td class="rm-ref-code"><code>data-b-core</code></td>
+                <td class="rm-ref-func">Menandai fitur inti tema terkunci</td>
+                <td class="rm-ref-example"><code>data-b-core="header-tools"</code></td>
+                <td class="rm-ref-note">Elemen ini bukan widget bebas hapus agar fungsi inti tema tetap aman.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">60</td>
+                <td class="rm-ref-code"><code>#rm-hero-slides-json</code> &amp; <code>#rm-channels-json</code></td>
+                <td class="rm-ref-func">Override data Hero &amp; daftar Kanal</td>
+                <td class="rm-ref-example"><code>&lt;script type="application/json" id="rm-hero-slides-json"&gt;[...]&lt;/script&gt;</code></td>
+                <td class="rm-ref-note">Opsional dari Tata Letak Blogger; bila kosong otomatis pakai data default JS.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">61</td>
+                <td class="rm-ref-code"><code>#rm-teachers-json</code> &amp; <code>#rm-partners-json</code></td>
+                <td class="rm-ref-func">Override data Pengajar &amp; Mitra</td>
+                <td class="rm-ref-example"><code>&lt;script type="application/json" id="rm-partners-json"&gt;[...]&lt;/script&gt;</code></td>
+                <td class="rm-ref-note">Mendukung URL gambar kustom (<code>photo</code> / <code>image</code>) pada setiap kartu.</td>
+              </tr>
+              <tr>
+                <td class="rm-ref-no">62</td>
+                <td class="rm-ref-code"><code>#rm-studies-json</code>, <code>#rm-gallery-json</code>, <code>#rm-comments-json</code></td>
+                <td class="rm-ref-func">Override Kajian, Galeri &amp; Komentar</td>
+                <td class="rm-ref-example"><code>&lt;script type="application/json" id="rm-gallery-json"&gt;[...]&lt;/script&gt;</code></td>
+                <td class="rm-ref-note">Pada Galeri, masukkan field <code>"yt"</code> berisi kode 11 karakter YT atau URL singkat.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="sec-footer" class="rm-footer-themed relative overflow-hidden">
+    <div class="rm-hero-tech-pattern" aria-hidden="true"></div>
+    <div class="rm-container relative z-10 py-6 text-center text-xs text-white/85"><p>&copy; 2026 RADAMERTA &mdash; All Rights Reserved</p></div>
+  </footer>
+
+  <script src="js/radamerta.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,598 @@
+/* ==========================================================================
+   [RADAMERTA V1.1 — ASISTEN AI RADAR & AMERTA]
+   Diadaptasi dari assisten.css lama: mendukung 9 tema, 9 font & [data-mode="dark"]
+   ========================================================================== */
+@keyframes rdmMascotStep {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-2px) rotate(-4deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(-2px) rotate(4deg); }
+}
+
+@keyframes rdmBellRing {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  10%, 30% { transform: rotate(18deg) scale(1.12); }
+  20%, 40% { transform: rotate(-18deg) scale(1.12); }
+  50% { transform: rotate(10deg) scale(1.06); }
+  60% { transform: rotate(-10deg) scale(1.06); }
+  70% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes rdmAuraSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rdmAvatarBreathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+@keyframes rdmBoxPopIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 1. Gaya Maskot pada Tombol Tengah #rm-navfloat (#rm-nf-ai-btn) Tanpa Menghapus Ring Progress */
+#rm-nf-ai-btn.rdm-mascot-ready .rm-ai-core {
+  overflow: hidden;
+  padding: 2px;
+}
+
+#rm-nf-ai-btn.rdm-mascot-ready .rm-ai-core > svg {
+  display: none !important;
+}
+
+#rm-nf-ai-btn #rdmNavMascot {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  animation: rdmMascotStep 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 2. Auto-Hide Navfloat & BTT Saat Chatbox AI Terbuka */
+body.rdm-ai-active #rm-navfloat,
+body.rdm-ai-active #rm-btt-float {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* 3. Kotak Chat Utama (Pojok Kanan Bawah, Resizable di Desktop) */
+#rdmAiBox {
+  display: none;
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  left: auto;
+  top: auto;
+  z-index: 2147483000;
+  width: 380px;
+  height: 530px;
+  min-width: 285px;
+  min-height: 350px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 28px);
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 20px 48px rgba(2, 6, 23, 0.34);
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  flex-direction: column;
+  overflow: hidden;
+  font-family: var(--font-body);
+  color: #1e293b;
+}
+
+@media (min-width: 768px) {
+  #rdmAiBox {
+    right: 24px;
+    bottom: 24px;
+  }
+}
+
+#rdmAiBox.active {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  animation: rdmBoxPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rdm-resize-handle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 26px;
+  height: 26px;
+  cursor: nwse-resize;
+  z-index: 100005;
+  touch-action: none;
+  background: linear-gradient(135deg, transparent 50%, color-mix(in srgb, var(--rm-primary) 55%, transparent) 50%);
+  border-bottom-right-radius: 18px;
+  transition: background 0.2s ease;
+}
+
+.rdm-resize-handle:hover {
+  background: linear-gradient(135deg, transparent 45%, var(--rm-accent) 45%);
+}
+
+/* 4. Header Chat (Ikut Gradasi Tema Aktif) */
+.rdm-ai-header {
+  background: linear-gradient(135deg, var(--rm-secondary) 0%, var(--rm-primary) 62%, var(--rm-accent) 100%);
+  color: var(--rm-on-primary);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+  cursor: grab;
+  user-select: none;
+  border-bottom: 2px solid color-mix(in srgb, var(--rm-tint) 45%, transparent);
+}
+
+.rdm-ai-header:active { cursor: grabbing; }
+
+.rdm-ai-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  cursor: pointer;
+  padding: 3px 6px;
+  border-radius: 10px;
+  position: relative;
+  z-index: 5;
+  transition: background 0.2s ease;
+}
+
+.rdm-ai-profile:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.rdm-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rdm-avatar-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--rm-tint), var(--rm-accent), #10b981, var(--rm-tint));
+  animation: rdmAuraSpin 5s linear infinite;
+  z-index: 0;
+}
+
+.rdm-ai-avatar {
+  position: relative;
+  z-index: 1;
+  width: 39px;
+  height: 39px;
+  object-fit: cover;
+  background: var(--rm-secondary);
+  border-radius: 50%;
+  animation: rdmAvatarBreathe 3.4s ease-in-out infinite;
+}
+
+.rdm-avatar-wrap::after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  width: 10px;
+  height: 10px;
+  background: #10b981;
+  border: 2px solid var(--rm-secondary);
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.rdm-profile-dot {
+  display: none;
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 19px;
+  height: 19px;
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  color: #0f172a;
+  border: 1.5px solid #0f172a;
+  border-radius: 50%;
+  z-index: 4;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.5);
+  transform-origin: top center;
+  animation: rdmBellRing 1.4s ease-in-out infinite;
+}
+
+.rdm-profile-dot.show { display: inline-flex; }
+.rdm-profile-dot svg { width: 11px; height: 11px; fill: currentColor; }
+
+.rdm-ai-meta { min-width: 0; }
+
+.rdm-ai-name {
+  font-family: var(--font-h1);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rdm-ai-badge {
+  font-size: 9.5px;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  padding: 1px 7px;
+  border-radius: 99px;
+  font-weight: 700;
+}
+
+.rdm-ai-role {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.88);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rdm-ai-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 6;
+}
+
+.rdm-btn-icon {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.15;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.rdm-btn-icon:hover {
+  background: #ffffff;
+  color: var(--rm-primary);
+  transform: translateY(-1px);
+}
+
+/* 5. Area Chat & Konfirmasi */
+#rdmChatView { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+
+#rdmAiMessages {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.rdm-msg {
+  padding: 10px 13px;
+  border-radius: 14px;
+  max-width: 89%;
+  font-size: 13px;
+  line-height: 1.62;
+  word-wrap: break-word;
+  text-align: left !important;
+}
+
+.rdm-msg.bot {
+  background: #ffffff;
+  color: #1e293b;
+  align-self: flex-start;
+  border: 1px solid #e2e8f0;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.rdm-msg.bot p { margin: 0 0 8px 0; text-align: left !important; }
+.rdm-msg.bot p:last-child { margin-bottom: 0; }
+.rdm-msg.bot ul, .rdm-msg.bot ol { margin: 6px 0 8px 18px; padding: 0; list-style: disc; }
+.rdm-msg.bot li { margin-bottom: 5px; }
+.rdm-msg.bot a { color: var(--rm-primary); font-weight: 600; text-decoration: underline; }
+.rdm-msg.bot a:hover { color: var(--rm-accent); }
+
+.rdm-msg.user {
+  background: linear-gradient(135deg, var(--rm-primary), var(--rm-accent));
+  color: var(--rm-on-primary);
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--rm-primary) 28%, transparent);
+}
+
+.rdm-close-confirm {
+  background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1px solid #fcd34d;
+  border-left: 4px solid #f59e0b;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #78350f;
+  text-align: left;
+}
+
+.rdm-confirm-btns { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.rdm-confirm-note { margin-top: 9px; padding-top: 8px; border-top: 1px dashed rgba(180, 83, 9, 0.3); font-size: 11px; color: #92400e; }
+
+.rdm-btn-sm { border: none; border-radius: 8px; padding: 6px 12px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: transform 0.18s ease; }
+.rdm-btn-sm:hover { transform: translateY(-1px); }
+.rdm-btn-save { background: linear-gradient(135deg, var(--rm-primary), var(--rm-accent)); color: var(--rm-on-primary); }
+.rdm-btn-clear { background: #dc2626; color: #ffffff; }
+.rdm-btn-rate { background: #f59e0b; color: #0f172a; }
+
+#rdmAiForm {
+  display: flex;
+  padding: 10px 18px 10px 10px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+#rdmAiInput {
+  flex: 1;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  outline: none;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+#rdmAiInput:focus {
+  border-color: var(--rm-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rm-primary) 18%, transparent);
+}
+
+#rdmAiSend {
+  background: linear-gradient(135deg, var(--rm-primary), var(--rm-accent));
+  color: var(--rm-on-primary);
+  border: none;
+  border-radius: 10px;
+  padding: 0 15px;
+  font-family: var(--font-sub);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: filter 0.18s ease, transform 0.18s ease;
+}
+
+#rdmAiSend:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+/* 6. Halaman Profil Asisten & Rating 1-5 */
+#rdmProfileView {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  padding: 15px;
+  background: #f8fafc;
+  gap: 11px;
+}
+
+#rdmProfileView.active { display: flex; }
+
+.rdm-prof-top, .rdm-prof-card {
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.rdm-prof-top { display: flex; align-items: center; gap: 12px; }
+.rdm-prof-top img { width: 62px; height: 62px; border-radius: 50%; object-fit: cover; border: 2px solid var(--rm-primary); flex-shrink: 0; }
+.rdm-prof-title { font-family: var(--font-h1); font-size: 15.5px; font-weight: 700; color: #0f172a; }
+.rdm-prof-sub { font-size: 11.5px; color: var(--rm-primary); font-weight: 700; margin-top: 2px; }
+.rdm-prof-hours { font-size: 11px; color: #64748b; margin-top: 3px; font-family: var(--font-mono); }
+
+.rdm-prof-card h4 { margin: 0 0 6px; font-family: var(--font-sub); font-size: 12.5px; font-weight: 700; color: #0f172a; }
+.rdm-prof-card p { margin: 0; color: #334155; }
+.rdm-prof-card ul { margin: 4px 0 0 18px; padding: 0; color: #334155; list-style: disc; }
+
+.rdm-note-card {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-left: 3.5px solid var(--rm-primary);
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #475569;
+  text-align: left;
+}
+
+.rdm-rating-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0; }
+.rdm-stars { display: flex; gap: 4px; }
+.rdm-star-btn { background: none; border: none; font-size: 23px; color: #cbd5e1; cursor: pointer; padding: 0; line-height: 1; transition: transform 0.16s ease, color 0.16s ease; }
+.rdm-star-btn.active, .rdm-star-btn:hover { color: #f59e0b; transform: scale(1.18); }
+
+.rdm-score-badge { display: none; background: var(--rm-tint); border: 1px solid var(--rm-primary); color: var(--rm-primary); font-family: var(--font-mono); font-weight: 700; font-size: 12px; padding: 3px 9px; border-radius: 8px; }
+.rdm-score-badge.show { display: inline-block; }
+
+.rdm-rate-input { width: 100%; box-sizing: border-box; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; margin-bottom: 8px; font-family: var(--font-body); background: #ffffff; color: #0f172a; }
+.rdm-rate-input:focus { outline: none; border-color: var(--rm-primary); }
+
+.rdm-submit-rate {
+  width: 100%;
+  background: linear-gradient(135deg, var(--rm-primary), var(--rm-accent));
+  color: var(--rm-on-primary);
+  border: none;
+  border-radius: 8px;
+  padding: 9px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#rdmReviewsWrap { display: none; margin-top: 10px; border-top: 1px solid #e2e8f0; padding-top: 10px; }
+#rdmReviewsWrap.show { display: block; }
+.rdm-reviews-list { max-height: 150px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.rdm-rev-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; font-size: 12px; }
+.rdm-rev-head { display: flex; justify-content: space-between; font-weight: 700; color: #0f172a; margin-bottom: 3px; }
+.rdm-rev-text { color: #475569; line-height: 1.45; }
+
+.rdm-back-chat {
+  background: #e2e8f0;
+  color: #0f172a;
+  border: none;
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rdm-back-chat:hover {
+  background: linear-gradient(135deg, var(--rm-primary), var(--rm-accent));
+  color: var(--rm-on-primary);
+}
+
+/* 7. Mode Gelap RADAMERTA ([data-mode="dark"]) */
+[data-mode="dark"] #rdmAiBox { background: #0f172a; border-color: rgba(255, 255, 255, 0.16); color: #f1f5f9; }
+[data-mode="dark"] #rdmAiMessages, [data-mode="dark"] #rdmProfileView { background: #0b1120; }
+[data-mode="dark"] .rdm-msg.bot,
+[data-mode="dark"] .rdm-prof-top,
+[data-mode="dark"] .rdm-prof-card,
+[data-mode="dark"] #rdmAiForm,
+[data-mode="dark"] .rdm-rev-item { background: #1e293b; border-color: #334155; color: #f1f5f9; }
+[data-mode="dark"] .rdm-msg.bot a { color: var(--rm-tint); }
+[data-mode="dark"] .rdm-prof-title, [data-mode="dark"] .rdm-prof-card h4, [data-mode="dark"] .rdm-rev-head { color: #f8fafc; }
+[data-mode="dark"] .rdm-prof-sub { color: var(--rm-tint); }
+[data-mode="dark"] .rdm-prof-card p, [data-mode="dark"] .rdm-prof-card li, [data-mode="dark"] .rdm-rev-text { color: #cbd5e1; }
+[data-mode="dark"] .rdm-note-card { background: #1e293b; border-color: #334155; border-left-color: var(--rm-accent); color: #cbd5e1; }
+[data-mode="dark"] #rdmAiInput, [data-mode="dark"] .rdm-rate-input { background: #0f172a; border-color: #334155; color: #f8fafc; }
+[data-mode="dark"] .rdm-back-chat { background: #334155; color: #f8fafc; }
+
+/* 8. Responsif Mobile / Tablet */
+@media (max-width: 767.98px) {
+  #rdmAiBox {
+    right: 12px !important;
+    left: 12px !important;
+    bottom: 12px !important;
+    top: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    height: 75dvh !important;
+    max-height: calc(100dvh - 24px) !important;
+    transform: none !important;
+  }
+  .rdm-ai-role { max-width: 135px; }
+  .rdm-resize-handle { display: none !important; }
+}
+
+/* ==========================================================================
+   [UNDuh PDF KHUSUS PERCAKAPAN AI — @MEDIA PRINT]
+   Terisolasi dari #rm-pdf-sheet artikel (body.rm-printing-chat-pdf)
+   ========================================================================== */
+#rm-chat-pdf-sheet {
+  display: none;
+}
+
+@media print {
+  body.rm-printing-chat-pdf > *:not(#rm-chat-pdf-sheet) {
+    display: none !important;
+  }
+
+  body.rm-printing-chat-pdf #rm-chat-pdf-sheet {
+    display: block !important;
+    width: 100%;
+    font-family: var(--font-body);
+    color: #0f172a !important;
+    background: #ffffff !important;
+  }
+
+  .rm-cpdf-header {
+    padding: 16pt 18pt;
+    border-radius: 12pt;
+    color: #ffffff !important;
+    background: linear-gradient(135deg, var(--rm-secondary) 0%, var(--rm-primary) 65%, var(--rm-accent) 100%) !important;
+    margin-bottom: 12pt;
+  }
+
+  .rm-cpdf-header h1 {
+    font-family: var(--font-h1);
+    font-size: 15pt;
+    margin: 0 0 4pt;
+    color: #ffffff !important;
+  }
+
+  .rm-cpdf-meta {
+    font-family: var(--font-mono);
+    font-size: 8.5pt;
+    color: rgba(255, 255, 255, 0.9) !important;
+    line-height: 1.5;
+  }
+
+  .rm-cpdf-msg {
+    padding: 9pt 11pt;
+    border-radius: 10pt;
+    margin-bottom: 8pt;
+    font-size: 10pt;
+    line-height: 1.55;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .rm-cpdf-msg.is-user {
+    background: var(--rm-tint) !important;
+    border: 1pt solid color-mix(in srgb, var(--rm-primary) 35%, transparent);
+    border-left: 3pt solid var(--rm-primary);
+  }
+
+  .rm-cpdf-msg.is-bot {
+    background: #f8fafc !important;
+    border: 1pt solid #cbd5e1;
+    border-left: 3pt solid var(--rm-accent);
+  }
+
+  .rm-cpdf-sender {
+    font-family: var(--font-sub);
+    font-size: 8.5pt;
+    font-weight: 800;
+    color: var(--rm-primary) !important;
+    margin-bottom: 3pt;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .rm-cpdf-msg p { margin: 0 0 4pt; }
+  .rm-cpdf-msg p:last-child { margin-bottom: 0; }
+  .rm-cpdf-msg ul { margin: 4pt 0 4pt 16pt; padding: 0; }
+}

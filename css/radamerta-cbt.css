@@ -1,0 +1,599 @@
+/* ==========================================================================
+   [APLIKASI CBT RADAMERTA — STYLESHEET TERISOLASI]
+   Mengikuti variabel warna, font, dan mode Light/Dark dari radamerta.css
+   ========================================================================== */
+.rm-cbt-body {
+  background-color: var(--rm-body-bg);
+  color: var(--rm-body-text);
+  font-family: var(--font-body);
+  min-width: 360px;
+}
+
+/* Bilah Utilitas Mini Mengambang (Preset & Mode tanpa Header) */
+.rm-cbt-float-tools {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 55;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 24px -8px rgba(2, 6, 23, 0.55);
+}
+
+/* Landing Page SEO CBT */
+.rm-cbt-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  padding: 2rem 1.25rem;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, var(--rm-primary) 0%, color-mix(in srgb, var(--rm-accent) 45%, var(--rm-secondary)) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 24px 54px -18px rgba(2, 6, 23, 0.55);
+}
+
+@media (min-width: 640px) {
+  .rm-cbt-hero {
+    padding: 3rem 2.5rem;
+  }
+}
+
+.rm-cbt-feature-card {
+  padding: 1.25rem;
+  border-radius: 1.25rem;
+  background: rgba(15, 23, 42, 0.76);
+  border: 1px solid var(--rm-subtle-border);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.rm-cbt-feature-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--rm-accent);
+  box-shadow: 0 14px 28px -12px color-mix(in srgb, var(--rm-primary) 45%, transparent);
+}
+
+.rm-cbt-feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 0.9rem;
+  background: linear-gradient(135deg, var(--rm-primary), var(--rm-accent));
+  color: var(--rm-on-primary);
+}
+
+.rm-cbt-track-pill {
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.95rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--rm-subtle-border);
+}
+
+/* View 2: Login With Email */
+.rm-cbt-login-card {
+  border-radius: 1.5rem;
+  padding: 1.75rem 1.35rem;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid color-mix(in srgb, var(--rm-accent) 40%, rgba(255, 255, 255, 0.14));
+  box-shadow: 0 24px 54px -16px rgba(2, 6, 23, 0.65);
+}
+
+@media (min-width: 640px) {
+  .rm-cbt-login-card {
+    padding: 2.25rem;
+  }
+}
+
+.rm-cbt-input {
+  width: 100%;
+  padding: 0.7rem 0.95rem;
+  border-radius: 0.85rem;
+  background: rgba(2, 6, 23, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #F8FAFC;
+  font-size: 0.875rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rm-cbt-input:focus {
+  outline: none;
+  border-color: var(--rm-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rm-accent) 28%, transparent);
+}
+
+/* Pondasi View 3: Workspace CBT (Dipakai Penuh di Tahap 4B) */
+.rm-cbt-workspace-shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+}
+
+@media (min-width: 1024px) {
+  .rm-cbt-workspace-shell {
+    grid-template-columns: 16.5rem minmax(0, 1fr);
+    transition: grid-template-columns 0.25s ease;
+  }
+
+  .rm-cbt-workspace-shell.is-collapsed {
+    grid-template-columns: 0 minmax(0, 1fr);
+  }
+}
+
+.rm-cbt-sidebar {
+  background: rgba(15, 23, 42, 0.94);
+  border-right: 1px solid var(--rm-subtle-border);
+  overflow-y: auto;
+}
+
+.rm-cbt-workspace-shell.is-collapsed .rm-cbt-sidebar {
+  overflow: hidden;
+  border-right: 0;
+  padding: 0;
+}
+
+.rm-cbt-nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding: 0.58rem 0.8rem;
+  border-radius: 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #CBD5E1;
+  text-align: left;
+  transition: all 0.16s ease;
+}
+
+.rm-cbt-nav-item:hover,
+.rm-cbt-nav-item.is-active {
+  background: linear-gradient(135deg, var(--rm-primary), var(--rm-accent));
+  color: var(--rm-on-primary);
+}
+
+.rm-cbt-subnav {
+  padding-left: 1rem;
+  margin-left: 0.65rem;
+  margin-block: 0.2rem;
+  border-left: 2px solid color-mix(in srgb, var(--rm-accent) 45%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.rm-cbt-subnav-btn {
+  width: 100%;
+  text-align: left;
+  padding: 0.42rem 0.65rem;
+  border-radius: 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #CBD5E1;
+  transition: all 0.16s ease;
+}
+
+.rm-cbt-subnav-btn:hover,
+.rm-cbt-subnav-btn.is-active {
+  background: color-mix(in srgb, var(--rm-primary) 28%, transparent);
+  color: #FFFFFF;
+}
+
+.rm-cbt-panel-card {
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  background: rgba(15, 23, 42, 0.76);
+  border: 1px solid var(--rm-subtle-border);
+}
+
+/* Status Nomor Soal Ala BKN CAT */
+.rm-bkn-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.25rem;
+  border-radius: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(148, 163, 184, 0.14);
+  color: #E2E8F0;
+  transition: transform 0.15s ease;
+}
+
+.rm-bkn-num:hover { transform: scale(1.06); }
+.rm-bkn-num.is-answered { background: #059669; border-color: #34D399; color: #FFFFFF; }
+.rm-bkn-num.is-doubt { background: #D97706; border-color: #FBBF24; color: #FFFFFF; }
+.rm-bkn-num.is-current { box-shadow: 0 0 0 2px var(--rm-accent); border-color: var(--rm-accent); }
+
+/* Dukungan Light Mode */
+[data-mode="light"] .rm-cbt-float-tools {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(15, 23, 42, 0.15);
+}
+
+[data-mode="light"] .rm-cbt-float-tools .rm-icon-btn {
+  background: var(--rm-tint);
+  border-color: color-mix(in srgb, var(--rm-primary) 28%, transparent);
+  color: var(--rm-primary);
+}
+
+[data-mode="light"] .rm-cbt-feature-card,
+[data-mode="light"] .rm-cbt-login-card,
+[data-mode="light"] .rm-cbt-panel-card,
+[data-mode="light"] .rm-cbt-sidebar {
+  background: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.12);
+}
+
+[data-mode="light"] .rm-cbt-track-pill {
+  background: #F8FAFC;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+[data-mode="light"] .rm-cbt-input {
+  background: #F8FAFC;
+  border-color: rgba(15, 23, 42, 0.2);
+  color: #0F172A;
+}
+
+[data-mode="light"] .rm-cbt-nav-item,
+[data-mode="light"] .rm-cbt-subnav-btn {
+  color: #334155;
+}
+
+[data-mode="light"] .rm-cbt-subnav-btn:hover,
+[data-mode="light"] .rm-cbt-subnav-btn.is-active {
+  background: var(--rm-tint);
+  color: var(--rm-primary);
+}
+
+[data-mode="light"] .rm-bkn-num:not(.is-answered):not(.is-doubt) {
+  background: #F1F5F9;
+  border-color: rgba(15, 23, 42, 0.16);
+  color: #1E293B;
+}
+
+[data-mode="light"] .rm-cbt-body .rm-cbt-heading {
+  color: #0F172A;
+}
+
+[data-mode="light"] .rm-cbt-body .rm-cbt-muted {
+  color: #475569;
+}
+
+@media (max-width: 1023.98px) {
+  .rm-cbt-body {
+    padding-bottom: 4.75rem;
+  }
+}
+
+/* Tambahan Tahap 4B: Sidebar Mobile Drawer, Grafik Batang & Opsi Soal BKN */
+.rm-cbt-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: rgba(15, 23, 42, 0.88);
+  border-bottom: 1px solid var(--rm-subtle-border);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@media (max-width: 1023.98px) {
+  .rm-cbt-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 16.5rem;
+    max-width: 82vw;
+    z-index: 65;
+    transform: translateX(-100%);
+    transition: transform 0.24s ease;
+    box-shadow: 0 24px 60px rgba(2, 6, 23, 0.75);
+  }
+
+  .rm-cbt-workspace-shell.is-mobile-open .rm-cbt-sidebar {
+    transform: translateX(0);
+  }
+
+  .rm-cbt-mobile-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 62;
+    background: rgba(2, 6, 23, 0.65);
+    backdrop-filter: blur(4px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .rm-cbt-mobile-backdrop {
+    display: none !important;
+  }
+}
+
+.rm-bkn-option {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.85rem;
+  text-align: left;
+  font-size: 0.84rem;
+  color: #E2E8F0;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--rm-subtle-border);
+  transition: all 0.16s ease;
+}
+
+.rm-bkn-option:hover {
+  border-color: var(--rm-accent);
+  background: color-mix(in srgb, var(--rm-primary) 18%, transparent);
+}
+
+.rm-bkn-option.is-selected {
+  border-color: var(--rm-accent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--rm-primary) 35%, transparent), color-mix(in srgb, var(--rm-accent) 25%, transparent));
+  box-shadow: 0 0 0 1px var(--rm-accent);
+  color: #FFFFFF;
+}
+
+.rm-bkn-opt-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+.rm-bkn-option.is-selected .rm-bkn-opt-key {
+  background: linear-gradient(135deg, var(--rm-primary), var(--rm-accent));
+  color: var(--rm-on-primary);
+}
+
+.rm-cbt-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.rm-cbt-bar-track {
+  width: 100%;
+  max-width: 2.5rem;
+  height: 8.5rem;
+  border-radius: 0.65rem;
+  background: rgba(148, 163, 184, 0.14);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.rm-cbt-bar-fill {
+  width: 100%;
+  border-radius: 0.65rem 0.65rem 0 0;
+  background: linear-gradient(180deg, var(--rm-accent), var(--rm-primary));
+  transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-mode="light"] .rm-cbt-topbar {
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+[data-mode="light"] .rm-bkn-option {
+  background: #F8FAFC;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #1E293B;
+}
+
+[data-mode="light"] .rm-bkn-option.is-selected {
+  background: var(--rm-tint);
+  color: #0F172A;
+}
+
+[data-mode="light"] .rm-bkn-opt-key {
+  background: #E2E8F0;
+  color: #0F172A;
+}
+
+/* Ruang Aman Bawah Desktop agar Navfloat Tidak Menutupi Tombol Next/Prev */
+@media (min-width: 1024px) {
+  .rm-cbt-body {
+    padding-bottom: 6.5rem;
+  }
+}
+
+/* Menu Ranking & Visualisasi (Top 10 Tertinggi | Top 10 Terendah | Podium | Histogram) */
+.rm-cbt-rank-filter {
+  padding: 0.36rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #CBD5E1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--rm-subtle-border);
+  transition: all 0.18s ease;
+}
+
+.rm-cbt-rank-filter:hover {
+  border-color: var(--rm-accent);
+  color: #FFFFFF;
+}
+
+.rm-cbt-rank-filter.is-active {
+  color: var(--rm-on-primary);
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--rm-primary), var(--rm-accent));
+  box-shadow: 0 6px 14px -4px color-mix(in srgb, var(--rm-accent) 55%, transparent);
+}
+
+.rm-cbt-podium-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.1rem 0.9rem;
+  border-radius: 1.2rem;
+  background: rgba(15, 23, 42, 0.76);
+  border: 1px solid var(--rm-subtle-border);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.rm-cbt-podium-card:hover {
+  transform: translateY(-3px);
+}
+
+.rm-cbt-podium-card.is-gold {
+  border-color: rgba(245, 158, 11, 0.65);
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.14), rgba(15, 23, 42, 0.82));
+}
+
+.rm-cbt-podium-card.is-silver {
+  border-color: rgba(148, 163, 184, 0.55);
+  background: linear-gradient(180deg, rgba(148, 163, 184, 0.14), rgba(15, 23, 42, 0.82));
+}
+
+.rm-cbt-podium-card.is-bronze {
+  border-color: rgba(217, 119, 6, 0.5);
+  background: linear-gradient(180deg, rgba(217, 119, 6, 0.14), rgba(15, 23, 42, 0.82));
+}
+
+.rm-cbt-rank-row {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--rm-subtle-border);
+}
+
+.rm-cbt-rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.rm-cbt-rank-badge.is-high {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6EE7B7;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.rm-cbt-rank-badge.is-low {
+  background: rgba(245, 158, 11, 0.18);
+  color: #FCD34D;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.rm-cbt-mini-track {
+  width: 100%;
+  height: 0.35rem;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.18);
+  overflow: hidden;
+  margin-top: 0.3rem;
+}
+
+.rm-cbt-mini-fill {
+  height: 100%;
+  border-radius: 9999px;
+}
+
+.rm-cbt-mini-fill.is-high {
+  background: linear-gradient(90deg, #059669, #34D399);
+}
+
+.rm-cbt-mini-fill.is-low {
+  background: linear-gradient(90deg, #D97706, #FBBF24);
+}
+
+.rm-cbt-mini-fill.is-theme {
+  background: linear-gradient(90deg, var(--rm-primary), var(--rm-accent));
+}
+
+.rm-cbt-dist-track {
+  width: 100%;
+  height: 7.5rem;
+  border-radius: 0.65rem;
+  background: rgba(148, 163, 184, 0.14);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.rm-cbt-dist-fill {
+  width: 100%;
+  border-radius: 0.65rem 0.65rem 0 0;
+  background: linear-gradient(180deg, var(--rm-accent), var(--rm-primary));
+  transition: height 0.4s ease;
+}
+
+[data-mode="light"] .rm-cbt-rank-filter {
+  background: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.14);
+  color: #334155;
+}
+
+[data-mode="light"] .rm-cbt-podium-card {
+  background: #FFFFFF;
+  box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.12);
+}
+
+[data-mode="light"] .rm-cbt-podium-card.is-gold {
+  background: linear-gradient(180deg, #FEF3C7, #FFFFFF);
+}
+
+[data-mode="light"] .rm-cbt-podium-card.is-silver {
+  background: linear-gradient(180deg, #F1F5F9, #FFFFFF);
+}
+
+[data-mode="light"] .rm-cbt-podium-card.is-bronze {
+  background: linear-gradient(180deg, #FFEDD5, #FFFFFF);
+}
+
+[data-mode="light"] .rm-cbt-rank-row {
+  background: #F8FAFC;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+[data-mode="light"] .rm-cbt-rank-badge.is-high {
+  background: #ECFDF5;
+  color: #047857;
+}
+
+[data-mode="light"] .rm-cbt-rank-badge.is-low {
+  background: #FFFBEB;
+  color: #B45309;
+}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>RADAMERTA Admin Keygen (Lokal)</title>
+</head>
+<body style="font-family:sans-serif;padding:24px;max-width:520px;margin:auto;">
+  <h2>Generator Kode Lisensi RADAMERTA (Khusus Admin)</h2>
+  <p><label>Blog ID:<br /><input id="kid" value="RDM-2026-001" style="width:100%;padding:8px;" /></label></p>
+  <p><label>Host / Domain (tanpa www):<br /><input id="khost" value="localhost" style="width:100%;padding:8px;" /></label></p>
+  <button id="gen" style="padding:10px 16px;cursor:pointer;">Generate Kode Lisensi</button>
+  <p><strong>Hasil Kode Lisensi:</strong><br /><code id="out" style="font-size:18px;">-</code></p>
+  <script>
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+    document.getElementById("gen").addEventListener("click", async () => {
+      const id = document.getElementById("kid").value.trim().toUpperCase();
+      const s = "RDM#2026!Key";
+      const digest = (await sha256Hex(`${s}:${id}:RADAMERTA-LIC-V1`)).toUpperCase();
+      document.getElementById("out").textContent = `RDM-${digest.slice(0, 4)}-${digest.slice(12, 16)}-${digest.slice(24, 28)}-${digest.slice(36, 40)}`;
+    });
+  </script>
+</body>
+</html>

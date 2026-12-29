@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="samudra" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aplikasi Simulasi CBT CAT — RADAMERTA</title>
+
+  <meta
+    name="description"
+    content="Platform simulasi CBT CAT bergaya BKN: Latihan Paket A–G, Tes Khusus TIU/TWK/TKP/SKD, TKA SD/SMP/SMA-K, dan visualisasi riwayat skor belajar."
+  />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1D4ED8" />
+  <link rel="canonical" href="https://radamerta.id/cbt-app.html" />
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("rm_theme_color");
+        var m = localStorage.getItem("rm_color_mode");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+        if (m === "dark" || m === "light") document.documentElement.setAttribute("data-mode", m);
+        document.documentElement.classList.add("rm-app-navfloat-mode");
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link id="rm-dynamic-font" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/radamerta.css" />
+  <link rel="stylesheet" href="css/radamerta-cbt.css" />
+</head>
+<body id="top" class="rm-body rm-cbt-body antialiased selection:bg-[var(--rm-primary)] selection:text-[var(--rm-on-primary)]">
+
+  <!-- [SECTION 0] Preloader & Konfigurasi Global (Mode Aplikasi: Tanpa Header/Footer) -->
+  <section id="sec-preloader" class="rm-preloader" aria-label="Memuat Aplikasi CBT">
+    <div class="rm-preloader-inner">
+      <div class="rm-preloader-logo" aria-hidden="true">
+        <svg class="w-8 h-8 text-[var(--rm-on-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+      </div>
+      <span class="rm-h1 block text-lg font-extrabold tracking-widest text-white mt-3">RADAMERTA CBT</span>
+      <div class="rm-preloader-bar mt-3"><span class="rm-preloader-progress"></span></div>
+      <span id="rm-license-status" class="rm-mono-locked text-slate-300 mt-2 block">Memverifikasi Lisensi...</span>
+    </div>
+  </section>
+
+  <div
+    id="sec-custom-top"
+    class="hidden"
+    aria-hidden="true"
+    data-default-theme="samudra"
+    data-default-font="main"
+    data-default-lang="id"
+    data-default-mode="light"
+    data-preloader="fast"
+  >
+    <div id="rm-upload-image-slot" data-hero-bg-url="" data-logo-url=""></div>
+    <div id="rm-license-slot" data-blog-id="RDM-2026-001" data-license-key="RDM-E9EC-4C41-3A93-8CEB"></div>
+    <div id="rm-theme-config" data-b-widget="theme-config" data-showwidget="yes" class="hidden">
+      <div data-cfg="showTopbar" data-value="no" data-targets="*"></div>
+      <div data-cfg="showPresetBtn" data-value="yes" data-targets="*"></div>
+      <div data-cfg="showModeBtn" data-value="yes" data-targets="*"></div>
+      <div data-cfg="showSearchBtn" data-value="no" data-targets="*"></div>
+      <div data-cfg="showNavfloat" data-value="yes" data-targets="*"></div>
+      <div data-cfg="hideHeaderOn" data-value="yes" data-targets="*"></div>
+      <div data-cfg="hideFooterOn" data-value="yes" data-targets="*"></div>
+      <div data-cfg="appNavfloatOn" data-value="yes" data-targets="*"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VIEW 1: GAMBARAN UMUM / LANDING PAGE SEO CBT
+       ========================================================= -->
+  <section id="cbt-view-landing" class="py-6 sm:py-10">
+    <div class="rm-container max-w-5xl space-y-8">
+
+      <div class="rm-cbt-hero">
+        <div class="rm-hero-tech-pattern" aria-hidden="true"></div>
+        <div class="rm-b1-headline-orb" aria-hidden="true"></div>
+
+        <div class="relative z-10 max-w-3xl">
+          <span class="rm-mono-locked inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/15 border border-white/25">
+            <span>Aplikasi Simulasi CAT</span>
+            <span>&bull;</span>
+            <span>RADAMERTA</span>
+          </span>
+
+          <h1 class="rm-h1-locked text-2xl sm:text-4xl font-extrabold tracking-tight text-white mt-4 leading-tight">
+            Simulasi Ujian CBT CAT Modern Tanpa Distraksi
+          </h1>
+
+          <p class="mt-3 text-sm sm:text-base text-white/85 leading-relaxed">
+            Latih kesiapan menghadapi seleksi ASN/CPNS, Mitra Statistik BPS, serta Tes Kemampuan Akademik (TKA) SD, SMP, hingga SMA/SMK dengan antarmuka bergaya BKN, pengatur waktu real-time, dan visualisasi perkembangan skor.
+          </p>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <button type="button" id="cbt-cta-start" class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold bg-white text-[var(--rm-primary)] shadow-lg hover:scale-[1.02] transition">
+              <span>Mulai Simulasi CBT</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+            </button>
+            <a href="index.html" class="inline-flex items-center gap-1.5 px-5 py-3 rounded-full text-sm font-semibold border border-white/35 text-white hover:bg-white/10 transition">
+              Kembali ke Blog
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Fitur Unggulan -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <article class="rm-cbt-feature-card">
+          <span class="rm-cbt-feature-icon" aria-hidden="true">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          </span>
+          <h2 class="rm-sub rm-cbt-heading text-base font-bold text-white mt-3">Antarmuka Ala BKN CAT</h2>
+          <p class="rm-card-summary rm-cbt-muted text-slate-300 mt-1.5">
+            Timer hitung mundur, navigasi grid nomor soal (Dijawab, Ragu-Ragu, Belum Dijawab), serta navigasi sidebar hide/unhide yang fokus.
+          </p>
+        </article>
+
+        <article class="rm-cbt-feature-card">
+          <span class="rm-cbt-feature-icon" aria-hidden="true">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+          </span>
+          <h2 class="rm-sub rm-cbt-heading text-base font-bold text-white mt-3">Jalur Latihan Lengkap</h2>
+          <p class="rm-card-summary rm-cbt-muted text-slate-300 mt-1.5">
+            Mencakup Latihan Paket A–G, Tes Khusus (TIU, TWK, TKP, SKD), hingga TKA jenjang SD, SMP, dan SMA/SMK.
+          </p>
+        </article>
+
+        <article class="rm-cbt-feature-card">
+          <span class="rm-cbt-feature-icon" aria-hidden="true">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+          </span>
+          <h2 class="rm-sub rm-cbt-heading text-base font-bold text-white mt-3">Riwayat &amp; Visualisasi</h2>
+          <p class="rm-card-summary rm-cbt-muted text-slate-300 mt-1.5">
+            Pantau grafik peningkatan skor dari setiap percobaan Latihan, Tes Khusus, maupun TKA beserta status akun Free/Premium.
+          </p>
+        </article>
+      </div>
+
+      <!-- Ringkasan Cakupan Modul -->
+      <div class="rm-cbt-panel-card">
+        <h2 class="rm-sub rm-cbt-heading text-base sm:text-lg font-bold text-white">Cakupan Program Simulasi</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+          <div class="rm-cbt-track-pill">
+            <span class="rm-mono text-[10px] uppercase tracking-wider text-[var(--rm-accent)] font-bold">Latihan</span>
+            <strong class="block text-sm font-bold rm-cbt-heading text-white mt-1">Paket A, B, C, D, E, F, G</strong>
+            <span class="block text-xs rm-cbt-muted text-slate-400 mt-0.5">7 Seri Latihan Bertahap</span>
+          </div>
+          <div class="rm-cbt-track-pill">
+            <span class="rm-mono text-[10px] uppercase tracking-wider text-[var(--rm-accent)] font-bold">Tes Khusus</span>
+            <strong class="block text-sm font-bold rm-cbt-heading text-white mt-1">TIU, TWK, TKP &amp; SKD</strong>
+            <span class="block text-xs rm-cbt-muted text-slate-400 mt-0.5">Simulasi Standar Passing Grade</span>
+          </div>
+          <div class="rm-cbt-track-pill">
+            <span class="rm-mono text-[10px] uppercase tracking-wider text-[var(--rm-accent)] font-bold">TKA Akademik</span>
+            <strong class="block text-sm font-bold rm-cbt-heading text-white mt-1">SD, SMP &amp; SMA/SMK</strong>
+            <span class="block text-xs rm-cbt-muted text-slate-400 mt-0.5">Evaluasi Pemahaman Lintas Jenjang</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 2: LOGIN WITH EMAIL (TAHAP PERCOBAAN — EMAIL BEBAS)
+       ========================================================= -->
+  <section id="cbt-view-login" class="hidden min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md rm-cbt-login-card">
+      <div class="text-center">
+        <span class="rm-cbt-feature-icon mx-auto" aria-hidden="true">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+        </span>
+        <h2 class="rm-h1 rm-cbt-heading text-xl sm:text-2xl font-extrabold text-white mt-3">Masuk Ruang CBT</h2>
+        <p class="rm-cbt-muted text-xs sm:text-sm text-slate-300 mt-1.5">
+          Tahap percobaan: gunakan alamat email bebas untuk membuka dashboard simulasi CBT.
+        </p>
+      </div>
+
+      <form id="cbt-login-form" class="mt-6 space-y-4">
+        <div>
+          <label for="cbt-login-email" class="block text-xs font-semibold rm-cbt-heading text-white mb-1.5">Alamat Email Peserta</label>
+          <input
+            type="email"
+            id="cbt-login-email"
+            class="rm-cbt-input"
+            placeholder="nama@contoh.com"
+            required
+          />
+        </div>
+        <button type="submit" class="rm-btn-primary w-full py-2.5 rounded-xl text-sm font-bold">
+          Masuk ke Workspace CBT
+        </button>
+        <button type="button" id="cbt-back-landing" class="w-full py-2 rounded-xl text-xs font-semibold rm-cbt-muted text-slate-300 hover:underline">
+          &larr; Kembali ke Gambaran Umum
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 3: WORKSPACE CBT (AKAN DIISI PENUH DI TAHAP 4B)
+       ========================================================= -->
+  <section id="cbt-view-workspace" class="hidden min-h-screen"></section>
+
+  <!-- [SECTION 0B] Indikator Uji Coba 2 Menit & Modal Kunci Lisensi -->
+  <button type="button" id="rm-trial-pill" class="rm-trial-pill hidden" title="Lihat Status Lisensi Tema RADAMERTA" aria-label="Status Uji Coba Tema RADAMERTA">
+    <span class="rm-trial-dot" aria-hidden="true"></span>
+    <span class="text-[11px] font-semibold">Uji Coba</span>
+    <span id="rm-trial-countdown" class="rm-mono-locked font-bold">02:00</span>
+  </button>
+
+  <div id="rm-license-lock-modal" class="rm-license-lock-backdrop hidden fixed inset-0 flex items-center justify-center p-3.5 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="rm-lic-title">
+    <div class="rm-license-lock-card rm-glass-card rm-thin-scroll w-full max-w-lg rounded-3xl overflow-hidden max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-white/15">
+        <h2 id="rm-lic-title" class="rm-sub text-base sm:text-lg font-bold text-white truncate">Aktivasi Lisensi RADAMERTA</h2>
+        <button type="button" id="rm-license-close-btn" class="hidden rounded-xl px-3 py-1 text-xs font-semibold bg-white/10 text-white hover:bg-white/20 transition shrink-0">Tutup</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p id="rm-lic-subtitle" class="text-xs sm:text-sm text-slate-300 leading-relaxed">Masa uji coba 2 menit telah berakhir.</p>
+        <div class="rm-license-info-box rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 text-xs"><span class="text-slate-400">Blog ID Terdeteksi</span><strong id="rm-lic-blog-id" class="rm-mono-locked text-white select-all">-</strong></div>
+          <div class="flex items-center justify-between gap-2 text-xs pt-2 border-t border-white/10"><span class="text-slate-400">Host Aktif</span><strong id="rm-lic-host" class="rm-mono-locked text-[var(--rm-tint)] truncate max-w-[60%]">-</strong></div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="rm-lic-copy-btn" class="flex-1 px-4 py-2.5 rounded-xl text-xs font-semibold bg-white/10 border border-white/20 text-white"><span id="rm-lic-copy-label">Salin ID</span></button>
+          <button type="button" id="rm-lic-reload-btn" class="rm-btn-primary flex-1 px-4 py-2.5 rounded-xl text-xs">Verifikasi Ulang</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navfloat Khusus Aplikasi (Desktop: Muncul >= 72% Gulir | Mobile/Tab: Statis Bawah) -->
+  <nav id="rm-navfloat" class="rm-navfloat is-hidden" aria-label="Navigasi Cepat Aplikasi">
+    <a href="index.html" class="rm-navfloat-btn" title="Beranda"><svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg><span class="hidden sm:inline" data-i18n="nf_home">Beranda</span></a>
+    <a href="archive.html" class="rm-navfloat-btn" title="Artikel"><svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg><span class="hidden sm:inline" data-i18n="nav_article">Artikel</span></a>
+    <button type="button" id="rm-nf-ai-btn" class="rm-navfloat-ai" title="Asisten AI CBT" aria-label="Asisten AI CBT">
+      <svg class="rm-ai-progress-svg" viewBox="0 0 64 64" aria-hidden="true"><circle class="rm-ai-ring-track" cx="32" cy="32" r="27"></circle><circle id="rm-ai-ring-fill" class="rm-ai-ring-fill" cx="32" cy="32" r="27"></circle></svg>
+      <span class="rm-ai-core"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg></span>
+    </button>
+    <a href="contributors.html" class="rm-navfloat-btn" title="Kontributor"><svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg><span class="hidden sm:inline">Kontributor</span></a>
+    <a href="page.html" class="rm-navfloat-btn" title="Profil"><svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg><span class="hidden sm:inline" data-i18n="nav_profile">Profil</span></a>
+  </nav>
+
+  <script src="js/radamerta.js" defer></script>
+  <script src="js/radamerta-cbt.js" defer></script>
+</body>
+</html>
