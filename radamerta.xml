@@ -248,6 +248,14 @@
         <b:includable id='main'><data:content/></b:includable>
       </b:widget>
 
+      <!-- HTML9: Konfigurasi Statistik Kunjungan Firebase RTDB (Per Blog) -->
+      <b:widget id='HTML9' locked='false' title='Konfigurasi Statistik Kunjungan' type='HTML' version='2'>
+        <b:widget-settings>
+          <b:widget-setting name='content'><![CDATA[<div id="rm-stats-config" data-firebase-url=""></div>]]></b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'><data:content/></b:includable>
+      </b:widget>
+
     </b:section>
   </div>
 

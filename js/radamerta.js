@@ -5818,12 +5818,10 @@ function initAccessibilityBar() {
    ========================================================================== */
 function initSiteStats() {
   const cfgEl = document.getElementById("rm-stats-config");
-  const baseUrl = (
-    (cfgEl && cfgEl.getAttribute("data-firebase-url")) ||
-    "https://radamerta-stats-default-rtdb.asia-southeast1.firebasedatabase.app"
-  )
+  const rawFirebaseUrl = (cfgEl?.getAttribute("data-firebase-url") || "")
     .trim()
     .replace(/\/+$/, "");
+  const baseUrl = /^https:\/\//i.test(rawFirebaseUrl) ? rawFirebaseUrl : "";
 
   const hasStatsPage = Boolean(
     document.getElementById("rmStatDay") ||
@@ -5990,6 +5988,13 @@ function initSiteStats() {
   const liveDot = document.querySelector(".rm-live-dot");
 
   const loadFirebaseStats = () => {
+    if (!baseUrl) {
+      if (statusEl)
+        statusEl.textContent =
+          "Statistik belum dikonfigurasi (isi data-firebase-url di Tata Letak)";
+      return;
+    }
+
     fetch(`${baseUrl}/visits.json`)
       .then((res) =>
         res.ok ? res.json() : Promise.reject(new Error("HTTP " + res.status)),
