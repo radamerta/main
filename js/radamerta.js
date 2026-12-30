@@ -1476,7 +1476,7 @@ function renderTopDrawerContent() {
       `<svg class="w-4 h-4 shrink-0 text-[var(--rm-accent)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>`,
       `<button type="button" class="rm-preset-merged-default w-full ${activeFontId === defFont.id ? "is-active" : ""}" data-select-font="${defFont.id}">
         <span class="rm-mono text-[10px] uppercase opacity-75">Default</span>
-        <span class="text-xs font-bold">${defFont.name} (${defFont.sublabel})</span>
+        <span class="text-xs font-bold">${defFont.name} (${rmEscapeHtml(defFont.sublabel)})</span>
       </button>`,
       otherFonts
         .map(
@@ -3199,7 +3199,7 @@ function initChannelFeedSection() {
             <div>
               <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] sm:text-[12px] text-white/75">
                 <span class="font-medium text-white truncate max-w-full">${rmEscapeHtml(art.author)}</span>
-                ${art.views && art.views !== "-" ? `<span class="hidden sm:inline">&bull;</span><span class="rm-mono-locked hidden sm:inline">${rmEscapeHtml(art.views)} tayangan</span>` : ""}
+                ${art.views && art.views !== "-" ? `<span class="hidden sm:inline">&#8226;</span><span class="rm-mono-locked hidden sm:inline">${rmEscapeHtml(art.views)} tayangan</span>` : ""}
               </div>
               <h3 class="rm-sub text-xs sm:text-sm lg:text-lg font-bold text-white mt-1.5 lg:mt-2 leading-snug line-clamp-2">
                 <a href="${rmEscapeHtml(art.href)}" class="hover:text-[var(--rm-tint)] transition-colors">${rmEscapeHtml(art.title)}</a>
@@ -3208,7 +3208,7 @@ function initChannelFeedSection() {
             </div>
             <div class="mt-2.5 lg:mt-4 pt-2 lg:pt-3 border-t border-white/15 flex items-center justify-start">
               <a href="${rmEscapeHtml(art.href)}" class="rm-btn-primary inline-flex items-center gap-1 px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold">
-                <span>Baca</span><span class="hidden sm:inline">Selengkapnya</span><span aria-hidden="true">&rarr;</span>
+                <span>Baca</span><span class="hidden sm:inline">Selengkapnya</span><span aria-hidden="true">&#8594;</span>
               </a>
             </div>
           </div>
@@ -4208,11 +4208,11 @@ function initAllSlidersAndMedia() {
 
     if (mediaVisual) {
       if (ytId) {
-        mediaVisual.innerHTML = `<iframe src="https://www.youtube.com/embed/${rmEscapeHtml(ytId)}?autoplay=1&rel=0" title="${rmEscapeHtml(item.title)}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        mediaVisual.innerHTML = `<iframe src="https://www.youtube.com/embed/${rmEscapeHtml(ytId)}?autoplay=1&rel=0" title="${rmEscapeHtml(item.title)}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe>`;
       } else if (item.image) {
         mediaVisual.innerHTML = `<a href="${rmEscapeHtml(targetUrl)}" class="block w-full h-full"><img src="${rmEscapeHtml(item.image)}" alt="${rmEscapeHtml(item.title)}" class="w-full h-full object-cover" /></a>`;
       } else {
-        mediaVisual.innerHTML = `<a href="${rmEscapeHtml(targetUrl)}" class="flex flex-col items-center justify-center p-6 w-full h-full"><span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-black/35 border border-white/25 text-white mb-3"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></span><span class="text-xs font-semibold text-white/90 px-3 py-1 rounded-full bg-black/40 border border-white/20">Dokumentasi &bull; ${rmEscapeHtml(item.badge)}</span></a>`;
+        mediaVisual.innerHTML = `<a href="${rmEscapeHtml(targetUrl)}" class="flex flex-col items-center justify-center p-6 w-full h-full"><span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-black/35 border border-white/25 text-white mb-3"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></span><span class="text-xs font-semibold text-white/90 px-3 py-1 rounded-full bg-black/40 border border-white/20">Dokumentasi &#8226; ${rmEscapeHtml(item.badge)}</span></a>`;
       }
     }
 
@@ -4387,7 +4387,7 @@ function initAllSlidersAndMedia() {
           const isCenter = !isDesktop || pos === 1;
           return `
             <article class="rm-comment-focus-card ${isCenter ? "is-center" : "is-side"}" data-comment-jump="${idx}">
-              <p class="rm-accent-locked text-slate-200 leading-relaxed">&ldquo;${rmEscapeHtml(item.quote)}&rdquo;</p>
+              <p class="rm-accent-locked text-slate-200 leading-relaxed">&#8220;${rmEscapeHtml(item.quote)}&#8221;</p>
               <div class="mt-4 pt-3.5 border-t border-white/10 flex items-center gap-3">
                 <img src="${rmEscapeHtml(item.photo)}" alt="Foto ${rmEscapeHtml(item.name)}" width="42" height="42" loading="lazy" decoding="async" class="rm-comment-photo shrink-0" />
                 <div class="min-w-0">
@@ -4482,7 +4482,7 @@ function initAdsenseSlots() {
         frame.innerHTML = `
           <div class="rm-ad-placeholder">
             <span class="rm-sub text-xs font-bold">Pratinjau Slot AdSense (${sec.id === "sec-ad-top" ? "Atas" : "Tengah"})</span>
-            <span class="rm-mono text-[10px] opacity-75 mt-1">Responsif 320&times;100 (Mobile) / 728&times;90 (Desktop) &bull; Anti-CLS</span>
+            <span class="rm-mono text-[10px] opacity-75 mt-1">Responsif 320&times;100 (Mobile) / 728&times;90 (Desktop) &#8226; Anti-CLS</span>
           </div>
         `;
       }
@@ -4671,7 +4671,7 @@ function initBlog1Features() {
         frame.innerHTML = `
           <div class="rm-ad-placeholder">
             <span class="rm-sub text-xs font-bold">Pratinjau Slot AdSense Dalam Artikel</span>
-            <span class="rm-mono text-[10px] opacity-75 mt-1">In-Article Responsive &bull; Anti-CLS &amp; Anti-Gap</span>
+            <span class="rm-mono text-[10px] opacity-75 mt-1">In-Article Responsive &#8226; Anti-CLS &amp; Anti-Gap</span>
           </div>
         `;
       }
@@ -4907,14 +4907,14 @@ function initBlog1Features() {
       if (archivePager) {
         archivePager.innerHTML = `
           <button type="button" id="rm-arch-prev" class="rm-b1-pager-btn text-left ${currentPage <= 1 ? "opacity-40 pointer-events-none" : ""}">
-            <span class="rm-mono-locked text-[11px] text-[var(--rm-tint)]">&larr; Halaman Sebelumnya</span>
+            <span class="rm-mono-locked text-[11px] text-[var(--rm-tint)]">&#8592; Halaman Sebelumnya</span>
             <strong class="rm-sub text-xs sm:text-sm font-bold text-white">Sebelumnya</strong>
           </button>
           <div class="flex items-center justify-center text-xs sm:text-sm rm-mono-locked text-slate-300">
             Halaman ${currentPage} dari ${totalPages}
           </div>
           <button type="button" id="rm-arch-next" class="rm-b1-pager-btn text-right ${currentPage >= totalPages ? "opacity-40 pointer-events-none" : ""}">
-            <span class="rm-mono-locked text-[11px] text-[var(--rm-tint)]">Halaman Berikutnya &rarr;</span>
+            <span class="rm-mono-locked text-[11px] text-[var(--rm-tint)]">Halaman Berikutnya &#8594;</span>
             <strong class="rm-sub text-xs sm:text-sm font-bold text-white">Berikutnya</strong>
           </button>
         `;
@@ -5065,7 +5065,7 @@ function initContributorsCatalog() {
           </div>
           <a href="${rmEscapeHtml(profileHref)}" class="rm-contrib-cta">
             <span>Lihat Profil</span>
-            <span aria-hidden="true">&rarr;</span>
+            <span aria-hidden="true">&#8594;</span>
           </a>
         </article>
       `;
@@ -5262,7 +5262,7 @@ function initAuthorProfilePage() {
             <td class="rm-col-url text-right whitespace-nowrap">
               <a href="${rmEscapeHtml(art.href)}" class="rm-author-url-btn">
                 <span>Buka</span>
-                <span aria-hidden="true">&rarr;</span>
+                <span aria-hidden="true">&#8594;</span>
               </a>
             </td>
           </tr>
@@ -5515,7 +5515,7 @@ function initPdfDownload() {
           ${siteLogoSrc ? `<img src="${rmEscapeHtml(siteLogoSrc)}" alt="Logo ${siteName}" class="rm-pdf-site-logo" />` : ""}
           <div>
             <h2 class="rm-pdf-site-name">${siteName}</h2>
-            <p class="rm-pdf-site-slogan">&ldquo;${siteSlogan}&rdquo;</p>
+            <p class="rm-pdf-site-slogan">&#8220;${siteSlogan}&#8221;</p>
             <p class="rm-pdf-site-desc">${rmEscapeHtml(siteDesc)}</p>
             <div class="rm-pdf-site-url">${rmEscapeHtml(siteOrigin)}</div>
           </div>
