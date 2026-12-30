@@ -88,9 +88,6 @@
     })();
   </script>
 
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
   <!-- Google Fonts Global (Accent & Angka/Kode) + Font Utama Default -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -105,8 +102,8 @@
   />
 
   <!-- Stylesheet Kustom RADAMERTA -->
-  <link rel="stylesheet" href="css/radamerta.css" />
-  <link rel="stylesheet" href="css/assisten.css" />
+  <link rel="stylesheet" href="css/radamerta.min.css" />
+  <link rel="stylesheet" href="css/assisten.min.css" />
 </head>
 <body id="top" class="rm-body min-h-screen antialiased selection:bg-[var(--rm-primary)] selection:text-[var(--rm-on-primary)]">
 
@@ -141,7 +138,7 @@
     data-preloader="fast"
   >
   
-  <div id="rm-ai-config" data-gas-url="" data-radar-img="" data-amerta-img=""></div>
+  <div id="rm-ai-config" data-gas-url="https://script.google.com/macros/s/AKfycbw8SrHqAOHf3H0iiwiij6MXMpGz3WFLGHch40uBP3LRCrzoHKRfbCjO5Db-FGEvSClBkg/exec" data-radar-img="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDmRpLK4XJ4GgRG7r8WWHRyJ9CIag4I4jk4EdwPUEj-oea9OVyDgzFD2HNI6YeabuT9lKHBhwSCcvYc5EwZcRv9zOdFikYzhc5JxsHSRHVdy2G2Y57q12UcJxlNDF-eE_WPAAdltePiBxNMlIbRTefYUj4rNS2MEMvOk9-rBPt2k50Ww/s1600/Asisten%20Radamerta%20-%20RADAR.png" data-amerta-img="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh0EzRR-1bnJgEY-aNRQD0mJqa0gKItj2Ao_RPu0P7bMf55JiZxhpRg1vf5amRPpF8ZhRv94CkkipC6cNeU5xliRAt9PHrTAKM__lTclOepPARtQ2uivgN2qt4gE_qwySXfoiykGqseGzolj9_oxk2D0CXc7DBbAkslkPBxdbfgvy3zoA/s1600/Asisten%20Radamerta%20-%20AMERTA.png"></div>
     <!-- Widget Global 1: Custom CSS -->
     <style id="rm-custom-css-slot" data-b-widget="custom-css" data-showwidget="yes">/* Tempel CSS kustom blog di sini */</style>
     <!-- Widget Global 2: Custom HTML / JS -->
@@ -162,7 +159,9 @@
          - data-targets="*" berarti berlaku di semua URL. Bisa diisi URL/Hash (pisahkan koma), misal: "#!clean, #!app, /p/cbt.html"
          - data-exclude="" untuk mengecualikan URL/Hash tertentu, misal: "#!notoc, /p/tentang.html" -->
       <div id="rm-theme-config" data-b-widget="theme-config" data-showwidget="yes" class="hidden">
+
       <div data-cfg="showA11yBar" data-value="yes" data-targets="*" data-exclude="#!noa11y"></div>
+
       <!-- A. Kontrol Header, Utilitas Pojok Kanan Atas & Navigasi -->
       <div data-cfg="showTopbar" data-value="yes" data-targets="*"></div>
       <div data-cfg="showPresetBtn" data-value="yes" data-targets="*"></div>
@@ -171,7 +170,7 @@
       <div data-cfg="showMobileMenuBtn" data-value="yes" data-targets="*"></div>
       <div data-cfg="showNavfloat" data-value="yes" data-targets="*"></div>
 
-      <!-- B. Halaman Khusus Tanpa Header/Footer & Mode Navfloat Aplikasi (#!clean / #!app / path URL) -->
+      <!-- B. Halaman Khusus Tanpa Header/Footer & Mode Navfloat Aplikasi -->
       <div data-cfg="hideHeaderOn" data-value="yes" data-targets="#!clean, #!app"></div>
       <div data-cfg="hideFooterOn" data-value="yes" data-targets="#!clean, #!app"></div>
       <div data-cfg="appNavfloatOn" data-value="yes" data-targets="#!app"></div>
@@ -179,6 +178,7 @@
       <!-- C. Kontrol Konten Post & Page (Blog1) -->
       <div data-cfg="autoToc" data-value="yes" data-open="no" data-targets="*" data-exclude="#!notoc"></div>
       <div data-cfg="showDropcap" data-value="yes" data-targets="*" data-exclude="#!nodropcap"></div>
+      <div data-cfg="showA11yBar" data-value="yes" data-targets="*" data-exclude="#!noa11y"></div>
       <div data-cfg="showPostLabels" data-value="yes" data-targets="*"></div>
       <div data-cfg="showShareBar" data-value="yes" data-targets="*"></div>
       <div data-cfg="showSavePdf" data-value="yes" data-targets="*"></div>
@@ -186,7 +186,7 @@
       <div data-cfg="showPostPager" data-value="yes" data-targets="*"></div>
       <div data-cfg="showComments" data-value="yes" data-targets="*"></div>
 
-      <!-- D. Proteksi Konten Artikel (Anti-Copy / Anti-Klik Kanan) -->
+      <!-- D. Proteksi Konten Artikel -->
       <div data-cfg="protectArticleCopy" data-value="no" data-targets="*"></div>
     </div>
   </div>
@@ -468,13 +468,8 @@
         <div id="rm-search-bar" class="hidden pb-3 pt-2 border-t border-white/15">
           <form id="rm-search-form" class="flex items-center gap-2">
             <div class="relative flex-1">
-              <input
-                type="search"
-                id="rm-search-input"
-                placeholder="Cari simulasi CBT, kalkulator UT/SE2026, atau artikel..."
-                data-i18n-placeholder="search_placeholder"
-                class="rm-search-input-mode w-full rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm focus:outline-none"
-              />
+              <input type="search" id="rm-search-input" placeholder="Cari simulasi CBT, kalkulator UT/SE2026, atau artikel..." data-i18n-placeholder="search_placeholder" class="rm-search-input-mode w-full rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm focus:outline-none" />
+              
               <svg class="w-4 h-4 rm-search-lead-icon absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
               </svg>
@@ -1634,9 +1629,8 @@
     <div id="rdmResizeHandle" class="rdm-resize-handle" title="Tarik untuk mengubah ukuran"></div>
   </div>
 
-  <script src="js/assisten.js" defer></script>
-
+  <script src="js/assisten.min.js" defer></script>
   <!-- Script Utama RADAMERTA -->
-  <script src="js/radamerta.js"></script>
+  <script src="js/radamerta.min.js" defer></script>
 </body>
 </html>

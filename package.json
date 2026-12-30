@@ -1,0 +1,19 @@
+{
+  "name": "radamerta-theme-build",
+  "version": "1.1.0",
+  "private": true,
+    "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./css/radamerta.min.css --minify",
+    "build:cbt-css": "tailwindcss -i ./css/radamerta-cbt.css -o ./css/radamerta-cbt.min.css --minify",
+    "build:assisten-css": "cleancss -o ./css/assisten.min.css ./css/assisten.css",
+    "build:js": "terser ./js/radamerta.js -o ./js/radamerta.min.js --compress --mangle",
+    "build:cbt-js": "terser ./js/radamerta-cbt.js -o ./js/radamerta-cbt.min.js --compress --mangle",
+    "build:assisten-js": "terser ./js/assisten.js -o ./js/assisten.min.js --compress --mangle",
+    "build:all": "npm run build:css && npm run build:cbt-css && npm run build:assisten-css && npm run build:js && npm run build:cbt-js && npm run build:assisten-js"
+  },
+  "devDependencies": {
+    "clean-css-cli": "^5.6.3",
+    "tailwindcss": "^3.4.17",
+    "terser": "^5.51.4"
+  }
+}

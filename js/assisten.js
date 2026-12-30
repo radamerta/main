@@ -83,6 +83,7 @@
   let replyCount = 0;
   let selectedRating = 0;
   let hasActiveSession = false;
+  let sessionId = "rm_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
 
   const mainNavBtn = document.getElementById("rm-nf-ai-btn");
   const navCore = mainNavBtn ? mainNavBtn.querySelector(".rm-ai-core") : null;
@@ -159,6 +160,7 @@
       localStorage.setItem(
         STORAGE_KEY,
         JSON.stringify({
+          sessionId: sessionId,
           currentIdx: currentIdx,
           isManualOverride: isManualOverride,
           chatHistory: chatHistory,
@@ -174,6 +176,7 @@
       if (!raw) return false;
       const saved = JSON.parse(raw);
       if (saved && Array.isArray(saved.chatHistory) && saved.chatHistory.length > 0) {
+        if (saved.sessionId) sessionId = saved.sessionId;
         currentIdx = saved.currentIdx === 0 || saved.currentIdx === 1 ? saved.currentIdx : getDefaultIndexByHour();
         isManualOverride = Boolean(saved.isManualOverride);
         chatHistory = saved.chatHistory;
@@ -187,6 +190,7 @@
 
   function clearSessionLocal() {
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    sessionId = "rm_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
     chatHistory = [];
     replyCount = 0;
     hasActiveSession = false;
@@ -539,12 +543,14 @@
           method: "POST",
           body: JSON.stringify({
             action: "submitRating",
+            sessionId: sessionId,
             assistantName: ast.name,
             rating: selectedRating,
             visitorName: (visitorNameInput?.value || "").trim() || "Pembaca Radamerta",
             comment: (commentInput?.value || "").trim(),
             pageUrl: window.location.href
           })
+          
         });
         const data = await res.json();
         if (data.success && data.stats) {
@@ -567,6 +573,11 @@
             reviewsWrap.classList.add("show");
           }
           submitRateBtn.textContent = "Terima kasih atas penilaian Anda!";
+
+          // ATURAN 5: Kirim ucapan terima kasih, doa terbaik & salam sehat langsung ke ruang chat
+          const ast = ASSISTANTS[currentIdx];
+          const thankYouMsg = `Terima kasih banyak atas penilaian bintang ${selectedRating} untuk ${ast.name}! Salam sehat dan semoga sukses selalu.`;
+          addAndSaveMessage(thankYouMsg, false, false);
         } else {
           submitRateBtn.textContent = data.error || "Gagal menyimpan penilaian.";
         }
@@ -580,22 +591,98 @@
     });
   }
 
-  // Pengiriman Chat (Internal -> Eksternal Kata Kunci)
+    // Pengiriman Chat dengan Alur Sapaan Terkontrol & Cooldown 4 Detik
+  const sendBtn = document.getElementById("rdmAiSend");
+  const COOLDOWN_MS = 4000;
+  let lastSendAt = 0;
+  let isAiBusy = false;
+  let cooldownTimer = null;
+
+  function buildLoadingHtml(messageText) {
+    return (
+      "<div class='rdm-typing-wrap'>" +
+      "<div class='rdm-typing-dots' aria-hidden='true'><span></span><span></span><span></span></div>" +
+      "<div class='rdm-typing-text'>" + escHtml(messageText) + "</div>" +
+      "</div>"
+    );
+  }
+
+  function startSendCooldown() {
+    if (!sendBtn) return;
+    if (cooldownTimer) clearInterval(cooldownTimer);
+
+    const updateBtn = () => {
+      if (isAiBusy) {
+        sendBtn.disabled = true;
+        sendBtn.textContent = "Mencari...";
+        return;
+      }
+      const remMs = COOLDOWN_MS - (Date.now() - lastSendAt);
+      if (remMs <= 0) {
+        clearInterval(cooldownTimer);
+        cooldownTimer = null;
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Kirim";
+      } else {
+        sendBtn.disabled = true;
+        sendBtn.textContent = Math.ceil(remMs / 1000) + " dtk";
+      }
+    };
+
+    updateBtn();
+    cooldownTimer = setInterval(updateBtn, 250);
+  }
+
+  function getTimeGreeting() {
+    const h = new Date().getHours();
+    if (h >= 4 && h < 11) return "Selamat pagi";
+    if (h >= 11 && h < 15) return "Selamat siang";
+    if (h >= 15 && h < 18) return "Selamat sore";
+    return "Selamat malam";
+  }
+
   if (chatForm) {
     chatForm.addEventListener("submit", async function (e) {
       e.preventDefault();
+      if (isAiBusy) return;
+
       const text = (chatInput?.value || "").trim();
       if (!text) return;
+
+      const nowMs = Date.now();
+      const waitLeft = COOLDOWN_MS - (nowMs - lastSendAt);
+      if (waitLeft > 0) {
+        startSendCooldown();
+        return;
+      }
+
+      isAiBusy = true;
+      lastSendAt = nowMs;
+      startSendCooldown();
+
+      // Tampilkan pesan pengguna
       addAndSaveMessage(text, true, false);
       chatInput.value = "";
 
-      const ast = ASSISTANTS[currentIdx];
+      const ast = ASSISTANTS[currentIdx] || ASSISTANTS[1];
       const ctx = getPageContext();
       const liveTime = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) + " WIB";
-      const statusBubble = renderBubble(escHtml(ast.name) + " sedang mencari informasi di Radamerta...", false, true);
+      const userQuestionsCount = chatHistory.filter((m) => m.isUser).length;
+
+      // ATURAN 2: Jika ini pertanyaan PERTAMA, kirim sapaan terpisah terlebih dahulu
+      if (userQuestionsCount === 1) {
+        const firstGreeting = `${getTimeGreeting()}! Saya ${ast.name}, asisten kamu di sini. Pertanyaanmu sedang saya pelajari dan siapkan jawabannya ya...`;
+        addAndSaveMessage(firstGreeting, false, false);
+      }
+
+      // Animasi Loading Berpikir
+      const loadingText = `${ast.name} sedang menelaah materi di Radamerta...`;
+      const statusBubble = renderBubble(buildLoadingHtml(loadingText), false, true);
 
       const payloadBase = {
         action: "chat",
+        sessionId: sessionId,
+        isFirstQuestion: false, // Diubah ke false karena sapaan pertama sudah dikirim oleh JS di atas
         message: text,
         personaName: ast.name,
         personaRole: ast.fullRole,
@@ -608,13 +695,28 @@
       };
 
       try {
-        let res = await fetch(GAS_URL, { method: "POST", body: JSON.stringify(Object.assign({}, payloadBase, { searchPhase: "internal" })) });
+        const fetchStart = Date.now();
+        let res = await fetch(GAS_URL, {
+          method: "POST",
+          body: JSON.stringify(Object.assign({}, payloadBase, { searchPhase: "internal" }))
+        });
         let data = await res.json();
+
         if (data.needExternal) {
-          statusBubble.textContent = "Informasi belum ditemukan di Radamerta, menyusun referensi umum...";
-          res = await fetch(GAS_URL, { method: "POST", body: JSON.stringify(Object.assign({}, payloadBase, { searchPhase: "external" })) });
+          statusBubble.innerHTML = buildLoadingHtml(`${ast.name} sedang merangkum referensi edukasi tambahan...`);
+          msgContainer.scrollTop = msgContainer.scrollHeight;
+          res = await fetch(GAS_URL, {
+            method: "POST",
+            body: JSON.stringify(Object.assign({}, payloadBase, { searchPhase: "external" }))
+          });
           data = await res.json();
         }
+
+        // ATURAN 3: Jeda 2-4 detik yang nyaman sebelum menampilkan jawaban
+        const fetchElapsed = Date.now() - fetchStart;
+        const targetDelay = Math.max(1800, 3000 - fetchElapsed);
+        await new Promise((resolve) => setTimeout(resolve, targetDelay));
+
         if (data.reply) {
           replyCount += 1;
           let finalHtml = formatBotHtml(data.reply);
@@ -626,22 +728,18 @@
           chatHistory.push({ text: finalHtml, isUser: false });
           saveSessionToLocal();
         } else {
-          statusBubble.textContent = data.error || "Maaf, terjadi gangguan saat memproses jawaban.";
+          statusBubble.textContent = data.error || "Maaf, terjadi gangguan saat menyusun jawaban.";
         }
       } catch (err) {
-        statusBubble.textContent = "Gagal terhubung ke server Asisten Radamerta. Pastikan URL Apps Script menggunakan /exec.";
+        statusBubble.textContent = "Koneksi ke Asisten Radamerta sedang sibuk. Mohon coba sesaat lagi.";
+      } finally {
+        isAiBusy = false;
+        lastSendAt = Date.now();
+        startSendCooldown();
+        msgContainer.scrollTop = msgContainer.scrollHeight;
       }
-      msgContainer.scrollTop = msgContainer.scrollHeight;
     });
   }
-
-  window.addEventListener("beforeunload", function (e) {
-    if (hasActiveSession && chatHistory.length > 1) {
-      e.preventDefault();
-      e.returnValue = "Percakapan masih aktif.";
-      return e.returnValue;
-    }
-  });
 
   if (loadSessionFromLocal()) {
     updateAssistantUI(false);
@@ -662,3 +760,4 @@
     }
   }, 60000);
 })();
+

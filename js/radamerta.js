@@ -2219,6 +2219,8 @@ function initBloggerFeedAdapter() {
     if (typeof window.RM_REFRESH_SHORTCUTS === "function") window.RM_REFRESH_SHORTCUTS();
     if (typeof window.RM_REFRESH_BLOG1 === "function") window.RM_REFRESH_BLOG1();
     if (typeof window.RM_REFRESH_AUTHOR === "function") window.RM_REFRESH_AUTHOR();
+    if (typeof window.RM_REFRESH_STATS === "function") window.RM_REFRESH_STATS();
+    if (typeof window.RM_REFRESH_SITEMAP === "function") window.RM_REFRESH_SITEMAP();
   };
 
   if (customUrl) {
@@ -3220,6 +3222,8 @@ document.addEventListener("DOMContentLoaded", () => {
   safeRun(initSeriesProgress);
   safeRun(initPdfDownload);
   safeRun(initAccessibilityBar);
+  safeRun(initSiteStats);
+  safeRun(initSitemapPage);
 
   safeRun(() => applyColorTheme(localStorage.getItem(STORAGE_KEYS.theme) || DEFAULTS.theme));
   safeRun(() => applyFontPreset(localStorage.getItem(STORAGE_KEYS.font) || DEFAULTS.font));
@@ -4254,4 +4258,312 @@ function initAccessibilityBar() {
   }
 
   window.addEventListener("beforeunload", stopSpeech);
+}
+
+/* ==========================================================================
+   [HALAMAN INFORMASI SITUS: STATISTIK REAL-TIME FIREBASE RTDB & WIB]
+   [21] TRACKER KUNJUNGAN + JAM WIB + RINGKASAN PUBLIKASI BLOG
+   ========================================================================== */
+function initSiteStats() {
+  const cfgEl = document.getElementById("rm-stats-config");
+  const baseUrl = (
+    (cfgEl && cfgEl.getAttribute("data-firebase-url")) ||
+    "https://radamerta-stats-default-rtdb.asia-southeast1.firebasedatabase.app"
+  ).trim().replace(/\/+$/, "");
+
+  const hasStatsPage = Boolean(document.getElementById("rmStatDay") || document.getElementById("rmStatTotal"));
+
+  // Hitung tanggal & minggu saat ini dalam Zona Waktu WIB (Asia/Jakarta)
+  const getWibKeys = () => {
+    const now = new Date();
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Jakarta",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).formatToParts(now);
+
+    const map = {};
+    parts.forEach((p) => { map[p.type] = p.value; });
+    const y = map.year;
+    const m = map.month;
+    const d = map.day;
+
+    // Hitung nomor minggu ISO berdasarkan tanggal WIB
+    const utcDate = new Date(Date.UTC(Number(y), Number(m) - 1, Number(d)));
+    const dayNum = utcDate.getUTCDay() || 7;
+    utcDate.setUTCDate(utcDate.getUTCDate() + 4 - dayNum);
+    const yearStart = new Date(Date.UTC(utcDate.getUTCFullYear(), 0, 1));
+    const weekNo = Math.ceil(((utcDate - yearStart) / 86400000 + 1) / 7);
+
+    return {
+      dayKey: `${y}-${m}-${d}`,
+      weekKey: `${utcDate.getUTCFullYear()}-W${String(weekNo).padStart(2, "0")}`,
+      monthKey: `${y}-${m}`,
+      yearKey: y,
+      monthLabel: new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", month: "long", year: "numeric" }).format(now),
+      dayLabel: new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", day: "2-digit", month: "short", year: "numeric" }).format(now),
+      weekLabel: `Minggu ke-${weekNo}`
+    };
+  };
+
+  const keys = getWibKeys();
+  const host = (window.location.hostname || "").toLowerCase();
+  const isPreview = host.includes("blogger.com") || host.includes("bp.blogspot.com");
+
+  // Catat 1 kunjungan per sesi hari ini (aman untuk semua halaman)
+  const trackVisitOnce = () => {
+    if (!baseUrl || isPreview) return Promise.resolve();
+    const sessKey = "rm_rtdb_visited_day";
+    try {
+      if (sessionStorage.getItem(sessKey) === keys.dayKey) return Promise.resolve();
+    } catch {}
+
+    const patchBody = {};
+    patchBody[`daily/${keys.dayKey}`] = { ".sv": { increment: 1 } };
+    patchBody[`weekly/${keys.weekKey}`] = { ".sv": { increment: 1 } };
+    patchBody[`monthly/${keys.monthKey}`] = { ".sv": { increment: 1 } };
+    patchBody[`yearly/${keys.yearKey}`] = { ".sv": { increment: 1 } };
+    patchBody.total = { ".sv": { increment: 1 } };
+
+    return fetch(`${baseUrl}/visits.json`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(patchBody)
+    })
+      .then((res) => {
+        if (res.ok) {
+          try { sessionStorage.setItem(sessKey, keys.dayKey); } catch {}
+        }
+      })
+      .catch(() => {});
+  };
+
+  const updatePublicationSummary = () => {
+    const postsEl = document.getElementById("rmPubPosts");
+    const labelsEl = document.getElementById("rmPubLabels");
+    const authorsEl = document.getElementById("rmPubAuthors");
+    if (!postsEl && !labelsEl && !authorsEl) return;
+
+    const isLive = Boolean(window.RM_BLOG_STATE?.isLive && window.RM_BLOG_STATE.posts.length > 0);
+    const sourcePosts = isLive ? window.RM_BLOG_STATE.posts : CHANNEL_ARTICLES;
+    const totalPosts = isLive ? (window.RM_BLOG_STATE.totalResults || sourcePosts.length) : sourcePosts.length;
+
+    const labelSet = new Set();
+    const authorSet = new Set();
+    sourcePosts.forEach((p) => {
+      if (Array.isArray(p.labels) && p.labels.length > 0) {
+        p.labels.forEach((l) => labelSet.add(l));
+      } else if (p.channel) {
+        labelSet.add(p.channel);
+      }
+      if (p.author) authorSet.add(p.author);
+    });
+    if (!isLive && Array.isArray(TEACHERS_DATA)) {
+      TEACHERS_DATA.forEach((t) => { if (t.name) authorSet.add(t.name); });
+    }
+
+    if (postsEl) postsEl.textContent = Number(totalPosts).toLocaleString("id-ID");
+    if (labelsEl) labelsEl.textContent = Number(labelSet.size).toLocaleString("id-ID");
+    if (authorsEl) authorsEl.textContent = Number(authorSet.size).toLocaleString("id-ID");
+  };
+
+  window.RM_REFRESH_STATS = updatePublicationSummary;
+
+  if (!hasStatsPage) {
+    trackVisitOnce();
+    return;
+  }
+
+  // Jam WIB Real-Time (#rmWibClock)
+  const clockEl = document.getElementById("rmWibClock");
+  const updateWibClock = () => {
+    if (!clockEl) return;
+    const nowStr = new Intl.DateTimeFormat("id-ID", {
+      timeZone: "Asia/Jakarta",
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    }).format(new Date());
+    clockEl.textContent = `WIB (Asia/Jakarta): ${nowStr}`;
+  };
+  updateWibClock();
+  setInterval(updateWibClock, 1000);
+
+  // Label Periode Dinamis
+  const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  setTxt("rmLabelDay", keys.dayLabel);
+  setTxt("rmLabelWeek", keys.weekLabel);
+  setTxt("rmLabelMonth", keys.monthLabel);
+  setTxt("rmLabelYear", `Tahun ${keys.yearKey}`);
+
+  updatePublicationSummary();
+
+  const statusEl = document.getElementById("rmStatsStatus");
+  const liveDot = document.querySelector(".rm-live-dot");
+
+  const loadFirebaseStats = () => {
+    fetch(`${baseUrl}/visits.json`)
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error("HTTP " + res.status))))
+      .then((data) => {
+        const d = data || {};
+        const dayCount = Number(d.daily && d.daily[keys.dayKey]) || 0;
+        const weekCount = Number(d.weekly && d.weekly[keys.weekKey]) || 0;
+        const monthCount = Number(d.monthly && d.monthly[keys.monthKey]) || 0;
+        const yearCount = Number(d.yearly && d.yearly[keys.yearKey]) || 0;
+        const totalCount = Number(d.total) || 0;
+
+        setTxt("rmStatDay", dayCount.toLocaleString("id-ID"));
+        setTxt("rmStatWeek", weekCount.toLocaleString("id-ID"));
+        setTxt("rmStatMonth", monthCount.toLocaleString("id-ID"));
+        setTxt("rmStatYear", yearCount.toLocaleString("id-ID"));
+        setTxt("rmStatTotal", totalCount.toLocaleString("id-ID"));
+
+        if (statusEl) statusEl.textContent = "Terhubung • Statistik Real-Time Aktif";
+        if (liveDot) liveDot.classList.add("is-online");
+      })
+      .catch(() => {
+        if (statusEl) statusEl.textContent = "Menunggu koneksi atau izin baca/tulis Firebase RTDB";
+      });
+  };
+
+  trackVisitOnce().then(loadFirebaseStats);
+}
+
+/* ==========================================================================
+   [HALAMAN INFORMASI SITUS: PETA SITUS OTOMATIS]
+   [22] FILTER LABEL, PENULIS, TAHUN & URUTKAN (TERBARU/TERLAMA/A-Z/Z-A)
+   ========================================================================== */
+function initSitemapPage() {
+  const tbody = document.getElementById("rm-sm-tbody");
+  const labelSel = document.getElementById("rm-sm-label");
+  const authorSel = document.getElementById("rm-sm-author");
+  const yearSel = document.getElementById("rm-sm-year");
+  const sortSel = document.getElementById("rm-sm-sort");
+  const resetBtn = document.getElementById("rm-sm-reset");
+  const countEl = document.getElementById("rm-sm-count");
+  if (!tbody || !labelSel || !authorSel || !yearSel || !sortSel) return;
+
+  const parseDateInfo = (dateStr) => {
+    const clean = String(dateStr || "").trim();
+    const monthMap = { jan: 0, feb: 1, mar: 2, apr: 3, mei: 4, jun: 5, jul: 6, agu: 7, sep: 8, okt: 9, nov: 10, des: 11 };
+    const m = clean.match(/^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})$/);
+    if (m) {
+      const mon = monthMap[m[2].toLowerCase()];
+      if (mon !== undefined) {
+        return { ms: new Date(Number(m[3]), mon, Number(m[1])).getTime(), year: m[3] };
+      }
+    }
+    const yMatch = clean.match(/\b(20\d{2}|19\d{2})\b/);
+    const ms = Date.parse(clean);
+    return { ms: Number.isNaN(ms) ? 0 : ms, year: yMatch ? yMatch[1] : "" };
+  };
+
+  const getNormalizedSource = () => {
+    const raw = window.RM_BLOG_STATE?.isLive && window.RM_BLOG_STATE.posts.length > 0
+      ? window.RM_BLOG_STATE.posts
+      : CHANNEL_ARTICLES;
+
+    return raw.map((art) => {
+      const info = parseDateInfo(art.date);
+      const labels = Array.isArray(art.labels) && art.labels.length > 0 ? art.labels : [art.channel || "Umum"];
+      return {
+        title: art.title || "Tanpa Judul",
+        author: art.author || "Redaksi RADAMERTA",
+        date: art.date || "-",
+        ms: info.ms,
+        year: info.year || "-",
+        labels,
+        href: art.href || "post.html"
+      };
+    });
+  };
+
+  const populateFilters = (items) => {
+    const prevLabel = labelSel.value;
+    const prevAuthor = authorSel.value;
+    const prevYear = yearSel.value;
+
+    const labels = Array.from(new Set(items.flatMap((i) => i.labels))).sort((a, b) => a.localeCompare(b, "id"));
+    const authors = Array.from(new Set(items.map((i) => i.author))).sort((a, b) => a.localeCompare(b, "id"));
+    const years = Array.from(new Set(items.map((i) => i.year).filter((y) => y && y !== "-"))).sort((a, b) => Number(b) - Number(a));
+
+    labelSel.innerHTML = `<option value="all">Semua Label</option>` + labels.map((l) => `<option value="${rmEscapeHtml(l)}">${rmEscapeHtml(l)}</option>`).join("");
+    authorSel.innerHTML = `<option value="all">Semua Penulis</option>` + authors.map((a) => `<option value="${rmEscapeHtml(a)}">${rmEscapeHtml(a)}</option>`).join("");
+    yearSel.innerHTML = `<option value="all">Semua Tahun</option>` + years.map((y) => `<option value="${rmEscapeHtml(y)}">${rmEscapeHtml(y)}</option>`).join("");
+
+    if (Array.from(labelSel.options).some((o) => o.value === prevLabel)) labelSel.value = prevLabel;
+    if (Array.from(authorSel.options).some((o) => o.value === prevAuthor)) authorSel.value = prevAuthor;
+    if (Array.from(yearSel.options).some((o) => o.value === prevYear)) yearSel.value = prevYear;
+  };
+
+  const renderSitemap = (refreshFilters = false) => {
+    const allItems = getNormalizedSource();
+    if (refreshFilters || labelSel.options.length <= 1) {
+      populateFilters(allItems);
+    }
+
+    const selLabel = labelSel.value;
+    const selAuthor = authorSel.value;
+    const selYear = yearSel.value;
+    const sortBy = sortSel.value;
+
+    let filtered = allItems.filter((item) => {
+      const okLabel = selLabel === "all" || item.labels.includes(selLabel);
+      const okAuthor = selAuthor === "all" || item.author === selAuthor;
+      const okYear = selYear === "all" || item.year === selYear;
+      return okLabel && okAuthor && okYear;
+    });
+
+    filtered.sort((a, b) => {
+      if (sortBy === "az") return a.title.localeCompare(b.title, "id");
+      if (sortBy === "za") return b.title.localeCompare(a.title, "id");
+      if (sortBy === "oldest") return a.ms - b.ms;
+      return b.ms - a.ms; // default: newest
+    });
+
+    if (countEl) {
+      countEl.textContent = `Menampilkan ${filtered.length} dari ${allItems.length} artikel`;
+    }
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="4" class="rm-sm-empty text-center text-xs sm:text-sm opacity-75 py-8">Tidak ada artikel yang cocok dengan filter yang dipilih.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered
+      .map(
+        (item, idx) => `
+      <tr>
+        <td class="rm-sm-col-no rm-mono-locked font-bold text-center whitespace-nowrap">${idx + 1}</td>
+        <td class="rm-sm-col-title">
+          <a href="${rmEscapeHtml(item.href)}" class="rm-sm-link">${rmEscapeHtml(item.title)}</a>
+        </td>
+        <td class="rm-sm-col-author">${rmEscapeHtml(item.author)}</td>
+        <td class="rm-sm-col-date rm-mono-locked whitespace-nowrap">${rmEscapeHtml(item.date)}</td>
+      </tr>
+    `
+      )
+      .join("");
+  };
+
+  [labelSel, authorSel, yearSel, sortSel].forEach((sel) => {
+    sel.addEventListener("change", () => renderSitemap(false));
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      labelSel.value = "all";
+      authorSel.value = "all";
+      yearSel.value = "all";
+      sortSel.value = "newest";
+      renderSitemap(false);
+    });
+  }
+
+  window.RM_REFRESH_SITEMAP = () => renderSitemap(true);
+  renderSitemap(true);
 }

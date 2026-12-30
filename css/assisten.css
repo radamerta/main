@@ -390,6 +390,50 @@ body.rdm-ai-active #rm-btt-float {
 
 #rdmAiSend:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
+#rdmAiSend:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+}
+
+@keyframes rdmDotBounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+
+.rdm-typing-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.rdm-typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-top: 5px;
+  flex-shrink: 0;
+}
+
+.rdm-typing-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rm-accent);
+  animation: rdmDotBounce 1.2s ease-in-out infinite;
+}
+
+.rdm-typing-dots span:nth-child(2) { animation-delay: 0.16s; }
+.rdm-typing-dots span:nth-child(3) { animation-delay: 0.32s; }
+
+.rdm-typing-text {
+  font-size: 12.5px;
+  line-height: 1.5;
+  font-style: italic;
+  opacity: 0.9;
+}
+
 /* 6. Halaman Profil Asisten & Rating 1-5 */
 #rdmProfileView {
   display: none;
