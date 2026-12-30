@@ -3,16 +3,16 @@ node_modules/
 npm-debug.log*
 .npm
 
-# Alat Lokal
+# Lokal Environment Files
 AppScript/
 admin-keygen-local.html
 .env
 *-local.html
 
-# Sampah Sistem Operasi (Windows / macOS)
+# Sistem Operasi
 Thumbs.db
 Desktop.ini
 .DS_Store
 
-# Pengaturan Sementara Editor (Opsional)
+# Editor & IDE
 .vscode/
