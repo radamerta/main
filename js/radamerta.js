@@ -10,12 +10,17 @@
    - [SECTION 7] Sticky Header, Navfloat App Bar & Back-to-Top -> [08]
    ========================================================================== */
 
-
 /* ==========================================================================
    [01] KONFIGURASI 9 PRESET WARNA, 9 FONT & 9 BAHASA PENUH
    ========================================================================== */
 const COLOR_PRESETS = [
-  { id: "samudra", name: "Samudra Akademik", primary: "#1D4ED8", accent: "#0284C7", isDefault: true },
+  {
+    id: "samudra",
+    name: "Samudra Akademik",
+    primary: "#1D4ED8",
+    accent: "#0284C7",
+    isDefault: true,
+  },
   { id: "biru-emas", name: "Biru Emas", primary: "#1E3A8A", accent: "#D97706" },
   { id: "zamrud", name: "Zamrud", primary: "#047857", accent: "#0D9488" },
   { id: "indigo", name: "Indigo", primary: "#4338CA", accent: "#7C3AED" },
@@ -23,7 +28,12 @@ const COLOR_PRESETS = [
   { id: "arang", name: "Arang", primary: "#334155", accent: "#2563EB" },
   { id: "toska", name: "Toska", primary: "#0F766E", accent: "#0891B2" },
   { id: "ungu", name: "Ungu Royal", primary: "#6D28D9", accent: "#C026D3" },
-  { id: "cokelat", name: "Cokelat Arsip", primary: "#92400E", accent: "#D97706" }
+  {
+    id: "cokelat",
+    name: "Cokelat Arsip",
+    primary: "#92400E",
+    accent: "#D97706",
+  },
 ];
 
 const FONT_PRESETS = [
@@ -35,7 +45,7 @@ const FONT_PRESETS = [
     h1: { font: "Plus Jakarta Sans", scale: 1, weight: 700 },
     sub: { font: "Plus Jakarta Sans", scale: 1, weight: 600 },
     body: { font: "Inter", scale: 1, weight: 400 },
-    accent: { font: "Lora", scale: 1, weight: 400 }
+    accent: { font: "Lora", scale: 1, weight: 400 },
   },
   {
     id: "fokus-minimalis",
@@ -44,7 +54,7 @@ const FONT_PRESETS = [
     h1: { font: "Exo 2", scale: 1, weight: 700 },
     sub: { font: "Exo 2", scale: 1, weight: 600 },
     body: { font: "DM Sans", scale: 1, weight: 400 },
-    accent: { font: "Lora", scale: 1, weight: 400 }
+    accent: { font: "Lora", scale: 1, weight: 400 },
   },
   {
     id: "jurnal-klasik",
@@ -53,7 +63,7 @@ const FONT_PRESETS = [
     h1: { font: "Lora", scale: 1, weight: 700 },
     sub: { font: "Lora", scale: 1, weight: 600 },
     body: { font: "Source Sans 3", scale: 1, weight: 400 },
-    accent: { font: "Inter", scale: 0.96, weight: 400 }
+    accent: { font: "Inter", scale: 0.96, weight: 400 },
   },
   {
     id: "editorial-elegan",
@@ -62,7 +72,7 @@ const FONT_PRESETS = [
     h1: { font: "Playfair Display", scale: 1, weight: 700 },
     sub: { font: "Playfair Display", scale: 1, weight: 600 },
     body: { font: "Lato", scale: 1, weight: 400 },
-    accent: { font: "Lora", scale: 1, weight: 400 }
+    accent: { font: "Lora", scale: 1, weight: 400 },
   },
   {
     id: "mode-buku",
@@ -71,7 +81,7 @@ const FONT_PRESETS = [
     h1: { font: "Merriweather", scale: 0.96, weight: 700 },
     sub: { font: "Merriweather", scale: 0.96, weight: 700 },
     body: { font: "Merriweather", scale: 0.94, weight: 400 },
-    accent: { font: "Inter", scale: 0.95, weight: 400 }
+    accent: { font: "Inter", scale: 0.95, weight: 400 },
   },
   {
     id: "akademik-kritis",
@@ -80,7 +90,7 @@ const FONT_PRESETS = [
     h1: { font: "Libre Baskerville", scale: 0.96, weight: 700 },
     sub: { font: "Libre Baskerville", scale: 0.96, weight: 700 },
     body: { font: "PT Sans", scale: 1, weight: 400 },
-    accent: { font: "Lora", scale: 1, weight: 400 }
+    accent: { font: "Lora", scale: 1, weight: 400 },
   },
   {
     id: "ramah-santai",
@@ -89,7 +99,7 @@ const FONT_PRESETS = [
     h1: { font: "Quicksand", scale: 1, weight: 700 },
     sub: { font: "Quicksand", scale: 1, weight: 600 },
     body: { font: "Nunito Sans", scale: 1, weight: 400 },
-    accent: { font: "Lora", scale: 1, weight: 400 }
+    accent: { font: "Lora", scale: 1, weight: 400 },
   },
   {
     id: "retro-modern",
@@ -98,7 +108,7 @@ const FONT_PRESETS = [
     h1: { font: "Space Grotesk", scale: 1, weight: 700 },
     sub: { font: "Space Grotesk", scale: 1, weight: 600 },
     body: { font: "Work Sans", scale: 1, weight: 400 },
-    accent: { font: "Lora", scale: 1, weight: 400 }
+    accent: { font: "Lora", scale: 1, weight: 400 },
   },
   {
     id: "aksesibilitas",
@@ -107,8 +117,8 @@ const FONT_PRESETS = [
     h1: { font: "Atkinson Hyperlegible", scale: 1, weight: 700 },
     sub: { font: "Atkinson Hyperlegible", scale: 1, weight: 700 },
     body: { font: "Atkinson Hyperlegible", scale: 1, weight: 400 },
-    accent: { font: "Lora", scale: 1, weight: 400 }
-  }
+    accent: { font: "Lora", scale: 1, weight: 400 },
+  },
 ];
 
 const LANGUAGE_PRESETS = [
@@ -122,11 +132,13 @@ const LANGUAGE_PRESETS = [
       nav_article: "Artikel",
       nav_profile: "Profil",
       nav_info: "Informasi",
-      search_placeholder: "Cari simulasi CBT, kalkulator UT/SE2026, atau artikel...",
+      search_placeholder:
+        "Cari simulasi CBT, kalkulator UT/SE2026, atau artikel...",
       search_btn: "Cari",
       hero_summary_title: "Ringkasan Instrumen",
       sec_shortcut_title: "Pintasan Mata Pelajaran & Bidang Kajian",
-      sec_shortcut_sub: "Pilih rumpun kajian di bawah untuk melihat ringkasan materi yang tersedia.",
+      sec_shortcut_sub:
+        "Pilih rumpun kajian di bawah untuk melihat ringkasan materi yang tersedia.",
       btn_view_material: "Lihat Materi",
       sec_identity_tag: "Ruang Belajar, Riset Terapan & Literasi Statistik",
       stat_modules: "Modul & Artikel",
@@ -137,14 +149,16 @@ const LANGUAGE_PRESETS = [
       tab_pillar: "3 Pillar Utama",
       sec_dir_title: "Direktori Kanal Edukasi",
       sec_teacher_title: "Tim Pengajar & Kontributor",
-      sec_teacher_sub: "Kurator modul belajar, peneliti terapan, dan penyusun bank soal CBT.",
+      sec_teacher_sub:
+        "Kurator modul belajar, peneliti terapan, dan penyusun bank soal CBT.",
       sec_partners_title: "Mitra & Sumber Belajar Terkait",
       sec_gallery_title: "Galeri Kegiatan & Video Tutorial",
       gal_all: "Semua",
       gal_photo: "Foto Kegiatan",
       gal_video: "Video Tutorial",
       sec_comments_title: "Komentar & Tanggapan Pembaca",
-      footer_desc: "Portal blog pendidikan, simulasi tes CBT CAT, dan artikel kajian umum untuk mendukung kemandirian belajar pelajar, mahasiswa, dan praktisi literasi statistik.",
+      footer_desc:
+        "Portal blog pendidikan, simulasi tes CBT CAT, dan artikel kajian umum untuk mendukung kemandirian belajar pelajar, mahasiswa, dan praktisi literasi statistik.",
       footer_info_title: "INFORMASI SITUS",
       footer_about: "Tentang RADAMERTA",
       footer_archive: "Arsip Jenjang",
@@ -156,8 +170,8 @@ const LANGUAGE_PRESETS = [
       nf_home: "Beranda",
       nf_menu: "Menu",
       nf_training: "Pelatihan",
-      nf_creative: "Kreativitas"
-    }
+      nf_creative: "Kreativitas",
+    },
   },
   {
     id: "en",
@@ -169,13 +183,16 @@ const LANGUAGE_PRESETS = [
       nav_article: "Articles",
       nav_profile: "Profile",
       nav_info: "Information",
-      search_placeholder: "Search CBT simulations, UT/SE2026 calculators, or articles...",
+      search_placeholder:
+        "Search CBT simulations, UT/SE2026 calculators, or articles...",
       search_btn: "Search",
       hero_summary_title: "Instrument Summary",
       sec_shortcut_title: "Subject Shortcuts & Study Fields",
-      sec_shortcut_sub: "Select a study field below to preview available learning materials.",
+      sec_shortcut_sub:
+        "Select a study field below to preview available learning materials.",
       btn_view_material: "View Material",
-      sec_identity_tag: "Learning Space, Applied Research & Statistical Literacy",
+      sec_identity_tag:
+        "Learning Space, Applied Research & Statistical Literacy",
       stat_modules: "Modules & Articles",
       stat_channels: "Education Levels",
       stat_tools: "Simulation Tools",
@@ -184,14 +201,16 @@ const LANGUAGE_PRESETS = [
       tab_pillar: "3 Core Pillars",
       sec_dir_title: "Education Channel Directory",
       sec_teacher_title: "Teachers & Contributors",
-      sec_teacher_sub: "Learning module curators, applied researchers, and CBT question authors.",
+      sec_teacher_sub:
+        "Learning module curators, applied researchers, and CBT question authors.",
       sec_partners_title: "Partners & Learning Resources",
       sec_gallery_title: "Activity Gallery & Video Tutorials",
       gal_all: "All",
       gal_photo: "Activity Photos",
       gal_video: "Video Tutorials",
       sec_comments_title: "Reader Comments & Reviews",
-      footer_desc: "Educational blog portal, CBT CAT simulations, and general study articles supporting independent learning.",
+      footer_desc:
+        "Educational blog portal, CBT CAT simulations, and general study articles supporting independent learning.",
       footer_info_title: "SITE INFORMATION",
       footer_about: "About RADAMERTA",
       footer_archive: "Level Archive",
@@ -203,8 +222,8 @@ const LANGUAGE_PRESETS = [
       nf_home: "Home",
       nf_menu: "Menu",
       nf_training: "Training",
-      nf_creative: "Creative"
-    }
+      nf_creative: "Creative",
+    },
   },
   {
     id: "ar",
@@ -220,7 +239,8 @@ const LANGUAGE_PRESETS = [
       search_btn: "بحث",
       hero_summary_title: "ملخص الأداة",
       sec_shortcut_title: "اختصارات المواد ومجالات الدراسة",
-      sec_shortcut_sub: "اختر مجال الدراسة أدناه لمعاينة المواد التعليمية المتاحة.",
+      sec_shortcut_sub:
+        "اختر مجال الدراسة أدناه لمعاينة المواد التعليمية المتاحة.",
       btn_view_material: "عرض المادة",
       sec_identity_tag: "مساحة للتعلم والبحث التطبيقي ومحو الأمية الإحصائية",
       stat_modules: "الوحدات والمقالات",
@@ -231,14 +251,16 @@ const LANGUAGE_PRESETS = [
       tab_pillar: "الركائز الثلاث",
       sec_dir_title: "دليل القنوات التعليمية",
       sec_teacher_title: "المعلمون والمساهمون",
-      sec_teacher_sub: "منسقو الوحدات التعليمية والباحثون ومعدو بنوك أسئلة CBT.",
+      sec_teacher_sub:
+        "منسقو الوحدات التعليمية والباحثون ومعدو بنوك أسئلة CBT.",
       sec_partners_title: "الشركاء ومصادر التعلم",
       sec_gallery_title: "معرض الأنشطة والدروس المرئية",
       gal_all: "الكل",
       gal_photo: "صور الأنشطة",
       gal_video: "فيديوهات تعليمية",
       sec_comments_title: "تعليقات وآراء القراء",
-      footer_desc: "بوابة تعليمية متكاملة لمحاكاة اختبارات CBT CAT ومقالات التعلم الذاتي للطلاب والباحثين.",
+      footer_desc:
+        "بوابة تعليمية متكاملة لمحاكاة اختبارات CBT CAT ومقالات التعلم الذاتي للطلاب والباحثين.",
       footer_info_title: "معلومات الموقع",
       footer_about: "عن RADAMERTA",
       footer_archive: "أرشيف المراحل",
@@ -250,8 +272,8 @@ const LANGUAGE_PRESETS = [
       nf_home: "الرئيسية",
       nf_menu: "القائمة",
       nf_training: "التدريب",
-      nf_creative: "الإبداع"
-    }
+      nf_creative: "الإبداع",
+    },
   },
   {
     id: "zh",
@@ -285,7 +307,8 @@ const LANGUAGE_PRESETS = [
       gal_photo: "活动照片",
       gal_video: "视频教程",
       sec_comments_title: "读者评论与反馈",
-      footer_desc: "教育博客门户、CBT CAT 考试模拟与综合学习文章平台，助力学生与研究者自主学习。",
+      footer_desc:
+        "教育博客门户、CBT CAT 考试模拟与综合学习文章平台，助力学生与研究者自主学习。",
       footer_info_title: "网站信息",
       footer_about: "关于 RADAMERTA",
       footer_archive: "阶段存档",
@@ -297,8 +320,8 @@ const LANGUAGE_PRESETS = [
       nf_home: "首页",
       nf_menu: "菜单",
       nf_training: "培训",
-      nf_creative: "创意"
-    }
+      nf_creative: "创意",
+    },
   },
   {
     id: "ja",
@@ -314,7 +337,8 @@ const LANGUAGE_PRESETS = [
       search_btn: "検索",
       hero_summary_title: "ツール概要",
       sec_shortcut_title: "科目ショートカットと研究分野",
-      sec_shortcut_sub: "下の分野を選択して利用可能な学習教材を確認してください。",
+      sec_shortcut_sub:
+        "下の分野を選択して利用可能な学習教材を確認してください。",
       btn_view_material: "教材を見る",
       sec_identity_tag: "学びの場・応用研究・統計リテラシー",
       stat_modules: "教材と記事",
@@ -325,14 +349,16 @@ const LANGUAGE_PRESETS = [
       tab_pillar: "3つの柱",
       sec_dir_title: "教育チャンネル一覧",
       sec_teacher_title: "講師・執筆者",
-      sec_teacher_sub: "学習モジュールの監修者、応用研究者、CBT問題作成チーム。",
+      sec_teacher_sub:
+        "学習モジュールの監修者、応用研究者、CBT問題作成チーム。",
       sec_partners_title: "パートナーと関連資料",
       sec_gallery_title: "活動ギャラリーと動画講座",
       gal_all: "すべて",
       gal_photo: "活動写真",
       gal_video: "動画講座",
       sec_comments_title: "読者のコメントと感想",
-      footer_desc: "学習者の自立的な学びを支援する教育ブログ、CBT CAT模擬試験、総合学習記事ポータル。",
+      footer_desc:
+        "学習者の自立的な学びを支援する教育ブログ、CBT CAT模擬試験、総合学習記事ポータル。",
       footer_info_title: "サイト情報",
       footer_about: "RADAMERTAについて",
       footer_archive: "区分アーカイブ",
@@ -344,8 +370,8 @@ const LANGUAGE_PRESETS = [
       nf_home: "ホーム",
       nf_menu: "メニュー",
       nf_training: "演習",
-      nf_creative: "制作"
-    }
+      nf_creative: "制作",
+    },
   },
   {
     id: "ko",
@@ -361,7 +387,8 @@ const LANGUAGE_PRESETS = [
       search_btn: "검색",
       hero_summary_title: "도구 요약",
       sec_shortcut_title: "과목 바로가기 및 학습 분야",
-      sec_shortcut_sub: "아래에서 학습 분야를 선택해 이용 가능한 자료를 미리 보세요.",
+      sec_shortcut_sub:
+        "아래에서 학습 분야를 선택해 이용 가능한 자료를 미리 보세요.",
       btn_view_material: "자료 보기",
       sec_identity_tag: "학습 공간, 응용 연구 및 통계 리터러시",
       stat_modules: "모듈 및 기사",
@@ -379,7 +406,8 @@ const LANGUAGE_PRESETS = [
       gal_photo: "활동 사진",
       gal_video: "영상 튜토리얼",
       sec_comments_title: "독자 댓글 및 후기",
-      footer_desc: "학생과 연구자의 자기주도 학습을 지원하는 교육 블로그, CBT CAT 모의고사 및 학습 아티클 포털.",
+      footer_desc:
+        "학생과 연구자의 자기주도 학습을 지원하는 교육 블로그, CBT CAT 모의고사 및 학습 아티클 포털.",
       footer_info_title: "사이트 정보",
       footer_about: "RADAMERTA 소개",
       footer_archive: "단계별 아카이브",
@@ -391,8 +419,8 @@ const LANGUAGE_PRESETS = [
       nf_home: "홈",
       nf_menu: "메뉴",
       nf_training: "훈련",
-      nf_creative: "창작"
-    }
+      nf_creative: "창작",
+    },
   },
   {
     id: "fr",
@@ -408,9 +436,11 @@ const LANGUAGE_PRESETS = [
       search_btn: "Chercher",
       hero_summary_title: "Résumé de l'outil",
       sec_shortcut_title: "Raccourcis par Discipline & Domaine",
-      sec_shortcut_sub: "Sélectionnez un domaine d'étude ci-dessous pour explorer les ressources.",
+      sec_shortcut_sub:
+        "Sélectionnez un domaine d'étude ci-dessous pour explorer les ressources.",
       btn_view_material: "Voir les Ressources",
-      sec_identity_tag: "Espace d'Apprentissage, Recherche Appliquée & Littératie Statistique",
+      sec_identity_tag:
+        "Espace d'Apprentissage, Recherche Appliquée & Littératie Statistique",
       stat_modules: "Modules & Articles",
       stat_channels: "Niveaux d'Étude",
       stat_tools: "Outils de Simulation",
@@ -419,14 +449,16 @@ const LANGUAGE_PRESETS = [
       tab_pillar: "3 Piliers Clés",
       sec_dir_title: "Répertoire des Canaux Éducatifs",
       sec_teacher_title: "Enseignants & Contributeurs",
-      sec_teacher_sub: "Conservateurs de modules, chercheurs appliqués et auteurs de sujets CBT.",
+      sec_teacher_sub:
+        "Conservateurs de modules, chercheurs appliqués et auteurs de sujets CBT.",
       sec_partners_title: "Partenaires & Ressources Liées",
       sec_gallery_title: "Galerie d'Activités & Tutoriels Vidéo",
       gal_all: "Tout",
       gal_photo: "Photos d'Activités",
       gal_video: "Tutoriels Vidéo",
       sec_comments_title: "Commentaires & Avis des Lecteurs",
-      footer_desc: "Portail éducatif, simulations CBT CAT et articles pédagogiques pour soutenir l'apprentissage autonome.",
+      footer_desc:
+        "Portail éducatif, simulations CBT CAT et articles pédagogiques pour soutenir l'apprentissage autonome.",
       footer_info_title: "INFORMATIONS DU SITE",
       footer_about: "À propos de RADAMERTA",
       footer_archive: "Archives par Niveau",
@@ -438,8 +470,8 @@ const LANGUAGE_PRESETS = [
       nf_home: "Accueil",
       nf_menu: "Menu",
       nf_training: "Formation",
-      nf_creative: "Créativité"
-    }
+      nf_creative: "Créativité",
+    },
   },
   {
     id: "de",
@@ -455,9 +487,11 @@ const LANGUAGE_PRESETS = [
       search_btn: "Suchen",
       hero_summary_title: "Werkzeug-Übersicht",
       sec_shortcut_title: "Fachbereiche & Studienfelder",
-      sec_shortcut_sub: "Wählen Sie unten einen Fachbereich für eine Vorschau der Lernmaterialien.",
+      sec_shortcut_sub:
+        "Wählen Sie unten einen Fachbereich für eine Vorschau der Lernmaterialien.",
       btn_view_material: "Material Ansehen",
-      sec_identity_tag: "Lernraum, Angewandte Forschung & Statistische Kompetenz",
+      sec_identity_tag:
+        "Lernraum, Angewandte Forschung & Statistische Kompetenz",
       stat_modules: "Module & Artikel",
       stat_channels: "Bildungsstufen",
       stat_tools: "Simulationstools",
@@ -466,14 +500,16 @@ const LANGUAGE_PRESETS = [
       tab_pillar: "3 Grundpfeiler",
       sec_dir_title: "Bildungskanal-Verzeichnis",
       sec_teacher_title: "Lehrkräfte & Autoren",
-      sec_teacher_sub: "Kuratoren von Lernmodulen, Forschende und CBT-Aufgabenautoren.",
+      sec_teacher_sub:
+        "Kuratoren von Lernmodulen, Forschende und CBT-Aufgabenautoren.",
       sec_partners_title: "Partner & Lernressourcen",
       sec_gallery_title: "Aktivitätsgalerie & Video-Tutorials",
       gal_all: "Alle",
       gal_photo: "Fotos",
       gal_video: "Video-Tutorials",
       sec_comments_title: "Leserkommentare & Bewertungen",
-      footer_desc: "Bildungsportal, CBT-CAT-Simulationen und Fachartikel zur Förderung des eigenständigen Lernens.",
+      footer_desc:
+        "Bildungsportal, CBT-CAT-Simulationen und Fachartikel zur Förderung des eigenständigen Lernens.",
       footer_info_title: "SEITENINFORMATIONEN",
       footer_about: "Über RADAMERTA",
       footer_archive: "Stufenarchiv",
@@ -485,8 +521,8 @@ const LANGUAGE_PRESETS = [
       nf_home: "Start",
       nf_menu: "Menü",
       nf_training: "Training",
-      nf_creative: "Kreativ"
-    }
+      nf_creative: "Kreativ",
+    },
   },
   {
     id: "es",
@@ -498,13 +534,16 @@ const LANGUAGE_PRESETS = [
       nav_article: "Artículos",
       nav_profile: "Perfil",
       nav_info: "Información",
-      search_placeholder: "Buscar simulaciones CBT, calculadoras o artículos...",
+      search_placeholder:
+        "Buscar simulaciones CBT, calculadoras o artículos...",
       search_btn: "Buscar",
       hero_summary_title: "Resumen del Instrumento",
       sec_shortcut_title: "Accesos por Materia y Área de Estudio",
-      sec_shortcut_sub: "Seleccione un área de estudio abajo para previsualizar los materiales disponibles.",
+      sec_shortcut_sub:
+        "Seleccione un área de estudio abajo para previsualizar los materiales disponibles.",
       btn_view_material: "Ver Material",
-      sec_identity_tag: "Espacio de Aprendizaje, Investigación Aplicada y Alfabetización Estadística",
+      sec_identity_tag:
+        "Espacio de Aprendizaje, Investigación Aplicada y Alfabetización Estadística",
       stat_modules: "Módulos y Artículos",
       stat_channels: "Niveles Educativos",
       stat_tools: "Herramientas CBT",
@@ -513,14 +552,16 @@ const LANGUAGE_PRESETS = [
       tab_pillar: "3 Pilares Clave",
       sec_dir_title: "Directorio de Canales Educativos",
       sec_teacher_title: "Docentes y Colaboradores",
-      sec_teacher_sub: "Curadores de módulos educativos, investigadores y autores de bancos CBT.",
+      sec_teacher_sub:
+        "Curadores de módulos educativos, investigadores y autores de bancos CBT.",
       sec_partners_title: "Aliados y Recursos Relacionados",
       sec_gallery_title: "Galería de Actividades y Videotutoriales",
       gal_all: "Todo",
       gal_photo: "Fotos de Actividades",
       gal_video: "Videotutoriales",
       sec_comments_title: "Comentarios y Opiniones de Lectores",
-      footer_desc: "Portal educativo, simulaciones CBT CAT y artículos formativos para impulsar el aprendizaje autónomo.",
+      footer_desc:
+        "Portal educativo, simulaciones CBT CAT y artículos formativos para impulsar el aprendizaje autónomo.",
       footer_info_title: "INFORMACIÓN DEL SITIO",
       footer_about: "Sobre RADAMERTA",
       footer_archive: "Archivo por Nivel",
@@ -532,9 +573,9 @@ const LANGUAGE_PRESETS = [
       nf_home: "Inicio",
       nf_menu: "Menú",
       nf_training: "Práctica",
-      nf_creative: "Creatividad"
-    }
-  }
+      nf_creative: "Creatividad",
+    },
+  },
 ];
 
 /* ==========================================================================
@@ -544,7 +585,7 @@ const STORAGE_KEYS = {
   theme: "rm_theme_color",
   font: "rm_theme_font",
   lang: "rm_theme_lang",
-  mode: "rm_color_mode"
+  mode: "rm_color_mode",
 };
 
 function getLayoutDefaults() {
@@ -553,7 +594,7 @@ function getLayoutDefaults() {
     theme: customTop?.getAttribute("data-default-theme") || "samudra",
     font: customTop?.getAttribute("data-default-font") || "main",
     lang: customTop?.getAttribute("data-default-lang") || "id",
-    mode: customTop?.getAttribute("data-default-mode") || "light"
+    mode: customTop?.getAttribute("data-default-mode") || "light",
   };
 }
 
@@ -572,7 +613,9 @@ function matchesUrlOrHash(patternListStr) {
   if (raw === "*") return true;
 
   const currentHash = (window.location.hash || "").toLowerCase();
-  const currentPath = (window.location.pathname + window.location.search).toLowerCase();
+  const currentPath = (
+    window.location.pathname + window.location.search
+  ).toLowerCase();
   const currentHref = (window.location.href || "").toLowerCase();
 
   return raw
@@ -581,30 +624,49 @@ function matchesUrlOrHash(patternListStr) {
     .filter(Boolean)
     .some((token) => {
       if (token === "*") return true;
-      if (token.startsWith("#")) return currentHash === token || currentHash.startsWith(`${token}/`) || currentHref.includes(token);
+      if (token.startsWith("#"))
+        return (
+          currentHash === token ||
+          currentHash.startsWith(`${token}/`) ||
+          currentHref.includes(token)
+        );
       return currentPath.includes(token) || currentHref.includes(token);
     });
 }
 
 function readThemeConfig() {
   const cfgRoot = document.getElementById("rm-theme-config");
-  const isWidgetActive = !cfgRoot || cfgRoot.getAttribute("data-showwidget") !== "no";
+  const isWidgetActive =
+    !cfgRoot || cfgRoot.getAttribute("data-showwidget") !== "no";
 
   const readFlag = (key, defaultYes, defaultTargets, defaultExclude) => {
-    const el = isWidgetActive ? cfgRoot?.querySelector(`[data-cfg="${key}"]`) : null;
-    const rawVal = (el?.getAttribute("data-value") || (defaultYes ? "yes" : "no")).trim().toLowerCase();
+    const el = isWidgetActive
+      ? cfgRoot?.querySelector(`[data-cfg="${key}"]`)
+      : null;
+    const rawVal = (
+      el?.getAttribute("data-value") || (defaultYes ? "yes" : "no")
+    )
+      .trim()
+      .toLowerCase();
     if (rawVal === "no") return false;
 
-    const targets = el?.hasAttribute("data-targets") ? el.getAttribute("data-targets") : defaultTargets;
-    const exclude = el?.hasAttribute("data-exclude") ? el.getAttribute("data-exclude") : (defaultExclude || "");
+    const targets = el?.hasAttribute("data-targets")
+      ? el.getAttribute("data-targets")
+      : defaultTargets;
+    const exclude = el?.hasAttribute("data-exclude")
+      ? el.getAttribute("data-exclude")
+      : defaultExclude || "";
 
     if (exclude && matchesUrlOrHash(exclude)) return false;
     if (targets && targets.trim() !== "*") return matchesUrlOrHash(targets);
     return true;
   };
 
-  const tocEl = isWidgetActive ? cfgRoot?.querySelector('[data-cfg="autoToc"]') : null;
-  const tocDefaultOpen = (tocEl?.getAttribute("data-open") || "no").trim().toLowerCase() === "yes";
+  const tocEl = isWidgetActive
+    ? cfgRoot?.querySelector('[data-cfg="autoToc"]')
+    : null;
+  const tocDefaultOpen =
+    (tocEl?.getAttribute("data-open") || "no").trim().toLowerCase() === "yes";
 
   return {
     showTopbar: readFlag("showTopbar", true, "*"),
@@ -626,7 +688,7 @@ function readThemeConfig() {
     showPostPager: readFlag("showPostPager", true, "*"),
     showComments: readFlag("showComments", true, "*"),
     showA11yBar: readFlag("showA11yBar", true, "*", "#!noa11y"),
-    protectArticleCopy: readFlag("protectArticleCopy", false, "*")
+    protectArticleCopy: readFlag("protectArticleCopy", false, "*"),
   };
 }
 
@@ -669,26 +731,33 @@ function makePortraitAvatar(initials, bg1, bg2) {
 }
 
 /* ==========================================================================
-   [04] SECTION 0A & 3: PRELOADER, LOGO URL, VERIFIKASI LISENSI & UJI COBA 2 MENIT
-   Catatan:
-   - Tidak ada fungsi generator keygen di dalam file tema.
-   - Verifikasi membaca #rm-license-slot (1 Tema = 1 Blog ID) menggunakan SHA-256.
+   [04] SECTION 0A & 3: PRELOADER, LOGO URL, VERIFIKASI LISENSI (OFFLINE + GAS)
+        & UJI COBA: 9 MENIT -> PERINGATAN 2 MENIT -> REDIRECT radamerta.id
    ========================================================================== */
-const RM_TRIAL_DURATION_MS = 120 * 1000; // 2 Menit (120 detik)
-const RM_TRIAL_STORAGE_KEY = "rm_license_trial_v2";
+const RM_TRIAL_DURATION_MS = 9 * 60 * 1000; // 9 Menit sebelum peringatan muncul
+const RM_WARNING_DURATION_MS = 2 * 60 * 1000; // 2 Menit peringatan sebelum redirect
+const RM_TOTAL_LOCK_MS = RM_TRIAL_DURATION_MS + RM_WARNING_DURATION_MS; // 11 Menit total
+const RM_REDIRECT_URL = "https://radamerta.id";
+const RM_TRIAL_STORAGE_KEY = "rm_license_trial_v3";
 
 function rmSha256Hex(message) {
   const K = [
-    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
-    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
-    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
-    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
-    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
-    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
-    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
-    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1,
+    0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3,
+    0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786,
+    0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147,
+    0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13,
+    0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b,
+    0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a,
+    0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208,
+    0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
   ];
-  const H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+  const H = [
+    0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c,
+    0x1f83d9ab, 0x5be0cd19,
+  ];
   const rotr = (n, x) => (x >>> n) | (x << (32 - n));
 
   const bytes = new TextEncoder().encode(message);
@@ -706,8 +775,10 @@ function rmSha256Hex(message) {
   for (let offset = 0; offset < paddedLen; offset += 64) {
     for (let i = 0; i < 16; i++) w[i] = view.getUint32(offset + i * 4, false);
     for (let i = 16; i < 64; i++) {
-      const s0 = (rotr(7, w[i - 15]) ^ rotr(18, w[i - 15]) ^ (w[i - 15] >>> 3)) >>> 0;
-      const s1 = (rotr(17, w[i - 2]) ^ rotr(19, w[i - 2]) ^ (w[i - 2] >>> 10)) >>> 0;
+      const s0 =
+        (rotr(7, w[i - 15]) ^ rotr(18, w[i - 15]) ^ (w[i - 15] >>> 3)) >>> 0;
+      const s1 =
+        (rotr(17, w[i - 2]) ^ rotr(19, w[i - 2]) ^ (w[i - 2] >>> 10)) >>> 0;
       w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
     }
 
@@ -720,14 +791,24 @@ function rmSha256Hex(message) {
       const maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
       const temp2 = (S0 + maj) >>> 0;
 
-      h = g; g = f; f = e; e = (d + temp1) >>> 0;
-      d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+      h = g;
+      g = f;
+      f = e;
+      e = (d + temp1) >>> 0;
+      d = c;
+      c = b;
+      b = a;
+      a = (temp1 + temp2) >>> 0;
     }
 
-    H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0;
-    H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
-    H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0;
-    H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+    H[0] = (H[0] + a) >>> 0;
+    H[1] = (H[1] + b) >>> 0;
+    H[2] = (H[2] + c) >>> 0;
+    H[3] = (H[3] + d) >>> 0;
+    H[4] = (H[4] + e) >>> 0;
+    H[5] = (H[5] + f) >>> 0;
+    H[6] = (H[6] + g) >>> 0;
+    H[7] = (H[7] + h) >>> 0;
   }
 
   return H.map((val) => val.toString(16).padStart(8, "0")).join("");
@@ -736,23 +817,50 @@ function rmSha256Hex(message) {
 function getLicenseContext() {
   const licSlot = document.getElementById("rm-license-slot");
   const customTop = document.getElementById("sec-custom-top");
-  const rawBlogId = (licSlot?.getAttribute("data-blog-id") || customTop?.getAttribute("data-blog-id") || "RDM-2026-001").trim();
-  const rawKey = (licSlot?.getAttribute("data-license-key") || customTop?.getAttribute("data-license-key") || "").trim().toUpperCase();
-  const rawHost = (window.location.hostname || "").toLowerCase().replace(/^www\./, "");
+  const rawBlogId = (
+    licSlot?.getAttribute("data-blog-id") ||
+    customTop?.getAttribute("data-blog-id") ||
+    "RDM-2026-001"
+  ).trim();
+  const rawKey = (
+    licSlot?.getAttribute("data-license-key") ||
+    customTop?.getAttribute("data-license-key") ||
+    ""
+  )
+    .trim()
+    .toUpperCase();
+  const rawGasUrl = (
+    licSlot?.getAttribute("data-license-gas-url") ||
+    customTop?.getAttribute("data-license-gas-url") ||
+    ""
+  ).trim();
+  const rawHost = (window.location.hostname || "")
+    .toLowerCase()
+    .replace(/^www\./, "");
   const normalizedHost = rawHost || "local-preview";
-  const isBloggerPreview = rawHost === "blogger.com" || rawHost.endsWith(".blogger.com") || rawHost.endsWith(".bp.blogspot.com");
+  const isBloggerPreview =
+    rawHost === "blogger.com" ||
+    rawHost.endsWith(".blogger.com") ||
+    rawHost.endsWith(".bp.blogspot.com") ||
+    (document.body && document.body.id === "layout");
+  const isRedirectTarget =
+    rawHost === "radamerta.id" || rawHost.endsWith(".radamerta.id");
 
   return {
     blogId: rawBlogId.toUpperCase(),
     host: normalizedHost,
     inputKey: rawKey,
-    isBloggerPreview
+    gasUrl: rawGasUrl,
+    isBloggerPreview,
+    isRedirectTarget,
   };
 }
 
 function verifyLicenseToken(blogId, inputKey) {
   if (!blogId || !inputKey) return false;
-  const s = [82, 68, 77, 35, 50, 48, 50, 54, 33, 75, 101, 121].map((c) => String.fromCharCode(c)).join("");
+  const s = [82, 68, 77, 35, 50, 48, 50, 54, 33, 75, 101, 121]
+    .map((c) => String.fromCharCode(c))
+    .join("");
   const digest = rmSha256Hex(`${s}:${blogId}:RADAMERTA-LIC-V1`).toUpperCase();
   const expected = `RDM-${digest.slice(0, 4)}-${digest.slice(12, 16)}-${digest.slice(24, 28)}-${digest.slice(36, 40)}`;
   if (inputKey.length !== expected.length) return false;
@@ -763,31 +871,55 @@ function verifyLicenseToken(blogId, inputKey) {
   return diff === 0;
 }
 
+async function verifyLicenseWithGas(gasUrl, blogId, inputKey) {
+  if (!gasUrl || !blogId || !inputKey) return null;
+  const sep = gasUrl.includes("?") ? "&" : "?";
+  const url = `${gasUrl}${sep}blogId=${encodeURIComponent(blogId)}&key=${encodeURIComponent(inputKey)}`;
+
+  let controller = null;
+  let timeoutId = null;
+  try {
+    if (typeof AbortController !== "undefined") {
+      controller = new AbortController();
+      timeoutId = setTimeout(() => controller.abort(), 8000);
+    }
+    const res = await fetch(
+      url,
+      controller ? { signal: controller.signal } : undefined,
+    );
+    if (!res.ok) return null;
+    const data = await res.json();
+    return {
+      valid: data?.valid === true,
+      status: String(data?.status || ""),
+      message: String(data?.message || ""),
+    };
+  } catch {
+    return null;
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId);
+  }
+}
+
 function initPreloaderAndAssets() {
   const uploadSlot = document.getElementById("rm-upload-image-slot");
-  const siteLogoEl = document.getElementById("rm-site-logo");
-  if (siteLogoEl) {
-    const customLogoUrl = uploadSlot?.getAttribute("data-logo-url")?.trim();
-    const fallbackLogoSvg = `data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#1D4ED8"/><path d="M18 20h10a6 6 0 016 6v20a4 4 0 00-4-4H18V20zm28 0H36a6 6 0 00-6 6v20a4 4 0 014-4h12V20z" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/></svg>')}`;
-    siteLogoEl.src = customLogoUrl || fallbackLogoSvg;
-    siteLogoEl.onerror = () => { siteLogoEl.src = fallbackLogoSvg; };
-  }
+  const fallbackBookSvg = (bg) =>
+    `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="${bg}"/><path d="M18 20h10a6 6 0 016 6v20a4 4 0 00-4-4H18V20zm28 0H36a6 6 0 00-6 6v20a4 4 0 014-4h12V20z" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/></svg>`)}`;
 
-  const identityLogoEl = document.getElementById("rm-identity-logo-img");
-  if (identityLogoEl) {
-    const customIdentityUrl = uploadSlot?.getAttribute("data-logo-url")?.trim();
-    const fallbackIdentitySvg = `data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0F172A"/><path d="M18 20h10a6 6 0 016 6v20a4 4 0 00-4-4H18V20zm28 0H36a6 6 0 00-6 6v20a4 4 0 014-4h12V20z" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/></svg>')}`;
-    identityLogoEl.src = customIdentityUrl || fallbackIdentitySvg;
-    identityLogoEl.onerror = () => { identityLogoEl.src = fallbackIdentitySvg; };
-  }
-
-  const footerLogoEl = document.getElementById("rm-footer-logo-img");
-  if (footerLogoEl) {
-    const customFooterUrl = uploadSlot?.getAttribute("data-logo-url")?.trim();
-    const fallbackFooterSvg = `data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#1D4ED8"/><path d="M18 20h10a6 6 0 016 6v20a4 4 0 00-4-4H18V20zm28 0H36a6 6 0 00-6 6v20a4 4 0 014-4h12V20z" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/></svg>')}`;
-    footerLogoEl.src = customFooterUrl || fallbackFooterSvg;
-    footerLogoEl.onerror = () => { footerLogoEl.src = fallbackFooterSvg; };
-  }
+  const customLogoUrl = uploadSlot?.getAttribute("data-logo-url")?.trim();
+  [
+    { id: "rm-site-logo", bg: "#1D4ED8" },
+    { id: "rm-identity-logo-img", bg: "#0F172A" },
+    { id: "rm-footer-logo-img", bg: "#1D4ED8" },
+  ].forEach(({ id, bg }) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const fb = fallbackBookSvg(bg);
+    el.src = customLogoUrl || fb;
+    el.onerror = () => {
+      el.src = fb;
+    };
+  });
 
   const preloader = document.getElementById("sec-preloader");
   const statusEl = document.getElementById("rm-license-status");
@@ -795,15 +927,18 @@ function initPreloaderAndAssets() {
 
   try {
     const ctx = getLicenseContext();
-    const isLicensed = ctx.isBloggerPreview || verifyLicenseToken(ctx.blogId, ctx.inputKey);
+    const isOfflineLicensed =
+      ctx.isBloggerPreview || verifyLicenseToken(ctx.blogId, ctx.inputKey);
 
     if (statusEl) {
       if (ctx.isBloggerPreview) {
         statusEl.textContent = "Mode Pratinjau Tata Letak Blogger";
-      } else if (isLicensed) {
+      } else if (isOfflineLicensed) {
         statusEl.textContent = `Lisensi Resmi Aktif (${ctx.inputKey.slice(0, 8)}...)`;
+      } else if (ctx.gasUrl && ctx.inputKey) {
+        statusEl.textContent = "Memverifikasi Lisensi Server...";
       } else {
-        statusEl.textContent = "Mode Uji Coba Aktif (Maks. 2 Menit)";
+        statusEl.textContent = "Mode Uji Coba Aktif (9 Menit)";
       }
     }
   } finally {
@@ -815,6 +950,7 @@ function initPreloaderAndAssets() {
 
 function initLicenseLockSystem() {
   const ctx = getLicenseContext();
+  const statusEl = document.getElementById("rm-license-status");
   const pill = document.getElementById("rm-trial-pill");
   const countdownEl = document.getElementById("rm-trial-countdown");
   const lockModal = document.getElementById("rm-license-lock-modal");
@@ -827,114 +963,179 @@ function initLicenseLockSystem() {
   const copyLabelEl = document.getElementById("rm-lic-copy-label");
   const reloadBtn = document.getElementById("rm-lic-reload-btn");
 
-  const isLicensed = ctx.isBloggerPreview || verifyLicenseToken(ctx.blogId, ctx.inputKey);
-
-  if (isLicensed) {
-    localStorage.removeItem(RM_TRIAL_STORAGE_KEY);
+  const unlockUI = (labelText) => {
+    try {
+      localStorage.removeItem(RM_TRIAL_STORAGE_KEY);
+    } catch {}
+    if (statusEl && labelText) statusEl.textContent = labelText;
     if (pill) pill.classList.add("hidden");
     if (lockModal) lockModal.classList.add("hidden");
     document.body.classList.remove("rm-is-locked");
-    return;
-  }
-
-  if (blogIdEl) blogIdEl.textContent = ctx.blogId;
-  if (hostEl) hostEl.textContent = ctx.host;
-
-  const fingerprint = ctx.blogId;
-  let startedAt = Date.now();
-  try {
-    const saved = JSON.parse(localStorage.getItem(RM_TRIAL_STORAGE_KEY) || "null");
-    if (saved && saved.fp === fingerprint && typeof saved.t === "number") {
-      startedAt = saved.t;
-    } else {
-      localStorage.setItem(RM_TRIAL_STORAGE_KEY, JSON.stringify({ fp: fingerprint, t: startedAt }));
-    }
-  } catch {
-    startedAt = Date.now();
-  }
-
-  let trialTimerId = null;
-
-  const formatRemaining = (ms) => {
-    const totalSec = Math.max(0, Math.ceil(ms / 1000));
-    const mins = String(Math.floor(totalSec / 60)).padStart(2, "0");
-    const secs = String(totalSec % 60).padStart(2, "0");
-    return `${mins}:${secs}`;
   };
 
-  const openModal = (isExpired) => {
-    if (!lockModal) return;
-    if (titleEl) {
-      titleEl.textContent = isExpired ? "Masa Uji Coba Berakhir" : "Informasi Lisensi RADAMERTA";
+  const runTrialAndRedirect = (serverMsg) => {
+    if (blogIdEl) blogIdEl.textContent = ctx.blogId;
+    if (hostEl) hostEl.textContent = ctx.host;
+
+    const fingerprint = ctx.blogId;
+    let startedAt = Date.now();
+    try {
+      const saved = JSON.parse(
+        localStorage.getItem(RM_TRIAL_STORAGE_KEY) || "null",
+      );
+      if (saved && saved.fp === fingerprint && typeof saved.t === "number") {
+        startedAt = saved.t;
+      } else {
+        localStorage.setItem(
+          RM_TRIAL_STORAGE_KEY,
+          JSON.stringify({ fp: fingerprint, t: startedAt }),
+        );
+      }
+    } catch {
+      startedAt = Date.now();
     }
-    if (subtitleEl) {
-      subtitleEl.textContent = isExpired
-        ? "Masa uji coba 2 menit telah habis atau kode lisensi tidak cocok dengan Blog ID ini. Masukkan kode lisensi resmi melalui Tata Letak Blogger."
-        : "Tema sedang berjalan dalam masa uji coba 2 menit. Dapatkan dan pasang kode lisensi berdasarkan Blog ID Anda melalui Tata Letak Blogger.";
-    }
-    if (closeBtn) closeBtn.classList.toggle("hidden", isExpired);
-    lockModal.classList.remove("hidden");
-    document.body.classList.toggle("rm-is-locked", isExpired);
-  };
 
-  const tickTrial = () => {
-    const now = Date.now();
-    const elapsed = now < startedAt ? RM_TRIAL_DURATION_MS : now - startedAt;
-    const remaining = Math.max(0, RM_TRIAL_DURATION_MS - elapsed);
+    let trialTimerId = null;
 
-    if (countdownEl) countdownEl.textContent = formatRemaining(remaining);
+    const formatRemaining = (ms) => {
+      const totalSec = Math.max(0, Math.ceil(ms / 1000));
+      const mins = String(Math.floor(totalSec / 60)).padStart(2, "0");
+      const secs = String(totalSec % 60).padStart(2, "0");
+      return `${mins}:${secs}`;
+    };
 
-    if (remaining <= 0) {
+    const openInfoModal = () => {
+      if (!lockModal) return;
+      if (titleEl) titleEl.textContent = "Informasi Lisensi RADAMERTA";
+      if (subtitleEl) {
+        subtitleEl.textContent = serverMsg
+          ? `${serverMsg} Tema berjalan dalam masa uji coba 9 menit.`
+          : "Tema sedang berjalan dalam masa uji coba 9 menit. Pasang kode lisensi resmi berdasarkan Blog ID Anda melalui Tata Letak Blogger.";
+      }
+      if (closeBtn) closeBtn.classList.remove("hidden");
+      lockModal.classList.remove("hidden");
+      document.body.classList.remove("rm-is-locked");
+    };
+
+    const openWarningModal = (redirectRemainingMs) => {
+      if (!lockModal) return;
+      if (titleEl) titleEl.textContent = "Masa Uji Coba Berakhir";
+      if (subtitleEl) {
+        subtitleEl.textContent =
+          `Masa uji coba 9 menit telah berakhir atau lisensi tidak aktif. ` +
+          `Halaman akan otomatis dialihkan ke radamerta.id dalam ${formatRemaining(redirectRemainingMs)}.`;
+      }
+      if (closeBtn) closeBtn.classList.add("hidden");
+      lockModal.classList.remove("hidden");
+      document.body.classList.add("rm-is-locked");
+    };
+
+    const tickTrial = () => {
+      const now = Date.now();
+      const elapsed = now < startedAt ? RM_TOTAL_LOCK_MS : now - startedAt;
+
+      // FASE 1: 0 s/d 9 menit (Masa uji coba normal)
+      if (elapsed < RM_TRIAL_DURATION_MS) {
+        const trialLeft = RM_TRIAL_DURATION_MS - elapsed;
+        if (countdownEl) countdownEl.textContent = formatRemaining(trialLeft);
+        if (pill) pill.classList.remove("hidden");
+        return;
+      }
+
+      // FASE 2: 9 s/d 11 menit (Tampilkan peringatan + hitung mundur 2 menit)
+      if (elapsed < RM_TOTAL_LOCK_MS) {
+        const warnLeft = RM_TOTAL_LOCK_MS - elapsed;
+        if (pill) pill.classList.add("hidden");
+        openWarningModal(warnLeft);
+        return;
+      }
+
+      // FASE 3: >= 11 menit (Redirect otomatis ke radamerta.id)
       if (trialTimerId) {
         clearInterval(trialTimerId);
         trialTimerId = null;
       }
       if (pill) pill.classList.add("hidden");
-      openModal(true);
-    } else if (pill) {
-      pill.classList.remove("hidden");
+      openWarningModal(0);
+
+      // Hindari redirect saat di editor/iframe Blogger atau sudah berada di radamerta.id
+      if (!ctx.isRedirectTarget && window.top === window.self) {
+        window.location.replace(RM_REDIRECT_URL);
+      }
+    };
+
+    if (pill) {
+      pill.addEventListener("click", () => {
+        const elapsed = Date.now() - startedAt;
+        if (elapsed < RM_TRIAL_DURATION_MS) {
+          openInfoModal();
+        } else {
+          openWarningModal(Math.max(0, RM_TOTAL_LOCK_MS - elapsed));
+        }
+      });
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        const elapsed = Date.now() - startedAt;
+        if (elapsed < RM_TRIAL_DURATION_MS && lockModal) {
+          lockModal.classList.add("hidden");
+        }
+      });
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        const textToCopy = `Blog ID: ${ctx.blogId}`;
+        try {
+          await navigator.clipboard.writeText(textToCopy);
+          if (copyLabelEl) copyLabelEl.textContent = "Tersalin!";
+          setTimeout(() => {
+            if (copyLabelEl) copyLabelEl.textContent = "Salin ID";
+          }, 1800);
+        } catch {
+          if (copyLabelEl) copyLabelEl.textContent = "Salin Manual di Atas";
+        }
+      });
+    }
+
+    if (reloadBtn) {
+      reloadBtn.addEventListener("click", () => window.location.reload());
+    }
+
+    tickTrial();
+    if (Date.now() - startedAt < RM_TOTAL_LOCK_MS) {
+      trialTimerId = setInterval(tickTrial, 1000);
     }
   };
 
-  if (pill) {
-    pill.addEventListener("click", () => {
-      const elapsed = Date.now() - startedAt;
-      openModal(elapsed >= RM_TRIAL_DURATION_MS);
-    });
+  // 1. Jika di editor/preview Blogger atau lisensi offline valid -> langsung buka
+  if (ctx.isBloggerPreview) {
+    unlockUI("Mode Pratinjau Tata Letak Blogger");
+    return;
   }
 
-  if (closeBtn) {
-    closeBtn.addEventListener("click", () => {
-      const elapsed = Date.now() - startedAt;
-      if (elapsed < RM_TRIAL_DURATION_MS && lockModal) {
-        lockModal.classList.add("hidden");
-      }
-    });
+  if (verifyLicenseToken(ctx.blogId, ctx.inputKey)) {
+    unlockUI(`Lisensi Resmi Aktif (${ctx.inputKey.slice(0, 8)}...)`);
+    return;
   }
 
-  if (copyBtn) {
-    copyBtn.addEventListener("click", async () => {
-      const textToCopy = `Blog ID: ${ctx.blogId}`;
-      try {
-        await navigator.clipboard.writeText(textToCopy);
-        if (copyLabelEl) copyLabelEl.textContent = "Tersalin!";
-        setTimeout(() => {
-          if (copyLabelEl) copyLabelEl.textContent = "Salin ID & Host";
-        }, 1800);
-      } catch {
-        if (copyLabelEl) copyLabelEl.textContent = "Salin Manual di Atas";
-      }
-    });
+  // 2. Jika ada URL GAS Lisensi & key terisi -> verifikasi ke Google Sheets (GAS)
+  if (ctx.gasUrl && ctx.inputKey) {
+    verifyLicenseWithGas(ctx.gasUrl, ctx.blogId, ctx.inputKey).then(
+      (result) => {
+        if (result && result.valid) {
+          unlockUI(`Lisensi Server Aktif (${ctx.blogId})`);
+        } else {
+          runTrialAndRedirect(result?.message || "");
+        }
+      },
+    );
+    return;
   }
 
-  if (reloadBtn) {
-    reloadBtn.addEventListener("click", () => window.location.reload());
-  }
-
-  tickTrial();
-  if (Date.now() - startedAt < RM_TRIAL_DURATION_MS) {
-    trialTimerId = setInterval(tickTrial, 1000);
-  }
+  // 3. Tanpa lisensi -> mulai alur uji coba 9 menit + peringatan 2 menit + redirect
+  runTrialAndRedirect("");
 }
 
 /* ==========================================================================
@@ -942,7 +1143,8 @@ function initLicenseLockSystem() {
    [05] PENGELOLA TEMA WARNA, TIPOGRAFI DINAMIS, BAHASA & DARK/LIGHT MODE
    ========================================================================== */
 function applyColorTheme(themeId) {
-  const matched = COLOR_PRESETS.find((t) => t.id === themeId) || COLOR_PRESETS[0];
+  const matched =
+    COLOR_PRESETS.find((t) => t.id === themeId) || COLOR_PRESETS[0];
   activeThemeId = matched.id;
   document.documentElement.setAttribute("data-theme", activeThemeId);
   localStorage.setItem(STORAGE_KEYS.theme, activeThemeId);
@@ -994,7 +1196,7 @@ const RM_GT_LANG_MAP = {
   ko: "ko",
   fr: "fr",
   de: "de",
-  es: "es"
+  es: "es",
 };
 
 let rmGtScriptLoaded = false;
@@ -1009,34 +1211,47 @@ function rmProtectNoTranslate() {
     "#rm-lic-host",
     "#rm-sc-code",
     ".rm-id-stat-num",
-    ".rm-partner-logo"
+    ".rm-partner-logo",
   ];
   document.querySelectorAll(selectors.join(",")).forEach((el) => {
     el.classList.add("notranslate");
     el.setAttribute("translate", "no");
   });
 
-  document.querySelectorAll("#sec-header .rm-h1, #sec-footer .rm-h1, #sec-preloader .rm-h1").forEach((brandEl) => {
-    brandEl.classList.add("notranslate");
-    brandEl.setAttribute("translate", "no");
-  });
+  document
+    .querySelectorAll(
+      "#sec-header .rm-h1, #sec-footer .rm-h1, #sec-preloader .rm-h1",
+    )
+    .forEach((brandEl) => {
+      brandEl.classList.add("notranslate");
+      brandEl.setAttribute("translate", "no");
+    });
 }
 
 function rmSetGoogTransCookie(targetCode) {
   try {
     const val = targetCode && targetCode !== "id" ? `/id/${targetCode}` : "";
-    const expires = val ? "max-age=86400" : "expires=Thu, 01 Jan 1970 00:00:00 UTC";
+    const expires = val
+      ? "max-age=86400"
+      : "expires=Thu, 01 Jan 1970 00:00:00 UTC";
     document.cookie = `googtrans=${val}; path=/; ${expires}`;
 
     const host = window.location.hostname || "";
-    if (host && host !== "localhost" && host !== "127.0.0.1" && host.includes(".")) {
+    if (
+      host &&
+      host !== "localhost" &&
+      host !== "127.0.0.1" &&
+      host.includes(".")
+    ) {
       document.cookie = `googtrans=${val}; path=/; domain=.${host}; ${expires}`;
     }
   } catch {}
 }
 
 function rmHasActiveGoogTransCookie() {
-  return /(?:^|;\s*)googtrans=\/id\/(?!id(?:;|$))[^;]+/.test(document.cookie || "");
+  return /(?:^|;\s*)googtrans=\/id\/(?!id(?:;|$))[^;]+/.test(
+    document.cookie || "",
+  );
 }
 
 function rmTriggerGoogTransCombo(targetCode) {
@@ -1064,7 +1279,9 @@ function rmGetGoogleLangCode(langId) {
 
 function rmGetAllGoogleLangCodes() {
   return Array.from(
-    new Set(LANGUAGE_PRESETS.map((l) => rmGetGoogleLangCode(l.id)).filter(Boolean))
+    new Set(
+      LANGUAGE_PRESETS.map((l) => rmGetGoogleLangCode(l.id)).filter(Boolean),
+    ),
   ).join(",");
 }
 
@@ -1113,18 +1330,21 @@ function syncGoogleTranslate(langId, isUserAction) {
           {
             pageLanguage: "id",
             includedLanguages: rmGetAllGoogleLangCodes(),
-            autoDisplay: false
+            autoDisplay: false,
           },
-          "rm-google-translate-el"
+          "rm-google-translate-el",
         );
         rmTriggerGoogTransCombo(gtCode);
       } catch {}
     };
 
     const script = document.createElement("script");
-    script.src = "https://translate.google.com/translate_a/element.js?cb=rmGoogleTranslateInit";
+    script.src =
+      "https://translate.google.com/translate_a/element.js?cb=rmGoogleTranslateInit";
     script.async = true;
-    script.onerror = () => { rmGtScriptLoaded = false; };
+    script.onerror = () => {
+      rmGtScriptLoaded = false;
+    };
     document.head.appendChild(script);
   } else {
     rmTriggerGoogTransCombo(gtCode);
@@ -1133,7 +1353,8 @@ function syncGoogleTranslate(langId, isUserAction) {
 
 function applyLanguage(langId, isUserAction = false) {
   const prevLang = localStorage.getItem(STORAGE_KEYS.lang) || DEFAULTS.lang;
-  const lang = LANGUAGE_PRESETS.find((l) => l.id === langId) || LANGUAGE_PRESETS[0];
+  const lang =
+    LANGUAGE_PRESETS.find((l) => l.id === langId) || LANGUAGE_PRESETS[0];
   const baseDict = LANGUAGE_PRESETS[0].dict;
   activeLangId = lang.id;
   document.documentElement.setAttribute("lang", lang.id);
@@ -1165,7 +1386,8 @@ function applyColorMode(mode) {
   const sunIcon = document.getElementById("rm-icon-sun");
   const moonIcon = document.getElementById("rm-icon-moon");
 
-  if (toggleBtn) toggleBtn.setAttribute("aria-pressed", String(validMode === "light"));
+  if (toggleBtn)
+    toggleBtn.setAttribute("aria-pressed", String(validMode === "light"));
   if (sunIcon) sunIcon.classList.toggle("hidden", validMode === "light");
   if (moonIcon) moonIcon.classList.toggle("hidden", validMode === "dark");
 }
@@ -1187,11 +1409,21 @@ function renderTopDrawerContent() {
   const defColor = COLOR_PRESETS[0];
   const otherColors = COLOR_PRESETS.slice(1);
 
-  const activeLangObj = LANGUAGE_PRESETS.find((l) => l.id === activeLangId) || defLang;
-  const activeFontObj = FONT_PRESETS.find((f) => f.id === activeFontId) || defFont;
-  const activeColorObj = COLOR_PRESETS.find((c) => c.id === activeThemeId) || defColor;
+  const activeLangObj =
+    LANGUAGE_PRESETS.find((l) => l.id === activeLangId) || defLang;
+  const activeFontObj =
+    FONT_PRESETS.find((f) => f.id === activeFontId) || defFont;
+  const activeColorObj =
+    COLOR_PRESETS.find((c) => c.id === activeThemeId) || defColor;
 
-  const buildAccItem = (key, title, activeLabel, iconSvg, defaultBtnHtml, choicesGridHtml) => {
+  const buildAccItem = (
+    key,
+    title,
+    activeLabel,
+    iconSvg,
+    defaultBtnHtml,
+    choicesGridHtml,
+  ) => {
     const isOpen = activePresetAcc === key;
     return `
       <div class="rm-preset-acc-item ${isOpen ? "is-open" : ""}" data-preset-acc="${key}">
@@ -1232,9 +1464,10 @@ function renderTopDrawerContent() {
       </button>`,
       otherLangs
         .map(
-          (l) => `<button type="button" class="rm-drawer-grid-btn ${activeLangId === l.id ? "is-active" : ""}" data-select-lang="${l.id}"><span class="text-xs font-semibold truncate">${l.name}</span><span class="rm-mono text-[10px] opacity-70 shrink-0">${l.code}</span></button>`
+          (l) =>
+            `<button type="button" class="rm-drawer-grid-btn ${activeLangId === l.id ? "is-active" : ""}" data-select-lang="${l.id}"><span class="text-xs font-semibold truncate">${l.name}</span><span class="rm-mono text-[10px] opacity-70 shrink-0">${l.code}</span></button>`,
         )
-        .join("")
+        .join(""),
     ) +
     buildAccItem(
       "font",
@@ -1247,9 +1480,10 @@ function renderTopDrawerContent() {
       </button>`,
       otherFonts
         .map(
-          (f) => `<button type="button" class="rm-drawer-grid-btn ${activeFontId === f.id ? "is-active" : ""}" data-select-font="${f.id}"><span class="text-xs font-semibold truncate">${f.name}</span><span class="rm-mono text-[10px] opacity-70 shrink-0">Aa</span></button>`
+          (f) =>
+            `<button type="button" class="rm-drawer-grid-btn ${activeFontId === f.id ? "is-active" : ""}" data-select-font="${f.id}"><span class="text-xs font-semibold truncate">${f.name}</span><span class="rm-mono text-[10px] opacity-70 shrink-0">Aa</span></button>`,
         )
-        .join("")
+        .join(""),
     ) +
     buildAccItem(
       "color",
@@ -1265,9 +1499,10 @@ function renderTopDrawerContent() {
       </button>`,
       otherColors
         .map(
-          (c) => `<button type="button" class="rm-drawer-grid-btn ${activeThemeId === c.id ? "is-active" : ""}" data-select-color="${c.id}"><span class="text-xs font-semibold truncate">${c.name}</span><span class="flex items-center gap-1 shrink-0"><span class="w-3 h-3 rounded-full border border-white/25" style="background:${c.primary}"></span><span class="w-2.5 h-2.5 rounded-full border border-white/25" style="background:${c.accent}"></span></span></button>`
+          (c) =>
+            `<button type="button" class="rm-drawer-grid-btn ${activeThemeId === c.id ? "is-active" : ""}" data-select-color="${c.id}"><span class="text-xs font-semibold truncate">${c.name}</span><span class="flex items-center gap-1 shrink-0"><span class="w-3 h-3 rounded-full border border-white/25" style="background:${c.primary}"></span><span class="w-2.5 h-2.5 rounded-full border border-white/25" style="background:${c.accent}"></span></span></button>`,
         )
-        .join("")
+        .join(""),
     );
 
   // [CATATAN REVISI] Buka/tutup accordion langsung di DOM tanpa merusak target klik
@@ -1281,7 +1516,9 @@ function renderTopDrawerContent() {
       // Tutup semua accordion item
       listEl.querySelectorAll("[data-preset-acc]").forEach((item) => {
         item.classList.remove("is-open");
-        item.querySelector(".rm-preset-acc-header")?.setAttribute("aria-expanded", "false");
+        item
+          .querySelector(".rm-preset-acc-header")
+          ?.setAttribute("aria-expanded", "false");
         item.querySelector(".rm-preset-acc-body")?.classList.add("hidden");
       });
 
@@ -1289,7 +1526,9 @@ function renderTopDrawerContent() {
       if (!isAlreadyOpen && currentItem) {
         currentItem.classList.add("is-open");
         btn.setAttribute("aria-expanded", "true");
-        currentItem.querySelector(".rm-preset-acc-body")?.classList.remove("hidden");
+        currentItem
+          .querySelector(".rm-preset-acc-body")
+          ?.classList.remove("hidden");
         activePresetAcc = key;
       } else {
         activePresetAcc = null;
@@ -1297,10 +1536,28 @@ function renderTopDrawerContent() {
     });
   });
 
-  listEl.querySelectorAll("[data-select-lang]").forEach((b) => b.addEventListener("click", () => applyLanguage(b.getAttribute("data-select-lang"), true)));
+  listEl
+    .querySelectorAll("[data-select-lang]")
+    .forEach((b) =>
+      b.addEventListener("click", () =>
+        applyLanguage(b.getAttribute("data-select-lang"), true),
+      ),
+    );
 
-  listEl.querySelectorAll("[data-select-font]").forEach((b) => b.addEventListener("click", () => applyFontPreset(b.getAttribute("data-select-font"))));
-  listEl.querySelectorAll("[data-select-color]").forEach((b) => b.addEventListener("click", () => applyColorTheme(b.getAttribute("data-select-color"))));
+  listEl
+    .querySelectorAll("[data-select-font]")
+    .forEach((b) =>
+      b.addEventListener("click", () =>
+        applyFontPreset(b.getAttribute("data-select-font")),
+      ),
+    );
+  listEl
+    .querySelectorAll("[data-select-color]")
+    .forEach((b) =>
+      b.addEventListener("click", () =>
+        applyColorTheme(b.getAttribute("data-select-color")),
+      ),
+    );
 }
 
 /* ==========================================================================
@@ -1317,8 +1574,12 @@ function closeAllDropdowns(exceptKey = null) {
       wrapper.setAttribute("data-open", "false");
       if (menu) {
         menu.classList.add("hidden");
-        menu.querySelectorAll("[data-subdropdown-menu]").forEach((s) => s.classList.add("hidden"));
-        menu.querySelectorAll("[data-subdropdown-trigger]").forEach((t) => t.setAttribute("aria-expanded", "false"));
+        menu
+          .querySelectorAll("[data-subdropdown-menu]")
+          .forEach((s) => s.classList.add("hidden"));
+        menu
+          .querySelectorAll("[data-subdropdown-trigger]")
+          .forEach((t) => t.setAttribute("aria-expanded", "false"));
       }
       if (trigger) trigger.setAttribute("aria-expanded", "false");
     }
@@ -1396,7 +1657,8 @@ function initHeaderAndDrawer() {
   const modeToggle = document.getElementById("rm-mode-toggle");
   if (modeToggle) {
     modeToggle.addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-mode") || DEFAULTS.mode;
+      const current =
+        document.documentElement.getAttribute("data-mode") || DEFAULTS.mode;
       applyColorMode(current === "dark" ? "light" : "dark");
     });
   }
@@ -1432,12 +1694,18 @@ function initHeaderAndDrawer() {
       e.stopPropagation();
       const key = btn.getAttribute("data-subdropdown-trigger");
       const parentMenu = btn.closest("[data-dropdown-menu]");
-      const targetSub = parentMenu?.querySelector(`[data-subdropdown-menu="${key}"]`);
+      const targetSub = parentMenu?.querySelector(
+        `[data-subdropdown-menu="${key}"]`,
+      );
       if (!parentMenu || !targetSub) return;
 
       const willOpen = targetSub.classList.contains("hidden");
-      parentMenu.querySelectorAll("[data-subdropdown-menu]").forEach((m) => m.classList.add("hidden"));
-      parentMenu.querySelectorAll("[data-subdropdown-trigger]").forEach((t) => t.setAttribute("aria-expanded", "false"));
+      parentMenu
+        .querySelectorAll("[data-subdropdown-menu]")
+        .forEach((m) => m.classList.add("hidden"));
+      parentMenu
+        .querySelectorAll("[data-subdropdown-trigger]")
+        .forEach((t) => t.setAttribute("aria-expanded", "false"));
 
       if (willOpen) {
         targetSub.classList.remove("hidden");
@@ -1459,15 +1727,23 @@ function initHeaderAndDrawer() {
     });
   }
 
- if (searchForm && searchInput) {
+  if (searchForm && searchInput) {
     searchForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const q = searchInput.value.trim();
       if (!q) return;
 
       const host = (window.location.hostname || "").toLowerCase();
-      const hasAtom = Boolean(document.querySelector('link[rel="alternate"][type="application/atom+xml"]'));
-      if (host.includes("blogspot.") || hasAtom || window.RM_BLOG_STATE?.isLive) {
+      const hasAtom = Boolean(
+        document.querySelector(
+          'link[rel="alternate"][type="application/atom+xml"]',
+        ),
+      );
+      if (
+        host.includes("blogspot.") ||
+        hasAtom ||
+        window.RM_BLOG_STATE?.isLive
+      ) {
         window.location.href = `/search?q=${encodeURIComponent(q)}`;
         return;
       }
@@ -1492,7 +1768,9 @@ function initHeaderAndDrawer() {
     });
 
     mobileDrawer.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => mobileDrawer.classList.add("hidden"));
+      link.addEventListener("click", () =>
+        mobileDrawer.classList.add("hidden"),
+      );
     });
   }
 
@@ -1506,16 +1784,24 @@ function initHeaderAndDrawer() {
       const willOpen = panel.classList.contains("hidden");
 
       // Tutup seluruh panel Level 1 & reset Level 2/3 di dalamnya
-      document.querySelectorAll("[data-accordion-panel]").forEach((otherPanel) => {
-        otherPanel.classList.add("hidden");
-        otherPanel.querySelectorAll("[data-mobile-subpanel]").forEach((subP) => subP.classList.add("hidden"));
-        otherPanel.querySelectorAll("[data-mobile-subtrigger]").forEach((subT) => subT.setAttribute("aria-expanded", "false"));
-      });
-      document.querySelectorAll("[data-accordion-trigger]").forEach((otherBtn) => {
-        otherBtn.setAttribute("aria-expanded", "false");
-        const caret = otherBtn.querySelector(".rm-m-caret");
-        if (caret) caret.style.transform = "rotate(0deg)";
-      });
+      document
+        .querySelectorAll("[data-accordion-panel]")
+        .forEach((otherPanel) => {
+          otherPanel.classList.add("hidden");
+          otherPanel
+            .querySelectorAll("[data-mobile-subpanel]")
+            .forEach((subP) => subP.classList.add("hidden"));
+          otherPanel
+            .querySelectorAll("[data-mobile-subtrigger]")
+            .forEach((subT) => subT.setAttribute("aria-expanded", "false"));
+        });
+      document
+        .querySelectorAll("[data-accordion-trigger]")
+        .forEach((otherBtn) => {
+          otherBtn.setAttribute("aria-expanded", "false");
+          const caret = otherBtn.querySelector(".rm-m-caret");
+          if (caret) caret.style.transform = "rotate(0deg)";
+        });
 
       if (willOpen) {
         panel.classList.remove("hidden");
@@ -1532,13 +1818,19 @@ function initHeaderAndDrawer() {
       e.stopPropagation();
       const id = btn.getAttribute("data-mobile-subtrigger");
       const subbox = btn.closest(".rm-mobile-subbox");
-      const targetPanel = subbox?.querySelector(`[data-mobile-subpanel="${id}"]`);
+      const targetPanel = subbox?.querySelector(
+        `[data-mobile-subpanel="${id}"]`,
+      );
       if (!subbox || !targetPanel) return;
 
       const willOpen = targetPanel.classList.contains("hidden");
 
-      subbox.querySelectorAll("[data-mobile-subpanel]").forEach((p) => p.classList.add("hidden"));
-      subbox.querySelectorAll("[data-mobile-subtrigger]").forEach((t) => t.setAttribute("aria-expanded", "false"));
+      subbox
+        .querySelectorAll("[data-mobile-subpanel]")
+        .forEach((p) => p.classList.add("hidden"));
+      subbox
+        .querySelectorAll("[data-mobile-subtrigger]")
+        .forEach((t) => t.setAttribute("aria-expanded", "false"));
 
       if (willOpen) {
         targetPanel.classList.remove("hidden");
@@ -1558,14 +1850,20 @@ function initHeaderAndDrawer() {
 
       // 1. Tutup Preset Drawer jika klik di luar kartu .rm-top-drawer-card
       if (drawer && !drawer.classList.contains("hidden")) {
-        if (!target.closest(".rm-top-drawer-card") && !target.closest("[data-open-drawer]")) {
+        if (
+          !target.closest(".rm-top-drawer-card") &&
+          !target.closest("[data-open-drawer]")
+        ) {
           closeTopDrawer();
         }
       }
 
       // 2. Tutup Search Bar jika klik di luar #rm-search-bar
       if (searchBar && !searchBar.classList.contains("hidden")) {
-        if (!target.closest("#rm-search-bar") && !target.closest("#rm-search-toggle")) {
+        if (
+          !target.closest("#rm-search-bar") &&
+          !target.closest("#rm-search-toggle")
+        ) {
           closeSearchBar();
         }
       }
@@ -1583,13 +1881,18 @@ function initHeaderAndDrawer() {
           !target.closest("#rm-mobile-menu-toggle")
         ) {
           closeMobileDrawer();
-          if (mobileMenuToggle) mobileMenuToggle.setAttribute("aria-expanded", "false");
+          if (mobileMenuToggle)
+            mobileMenuToggle.setAttribute("aria-expanded", "false");
         }
       }
 
       // 5. Klik di luar kartu Modal Media -> Video mengecil (tetap tampil & jalan); Foto menutup
       const mediaModal = document.getElementById("rm-media-modal");
-      if (mediaModal && !mediaModal.classList.contains("hidden") && !mediaModal.classList.contains("is-mini")) {
+      if (
+        mediaModal &&
+        !mediaModal.classList.contains("hidden") &&
+        !mediaModal.classList.contains("is-mini")
+      ) {
         if (target === mediaModal) {
           if (typeof window.RM_MINIMIZE_OR_CLOSE_MEDIA === "function") {
             window.RM_MINIMIZE_OR_CLOSE_MEDIA();
@@ -1599,7 +1902,7 @@ function initHeaderAndDrawer() {
         }
       }
     },
-    true
+    true,
   );
 
   // Tombol Escape
@@ -1609,9 +1912,14 @@ function initHeaderAndDrawer() {
       closeSearchBar();
       closeAllDropdowns();
       closeMobileDrawer();
-      if (mobileMenuToggle) mobileMenuToggle.setAttribute("aria-expanded", "false");
+      if (mobileMenuToggle)
+        mobileMenuToggle.setAttribute("aria-expanded", "false");
       const mediaModal = document.getElementById("rm-media-modal");
-      if (mediaModal && !mediaModal.classList.contains("hidden") && !mediaModal.classList.contains("is-mini")) {
+      if (
+        mediaModal &&
+        !mediaModal.classList.contains("hidden") &&
+        !mediaModal.classList.contains("is-mini")
+      ) {
         if (typeof window.RM_MINIMIZE_OR_CLOSE_MEDIA === "function") {
           window.RM_MINIMIZE_OR_CLOSE_MEDIA();
         }
@@ -1644,7 +1952,10 @@ function initScrollBehaviors() {
 
   const getHeaderCoverPoint = () => {
     const topbarH = topbar ? topbar.offsetHeight : 0;
-    const headerH = header && !header.classList.contains("is-sticky") ? header.offsetHeight : 64;
+    const headerH =
+      header && !header.classList.contains("is-sticky")
+        ? header.offsetHeight
+        : 64;
     return Math.max(80, topbarH + headerH);
   };
 
@@ -1652,7 +1963,10 @@ function initScrollBehaviors() {
 
   const updateOnScroll = () => {
     const currentY = window.scrollY;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const maxScroll = Math.max(
+      1,
+      document.documentElement.scrollHeight - window.innerHeight,
+    );
     const ratio = Math.min(1, Math.max(0, currentY / maxScroll));
     const isDesktop = window.innerWidth >= 1024;
 
@@ -1662,13 +1976,19 @@ function initScrollBehaviors() {
       ringFill.style.strokeDashoffset = offset.toFixed(2);
     }
 
-    const isHeaderHidden = document.documentElement.classList.contains("rm-hide-header");
-    const isAppNavfloat = document.documentElement.classList.contains("rm-app-navfloat-mode");
+    const isHeaderHidden =
+      document.documentElement.classList.contains("rm-hide-header");
+    const isAppNavfloat = document.documentElement.classList.contains(
+      "rm-app-navfloat-mode",
+    );
     const isHeaderCovered = !isHeaderHidden && currentY >= stickyThreshold;
 
     if (header) {
       header.classList.toggle("is-sticky", isHeaderCovered);
-      if (shell) shell.style.paddingTop = isHeaderCovered ? `${header.offsetHeight}px` : "0px";
+      if (shell)
+        shell.style.paddingTop = isHeaderCovered
+          ? `${header.offsetHeight}px`
+          : "0px";
     }
 
     // BTT hanya muncul di Desktop bersamaan saat sticky aktif (atau menjelang bawah bila tanpa header)
@@ -1684,12 +2004,18 @@ function initScrollBehaviors() {
         navfloat.classList.remove("is-hidden");
       } else if (isAppNavfloat) {
         // Halaman Aplikasi (#!app): hanya muncul tepat saat mencapai akhir scroll
-        const isAtBottom = maxScroll > 40 && (currentY + window.innerHeight >= document.documentElement.scrollHeight - 24);
+        const isAtBottom =
+          maxScroll > 40 &&
+          currentY + window.innerHeight >=
+            document.documentElement.scrollHeight - 24;
         navfloat.classList.toggle("is-hidden", !isAtBottom);
       } else if (isHeaderHidden) {
         // Halaman bersih tanpa header (#!clean): muncul setelah scroll > 240px kecuali 3/4 akhir footer
         let passedFooter = false;
-        if (footerEl && !document.documentElement.classList.contains("rm-hide-footer")) {
+        if (
+          footerEl &&
+          !document.documentElement.classList.contains("rm-hide-footer")
+        ) {
           const footerTop = currentY + footerEl.getBoundingClientRect().top;
           const footerThreeQuarterY = footerTop + footerEl.offsetHeight * 0.75;
           passedFooter = currentY + window.innerHeight >= footerThreeQuarterY;
@@ -1699,7 +2025,10 @@ function initScrollBehaviors() {
         navfloat.classList.add("is-hidden");
       } else {
         let passedThreeQuarterFooter = false;
-        if (footerEl && !document.documentElement.classList.contains("rm-hide-footer")) {
+        if (
+          footerEl &&
+          !document.documentElement.classList.contains("rm-hide-footer")
+        ) {
           const footerTop = currentY + footerEl.getBoundingClientRect().top;
           const footerThreeQuarterY = footerTop + footerEl.offsetHeight * 0.75;
           const viewportBottom = currentY + window.innerHeight;
@@ -1712,17 +2041,23 @@ function initScrollBehaviors() {
     }
   };
 
-  if (bttFloat) bttFloat.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  if (bttFloat)
+    bttFloat.addEventListener("click", () =>
+      window.scrollTo({ top: 0, behavior: "smooth" }),
+    );
   if (aiBtn) {
     aiBtn.addEventListener("click", () => {
-      const target = document.getElementById("sec-main") || document.getElementById("sec-banner");
+      const target =
+        document.getElementById("sec-main") ||
+        document.getElementById("sec-banner");
       if (target) target.scrollIntoView({ behavior: "smooth" });
     });
   }
 
   window.addEventListener("scroll", updateOnScroll, { passive: true });
   window.addEventListener("resize", () => {
-    if (header && !header.classList.contains("is-sticky")) stickyThreshold = getHeaderCoverPoint();
+    if (header && !header.classList.contains("is-sticky"))
+      stickyThreshold = getHeaderCoverPoint();
     updateOnScroll();
   });
   updateOnScroll();
@@ -1743,10 +2078,25 @@ const HERO_SLIDES = [
     ctaHref: "page.html",
     imageUrl: makeHeroIllustration("SIMULASI CBT CAT", "#1D4ED8", "#0F172A"),
     metrics: [
-      { label: "Format Ujian", value: "CAT Waktu Nyata", detail: "Simulasi mengacu pada alur tes CAT sebenarnya lengkap dengan hitung mundur waktu otomatis." },
-      { label: "Komposisi Soal", value: "Numerik & Logika", detail: "Mencakup deret angka, aritmetika sosial, penalaran verbal, dan pemahaman bacaan." },
-      { label: "Evaluasi Skor", value: "Pembahasan Otomatis", detail: "Kunci jawaban dan analisis skor langsung tampil setelah seluruh soal diselesaikan." }
-    ]
+      {
+        label: "Format Ujian",
+        value: "CAT Waktu Nyata",
+        detail:
+          "Simulasi mengacu pada alur tes CAT sebenarnya lengkap dengan hitung mundur waktu otomatis.",
+      },
+      {
+        label: "Komposisi Soal",
+        value: "Numerik & Logika",
+        detail:
+          "Mencakup deret angka, aritmetika sosial, penalaran verbal, dan pemahaman bacaan.",
+      },
+      {
+        label: "Evaluasi Skor",
+        value: "Pembahasan Otomatis",
+        detail:
+          "Kunci jawaban dan analisis skor langsung tampil setelah seluruh soal diselesaikan.",
+      },
+    ],
   },
   {
     badge: "PERANGKAT AKADEMIK MAHASISWA",
@@ -1758,10 +2108,25 @@ const HERO_SLIDES = [
     ctaHref: "page.html",
     imageUrl: makeHeroIllustration("KALKULATOR UAS UT", "#0284C7", "#0F172A"),
     metrics: [
-      { label: "Skema Penilaian", value: "Tuton & TMK", detail: "Mendukung bobot Tutorial Online (30%), Tuweb/TTM (50%), serta Tugas Mata Kuliah (20%)." },
-      { label: "Konversi Mutu", value: "A s.d. E", detail: "Otomatis memetakan skor akhir numerik ke rentang huruf mutu akademik Universitas Terbuka." },
-      { label: "Akurasi Rumus", value: "100% Panduan", detail: "Menyertakan validasi syarat ambang batas minimal 30% skor UAS agar kontribusi aktif." }
-    ]
+      {
+        label: "Skema Penilaian",
+        value: "Tuton & TMK",
+        detail:
+          "Mendukung bobot Tutorial Online (30%), Tuweb/TTM (50%), serta Tugas Mata Kuliah (20%).",
+      },
+      {
+        label: "Konversi Mutu",
+        value: "A s.d. E",
+        detail:
+          "Otomatis memetakan skor akhir numerik ke rentang huruf mutu akademik Universitas Terbuka.",
+      },
+      {
+        label: "Akurasi Rumus",
+        value: "100% Panduan",
+        detail:
+          "Menyertakan validasi syarat ambang batas minimal 30% skor UAS agar kontribusi aktif.",
+      },
+    ],
   },
   {
     badge: "INSTRUMEN PENDATAAN EKONOMI",
@@ -1773,11 +2138,26 @@ const HERO_SLIDES = [
     ctaHref: "page.html",
     imageUrl: makeHeroIllustration("KALKULATOR SE2026", "#047857", "#064E3B"),
     metrics: [
-      { label: "Klasifikasi", value: "KBLI & Skala Usaha", detail: "Membantu pencocokan kategori usaha mikro, kecil, maupun menengah berdasarkan omzet." },
-      { label: "Perhitungan", value: "Omzet & Laba Bersih", detail: "Memisahkan komponen pendapatan kotor dan beban operasional bulanan secara rapi." },
-      { label: "Standar Data", value: "Sensus Ekonomi 2026", detail: "Dirancang selaras dengan kebutuhan pendataan lapangan Sensus Ekonomi mendatang." }
-    ]
-  }
+      {
+        label: "Klasifikasi",
+        value: "KBLI & Skala Usaha",
+        detail:
+          "Membantu pencocokan kategori usaha mikro, kecil, maupun menengah berdasarkan omzet.",
+      },
+      {
+        label: "Perhitungan",
+        value: "Omzet & Laba Bersih",
+        detail:
+          "Memisahkan komponen pendapatan kotor dan beban operasional bulanan secara rapi.",
+      },
+      {
+        label: "Standar Data",
+        value: "Sensus Ekonomi 2026",
+        detail:
+          "Dirancang selaras dengan kebutuhan pendataan lapangan Sensus Ekonomi mendatang.",
+      },
+    ],
+  },
 ];
 
 function initHeroSlider() {
@@ -1785,7 +2165,10 @@ function initHeroSlider() {
   const track = document.getElementById("rm-hero-track");
   if (!slider || !track) return;
 
-  const customHeroUrl = document.getElementById("rm-upload-image-slot")?.getAttribute("data-hero-bg-url")?.trim();
+  const customHeroUrl = document
+    .getElementById("rm-upload-image-slot")
+    ?.getAttribute("data-hero-bg-url")
+    ?.trim();
   let activeSlides = HERO_SLIDES;
   try {
     const jsonEl = document.getElementById("rm-hero-slides-json");
@@ -1800,15 +2183,19 @@ function initHeroSlider() {
   let autoPlayTimer = null;
   let touchStartX = 0;
 
-  track.innerHTML = activeSlides.map((slide, sIdx) => {
-    const imgSrc = customHeroUrl || slide.imageUrl;
-    const dotsHtml = activeSlides.map(
-      (_, dIdx) => `<button type="button" class="rm-hero-dot ${dIdx === sIdx ? "is-active" : ""}" data-hero-dot="${dIdx}" aria-label="Slide ${dIdx + 1}"></button>`
-    ).join("");
+  track.innerHTML = activeSlides
+    .map((slide, sIdx) => {
+      const imgSrc = customHeroUrl || slide.imageUrl;
+      const dotsHtml = activeSlides
+        .map(
+          (_, dIdx) =>
+            `<button type="button" class="rm-hero-dot ${dIdx === sIdx ? "is-active" : ""}" data-hero-dot="${dIdx}" aria-label="Slide ${dIdx + 1}"></button>`,
+        )
+        .join("");
 
-    const navTabsHtml = slide.metrics
-      .map(
-        (m, mIdx) => `
+      const navTabsHtml = slide.metrics
+        .map(
+          (m, mIdx) => `
       <button
         type="button"
         role="tab"
@@ -1818,15 +2205,18 @@ function initHeroSlider() {
       >
         ${m.label}
       </button>
-    `
-      )
-      .join("");
+    `,
+        )
+        .join("");
 
       const firstM = slide.metrics[0];
-    const headingTag = sIdx === 1 ? "h1" : "h2";
-    const imgAttr = sIdx === 1 ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
+      const headingTag = sIdx === 1 ? "h1" : "h2";
+      const imgAttr =
+        sIdx === 1
+          ? 'fetchpriority="high" decoding="async"'
+          : 'loading="lazy" decoding="async"';
 
-    return `
+      return `
       <div class="rm-hero-slide-item grid grid-cols-1 lg:grid-cols-12 items-stretch">
         <div class="lg:col-span-5 rm-hero-media-pane relative min-h-[200px] sm:min-h-[250px] lg:min-h-full">
           <img src="${imgSrc}" alt="Ilustrasi ${slide.title}" width="800" height="600" ${imgAttr} class="w-full h-full object-cover block" />
@@ -1882,7 +2272,8 @@ function initHeroSlider() {
         </div>
       </div>
     `;
-  }).join("");
+    })
+    .join("");
 
   const goToSlide = (nextIdx) => {
     activeIndex = ((nextIdx % total) + total) % total;
@@ -1894,18 +2285,43 @@ function initHeroSlider() {
     autoPlayTimer = setInterval(() => goToSlide(activeIndex + 1), 6500);
   };
   const stopAutoPlay = () => {
-    if (autoPlayTimer) { clearInterval(autoPlayTimer); autoPlayTimer = null; }
+    if (autoPlayTimer) {
+      clearInterval(autoPlayTimer);
+      autoPlayTimer = null;
+    }
   };
-  const restartAutoPlay = () => { stopAutoPlay(); startAutoPlay(); };
+  const restartAutoPlay = () => {
+    stopAutoPlay();
+    startAutoPlay();
+  };
 
-  track.querySelectorAll("[data-hero-prev]").forEach((b) => b.addEventListener("click", () => { goToSlide(activeIndex - 1); restartAutoPlay(); }));
-  track.querySelectorAll("[data-hero-next]").forEach((b) => b.addEventListener("click", () => { goToSlide(activeIndex + 1); restartAutoPlay(); }));
-  track.querySelectorAll("[data-hero-dot]").forEach((b) => b.addEventListener("click", () => { goToSlide(Number(b.getAttribute("data-hero-dot"))); restartAutoPlay(); }));
+  track.querySelectorAll("[data-hero-prev]").forEach((b) =>
+    b.addEventListener("click", () => {
+      goToSlide(activeIndex - 1);
+      restartAutoPlay();
+    }),
+  );
+  track.querySelectorAll("[data-hero-next]").forEach((b) =>
+    b.addEventListener("click", () => {
+      goToSlide(activeIndex + 1);
+      restartAutoPlay();
+    }),
+  );
+  track.querySelectorAll("[data-hero-dot]").forEach((b) =>
+    b.addEventListener("click", () => {
+      goToSlide(Number(b.getAttribute("data-hero-dot")));
+      restartAutoPlay();
+    }),
+  );
 
   // Interaktivitas Navtabs Ringkasan Instrumen
   track.querySelectorAll("[data-summary-tab]").forEach((tabBtn) => {
     tabBtn.addEventListener("click", () => {
-      const [sIdx, mIdx] = tabBtn.getAttribute("data-summary-tab").split("-").map(Number);    const slide = activeSlides[sIdx];
+      const [sIdx, mIdx] = tabBtn
+        .getAttribute("data-summary-tab")
+        .split("-")
+        .map(Number);
+      const slide = activeSlides[sIdx];
       const metric = slide?.metrics[mIdx];
       if (!metric) return;
 
@@ -1928,11 +2344,24 @@ function initHeroSlider() {
 
   slider.addEventListener("mouseenter", stopAutoPlay);
   slider.addEventListener("mouseleave", startAutoPlay);
-  slider.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-  slider.addEventListener("touchend", (e) => {
-    const diffX = e.changedTouches[0].screenX - touchStartX;
-    if (Math.abs(diffX) > 45) { goToSlide(diffX < 0 ? activeIndex + 1 : activeIndex - 1); restartAutoPlay(); }
-  }, { passive: true });
+  slider.addEventListener(
+    "touchstart",
+    (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    },
+    { passive: true },
+  );
+  slider.addEventListener(
+    "touchend",
+    (e) => {
+      const diffX = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diffX) > 45) {
+        goToSlide(diffX < 0 ? activeIndex + 1 : activeIndex - 1);
+        restartAutoPlay();
+      }
+    },
+    { passive: true },
+  );
 
   goToSlide(activeIndex);
   startAutoPlay();
@@ -1943,14 +2372,78 @@ function initHeroSlider() {
    [10] PINTASAN 8 MATA PELAJARAN & PANEL PREVIEW (4 KIRI | 4 KANAN)
    ========================================================================== */
 const SHORTCUT_SUBJECTS = [
-  { id: "matematika", code: "MTK-01", name: "Matematika", modules: 42, desc: "Kumpulan modul aljabar, kalkulus dasar, statistika terapan, serta bank soal numerik CBT.", href: "#sec-main", icon: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>` },
-  { id: "ipa", code: "IPA-02", name: "IPA", modules: 38, desc: "Ringkasan konsep fisika, kimia, dan biologi terpadu lengkap dengan eksperimen virtual.", href: "#sec-main", icon: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>` },
-  { id: "ips", code: "IPS-03", name: "IPS", modules: 35, desc: "Pembahasan geografi, sejarah, sosiologi, serta analisis ekonomi mikro-makro.", href: "#sec-main", icon: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>` },
-  { id: "english", code: "ENG-04", name: "English", modules: 30, desc: "Panduan tata bahasa, reading comprehension akademik, dan kosakata TOEFL/IELTS.", href: "#sec-main", icon: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>` },
-  { id: "mandarin", code: "MAN-05", name: "Mandarin", modules: 18, desc: "Pengenalan pinyin, nada dasar, penulisan aksara Hanzi esensial, serta percakapan HSK.", href: "#sec-main", icon: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>` },
-  { id: "indonesia", code: "IND-06", name: "Indonesia", modules: 40, desc: "Materi EYD V, teknik penulisan karya ilmiah, analisis teks sastra, dan penalaran verbal.", href: "#sec-main", icon: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>` },
-  { id: "arab", code: "ARB-07", name: "Arab", modules: 24, desc: "Kaidah nahwu-shorof dasar, mufrodat harian, latihan membaca teks, dan keterampilan istima'.", href: "#sec-main", icon: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>` },
-  { id: "pkn", code: "PKN-08", name: "PKN", modules: 28, desc: "Wawasan kebangsaan, Pancasila, UUD 1945, sistem tata negara, serta integritas warga.", href: "#sec-main", icon: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>` }
+  {
+    id: "matematika",
+    code: "MTK-01",
+    name: "Matematika",
+    modules: 42,
+    desc: "Kumpulan modul aljabar, kalkulus dasar, statistika terapan, serta bank soal numerik CBT.",
+    href: "#sec-main",
+    icon: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>`,
+  },
+  {
+    id: "ipa",
+    code: "IPA-02",
+    name: "IPA",
+    modules: 38,
+    desc: "Ringkasan konsep fisika, kimia, dan biologi terpadu lengkap dengan eksperimen virtual.",
+    href: "#sec-main",
+    icon: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>`,
+  },
+  {
+    id: "ips",
+    code: "IPS-03",
+    name: "IPS",
+    modules: 35,
+    desc: "Pembahasan geografi, sejarah, sosiologi, serta analisis ekonomi mikro-makro.",
+    href: "#sec-main",
+    icon: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+  },
+  {
+    id: "english",
+    code: "ENG-04",
+    name: "English",
+    modules: 30,
+    desc: "Panduan tata bahasa, reading comprehension akademik, dan kosakata TOEFL/IELTS.",
+    href: "#sec-main",
+    icon: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>`,
+  },
+  {
+    id: "mandarin",
+    code: "MAN-05",
+    name: "Mandarin",
+    modules: 18,
+    desc: "Pengenalan pinyin, nada dasar, penulisan aksara Hanzi esensial, serta percakapan HSK.",
+    href: "#sec-main",
+    icon: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>`,
+  },
+  {
+    id: "indonesia",
+    code: "IND-06",
+    name: "Indonesia",
+    modules: 40,
+    desc: "Materi EYD V, teknik penulisan karya ilmiah, analisis teks sastra, dan penalaran verbal.",
+    href: "#sec-main",
+    icon: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>`,
+  },
+  {
+    id: "arab",
+    code: "ARB-07",
+    name: "Arab",
+    modules: 24,
+    desc: "Kaidah nahwu-shorof dasar, mufrodat harian, latihan membaca teks, dan keterampilan istima'.",
+    href: "#sec-main",
+    icon: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>`,
+  },
+  {
+    id: "pkn",
+    code: "PKN-08",
+    name: "PKN",
+    modules: 28,
+    desc: "Wawasan kebangsaan, Pancasila, UUD 1945, sistem tata negara, serta integritas warga.",
+    href: "#sec-main",
+    icon: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>`,
+  },
 ];
 
 function initShortcutSection() {
@@ -1968,10 +2461,13 @@ function initShortcutSection() {
   let activeSubjectId = SHORTCUT_SUBJECTS[0].id;
 
   const getModuleCount = (item) => {
-    if (window.RM_BLOG_STATE?.isLive && Array.isArray(window.RM_BLOG_STATE.posts)) {
+    if (
+      window.RM_BLOG_STATE?.isLive &&
+      Array.isArray(window.RM_BLOG_STATE.posts)
+    ) {
       const target = item.name.toLowerCase();
       const matched = window.RM_BLOG_STATE.posts.filter((p) =>
-        (p.labels || []).some((lbl) => lbl.toLowerCase() === target)
+        (p.labels || []).some((lbl) => lbl.toLowerCase() === target),
       ).length;
       if (matched > 0) return matched;
     }
@@ -1979,7 +2475,8 @@ function initShortcutSection() {
   };
 
   const updatePreview = (subjectId) => {
-    const item = SHORTCUT_SUBJECTS.find((s) => s.id === subjectId) || SHORTCUT_SUBJECTS[0];
+    const item =
+      SHORTCUT_SUBJECTS.find((s) => s.id === subjectId) || SHORTCUT_SUBJECTS[0];
     activeSubjectId = item.id;
     const countVal = getModuleCount(item);
     const targetHref = window.RM_BLOG_STATE?.isLive
@@ -2016,7 +2513,9 @@ function initShortcutSection() {
     rightEl.innerHTML = SHORTCUT_SUBJECTS.slice(4, 8).map(renderCard).join("");
 
     gridEl.querySelectorAll("[data-shortcut-id]").forEach((btn) => {
-      btn.addEventListener("click", () => updatePreview(btn.getAttribute("data-shortcut-id")));
+      btn.addEventListener("click", () =>
+        updatePreview(btn.getAttribute("data-shortcut-id")),
+      );
     });
 
     updatePreview(activeSubjectId);
@@ -2058,7 +2557,9 @@ function initIdentityNavtabs() {
 
   // Animasi Hitung Angka Statistik (Count-Up saat terlihat di layar)
   const statsWrap = document.getElementById("rm-id-stats-wrap");
-  const statNums = document.querySelectorAll(".rm-id-stat-num[data-count-target]");
+  const statNums = document.querySelectorAll(
+    ".rm-id-stat-num[data-count-target]",
+  );
   if (!statsWrap || statNums.length === 0) return;
 
   let hasAnimated = false;
@@ -2104,7 +2605,7 @@ function initIdentityNavtabs() {
           }
         });
       },
-      { threshold: 0.2 }
+      { threshold: 0.2 },
     );
     observer.observe(statsWrap);
   } else {
@@ -2119,7 +2620,7 @@ function initIdentityNavtabs() {
 window.RM_BLOG_STATE = {
   isLive: false,
   totalResults: 0,
-  posts: []
+  posts: [],
 };
 
 function rmEscapeHtml(str) {
@@ -2132,7 +2633,9 @@ function rmEscapeHtml(str) {
 }
 
 function rmClampDescToTotal(_title, desc, maxDesc = 150) {
-  const cleanDesc = String(desc || "").replace(/\s+/g, " ").trim();
+  const cleanDesc = String(desc || "")
+    .replace(/\s+/g, " ")
+    .trim();
   if (!cleanDesc) return "";
   if (cleanDesc.length <= maxDesc) return cleanDesc;
   const cut = cleanDesc.slice(0, maxDesc - 3);
@@ -2148,7 +2651,20 @@ function rmStripHtml(html) {
 
 function rmFormatIndoDate(isoStr) {
   if (!isoStr) return "";
-  const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+  const months = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "Mei",
+    "Jun",
+    "Jul",
+    "Agu",
+    "Sep",
+    "Okt",
+    "Nov",
+    "Des",
+  ];
   const d = new Date(isoStr);
   if (Number.isNaN(d.getTime())) return "";
   return `${String(d.getDate()).padStart(2, "0")} ${months[d.getMonth()]} ${d.getFullYear()}`;
@@ -2162,9 +2678,12 @@ function rmMapBloggerEntry(entry, idx) {
   const wordCount = plain ? plain.split(" ").length : 120;
   const readMins = Math.max(2, Math.ceil(wordCount / 180));
   const labels = (entry.category || []).map((c) => c.term).filter(Boolean);
-  const altLink = (entry.link || []).find((l) => l.rel === "alternate")?.href || "post.html";
+  const altLink =
+    (entry.link || []).find((l) => l.rel === "alternate")?.href || "post.html";
   const rawThumb = entry.media$thumbnail?.url || "";
-  const thumb = rawThumb ? rawThumb.replace(/\/s\d+(-c)?\//, "/w640-h360-c/") : "";
+  const thumb = rawThumb
+    ? rawThumb.replace(/\/s\d+(-c)?\//, "/w640-h360-c/")
+    : "";
   const author = entry.author?.[0]?.name?.$t || "Redaksi Radamerta";
 
   return {
@@ -2178,16 +2697,24 @@ function rmMapBloggerEntry(entry, idx) {
     views: "-",
     readTime: `${readMins} mnt baca`,
     href: altLink,
-    thumb
+    thumb,
   };
 }
 
 function initBloggerFeedAdapter() {
   const feedSlot = document.getElementById("rm-blog-feed-slot");
-  const mode = (feedSlot?.getAttribute("data-feed-source") || "auto").trim().toLowerCase();
-  const customUrl = (feedSlot?.getAttribute("data-feed-url") || "").trim().replace(/\/$/, "");
+  const mode = (feedSlot?.getAttribute("data-feed-source") || "auto")
+    .trim()
+    .toLowerCase();
+  const customUrl = (feedSlot?.getAttribute("data-feed-url") || "")
+    .trim()
+    .replace(/\/$/, "");
   const host = (window.location.hostname || "").toLowerCase();
-  const hasBloggerAtom = Boolean(document.querySelector('link[rel="alternate"][type="application/atom+xml"]'));
+  const hasBloggerAtom = Boolean(
+    document.querySelector(
+      'link[rel="alternate"][type="application/atom+xml"]',
+    ),
+  );
   const isBloggerHost = host.includes("blogspot.") || hasBloggerAtom;
 
   if (mode === "local") return;
@@ -2198,29 +2725,40 @@ function initBloggerFeedAdapter() {
     if (!Array.isArray(entries) || entries.length === 0) return;
 
     const mapped = entries.map(rmMapBloggerEntry);
-    const totalResults = Number(payload?.feed?.openSearch$totalResults?.$t) || mapped.length;
+    const totalResults =
+      Number(payload?.feed?.openSearch$totalResults?.$t) || mapped.length;
 
     window.RM_BLOG_STATE = {
       isLive: true,
       totalResults,
-      posts: mapped
+      posts: mapped,
     };
 
-    const firstStat = document.querySelector('#rm-id-stats-wrap .rm-id-stat-num[data-count-target]');
+    const firstStat = document.querySelector(
+      "#rm-id-stats-wrap .rm-id-stat-num[data-count-target]",
+    );
     if (firstStat) {
       firstStat.setAttribute("data-count-target", String(totalResults));
       firstStat.setAttribute("data-count-suffix", "");
       firstStat.textContent = String(totalResults);
     }
 
-    if (typeof window.RM_REFRESH_CHANNELS === "function") window.RM_REFRESH_CHANNELS();
-    if (typeof window.RM_REFRESH_TEACHERS === "function") window.RM_REFRESH_TEACHERS();
-    if (typeof window.RM_REFRESH_STUDIES === "function") window.RM_REFRESH_STUDIES();
-    if (typeof window.RM_REFRESH_SHORTCUTS === "function") window.RM_REFRESH_SHORTCUTS();
-    if (typeof window.RM_REFRESH_BLOG1 === "function") window.RM_REFRESH_BLOG1();
-    if (typeof window.RM_REFRESH_AUTHOR === "function") window.RM_REFRESH_AUTHOR();
-    if (typeof window.RM_REFRESH_STATS === "function") window.RM_REFRESH_STATS();
-    if (typeof window.RM_REFRESH_SITEMAP === "function") window.RM_REFRESH_SITEMAP();
+    if (typeof window.RM_REFRESH_CHANNELS === "function")
+      window.RM_REFRESH_CHANNELS();
+    if (typeof window.RM_REFRESH_TEACHERS === "function")
+      window.RM_REFRESH_TEACHERS();
+    if (typeof window.RM_REFRESH_STUDIES === "function")
+      window.RM_REFRESH_STUDIES();
+    if (typeof window.RM_REFRESH_SHORTCUTS === "function")
+      window.RM_REFRESH_SHORTCUTS();
+    if (typeof window.RM_REFRESH_BLOG1 === "function")
+      window.RM_REFRESH_BLOG1();
+    if (typeof window.RM_REFRESH_AUTHOR === "function")
+      window.RM_REFRESH_AUTHOR();
+    if (typeof window.RM_REFRESH_STATS === "function")
+      window.RM_REFRESH_STATS();
+    if (typeof window.RM_REFRESH_SITEMAP === "function")
+      window.RM_REFRESH_SITEMAP();
   };
 
   if (customUrl) {
@@ -2255,31 +2793,282 @@ const EDU_CHANNELS = [
   { id: "Menengah Atas", name: "Menengah Atas" },
   { id: "Menengah Kejuruan", name: "Menengah Kejuruan" },
   { id: "Mahasiswa", name: "Mahasiswa" },
-  { id: "Tenaga Pendidik", name: "Tenaga Pendidik" }
+  { id: "Tenaga Pendidik", name: "Tenaga Pendidik" },
 ];
 
 const CHANNEL_ARTICLES = [
-  { id: 1, channel: "Sekolah Dasar", title: "Mengenal Pecahan Sederhana dan Garis Bilangan dengan Ilustrasi Sehari-hari", excerpt: "Pendekatan visual membagi benda konkret untuk membantu siswa Sekolah Dasar memahami konsep pembilang dan penyebut.", author: "Nadia Kusuma, S.Pd.", date: "15 Mei 2025", views: "1.420", readTime: "4 mnt baca", href: "post.html" },
-  { id: 2, channel: "Sekolah Dasar", title: "Latihan Membaca Pemahaman & Menemukan Ide Pokok Paragraf untuk Kelas 4–6 SD", excerpt: "Kumpulan cerita pendek bertema lingkungan disertai pertanyaan pemantik agar anak terbiasa menyimpulkan isi bacaan.", author: "Siti Rahmawati, S.Pd.", date: "13 Mei 2025", views: "1.190", readTime: "5 mnt baca", href: "post.html" },
-  { id: 3, channel: "Sekolah Dasar", title: "Mengukur Keliling dan Luas Bangun Datar Persegi Panjang Secara Praktis", excerpt: "Latihan soal bergambar untuk menghitung keliling dan luas permukaan benda di sekitar ruang kelas.", author: "Dimas Anggara, M.Pd.", date: "08 Mei 2025", views: "980", readTime: "4 mnt baca", href: "post.html" },
-  { id: 4, channel: "Sekolah Dasar", title: "Mengenal Siklus Air dan Perubahan Wujud Benda untuk Pelajaran IPAS SD", excerpt: "Penjelasan sederhana proses penguapan, pengembunan, dan hujan disertai eksperimen aman di rumah.", author: "Siti Rahmawati, S.Pd.", date: "02 Mei 2025", views: "1.050", readTime: "5 mnt baca", href: "post.html" },
-  { id: 5, channel: "Menengah Pertama", title: "Ringkasan IPA Terpadu SMP: Hukum Newton, Gaya Gesek, dan Contoh Soal Terapan", excerpt: "Pembahasan langkah demi langkah menghitung percepatan benda pada bidang datar serta penerapan konsep aksi-reaksi.", author: "Budi Santoso, M.Si.", date: "12 Mei 2025", views: "2.115", readTime: "6 mnt baca", href: "post.html" },
-  { id: 6, channel: "Menengah Pertama", title: "Strategi Menyelesaikan Persamaan Linear Satu Variabel Tanpa Menghafal Rumus", excerpt: "Memahami keseimbangan ruas kanan dan kiri agar siswa SMP mampu memecahkan soal cerita aljabar dengan percaya diri.", author: "Nadia Kusuma, S.Pd.", date: "10 Mei 2025", views: "1.780", readTime: "5 mnt baca", href: "post.html" },
-  { id: 7, channel: "Menengah Pertama", title: "Panduan Menulis Teks Eksposisi dan Menyusun Argumen Berbasis Fakta untuk SMP", excerpt: "Struktur tesis, rangkaian argumen, dan penegasan ulang lengkap dengan contoh paragraf siap pakai.", author: "Nadia Kusuma, S.Pd.", date: "05 Mei 2025", views: "1.340", readTime: "5 mnt baca", href: "post.html" },
-  { id: 8, channel: "Menengah Atas", title: "Strategi Cepat Menguasai Penalaran Numerik & Deret Angka untuk Simulasi CBT", excerpt: "Pelajari pola umum barisan aritmetika, geometri bertingkat, serta trik eliminasi jawaban agar pengerjaan soal lebih efisien.", author: "Redaksi Radamerta", date: "09 Mei 2025", views: "2.480", readTime: "6 mnt baca", href: "post.html" },
-  { id: 9, channel: "Menengah Atas", title: "Memahami Kaidah Peluang, Permutasi, dan Kombinasi pada Soal Ujian Sekolah", excerpt: "Perbedaan mendasar kapan urutan diperhitungkan atau diabaikan lengkap dengan latihan kasus kontekstual.", author: "Budi Santoso, M.Si.", date: "07 Mei 2025", views: "1.930", readTime: "6 mnt baca", href: "post.html" },
-  { id: 10, channel: "Menengah Atas", title: "Ringkasan Stoikiometri dan Penyetaraan Reaksi Kimia Kelas XI SMA", excerpt: "Cara menentukan pereaksi pembatas serta menghitung mol zat hasil reaksi tanpa kekeliruan satuan.", author: "Siti Rahmawati, S.Pd.", date: "03 Mei 2025", views: "1.670", readTime: "6 mnt baca", href: "post.html" },
-  { id: 11, channel: "Menengah Atas", title: "Teknik Skimming dan Scanning pada Teks Reading Comprehension Bahasa Inggris", excerpt: "Strategi menemukan gagasan utama dan informasi tersirat secara cepat saat mengerjakan ujian berbasis komputer.", author: "Yusuf Naufal, M.Hum.", date: "28 Apr 2025", views: "1.540", readTime: "5 mnt baca", href: "post.html" },
-  { id: 12, channel: "Menengah Kejuruan", title: "Simulasi Pencatatan Arus Kas & Laporan Laba Rugi Sederhana untuk Siswa SMK", excerpt: "Praktik penyusunan buku kas masuk-keluar usaha mikro sesuai standar akuntansi dasar dan klasifikasi usaha SE2026.", author: "Drs. Hendra Wijaya", date: "06 Mei 2025", views: "1.640", readTime: "5 mnt baca", href: "post.html" },
-  { id: 13, channel: "Menengah Kejuruan", title: "Dasar Keamanan Jaringan & Autentikasi Dua Faktor untuk Praktik Kompetensi Keahlian", excerpt: "Langkah membangun kesadaran keamanan siber, proteksi kredensial, serta konfigurasi akses aman di lingkungan lab komputer.", author: "Fajar Pratama, S.Kom.", date: "04 Mei 2025", views: "1.510", readTime: "5 mnt baca", href: "post.html" },
-  { id: 14, channel: "Mahasiswa", title: "Panduan Lengkap Menghitung Kontribusi Nilai Tuton, TMK, dan UAS Universitas Terbuka", excerpt: "Simak pembobotan nilai akhir sesuai ketentuan terbaru UT sehingga target IPK semester dapat diproyeksikan sejak awal.", author: "Tim Akademik UT", date: "03 Mei 2025", views: "3.910", readTime: "7 mnt baca", href: "post.html" },
-  { id: 15, channel: "Mahasiswa", title: "Teknik Mengolah Data Survei & Uji Deskriptif untuk Persiapan Skripsi dan Mitra Statistik", excerpt: "Panduan ringkas membaca mean, median, simpangan baku, serta menghindari bias pencacahan saat pengumpulan data lapangan.", author: "Budi Santoso, M.Si.", date: "01 Mei 2025", views: "2.275", readTime: "7 mnt baca", href: "post.html" },
-  { id: 16, channel: "Mahasiswa", title: "Menghitung Ukuran Sampel Minimum Survei Menggunakan Rumus Slovin dan Cochran", excerpt: "Perbandingan kapan memakai populasi terbatas atau tak terbatas dalam penyusunan proposal penelitian kuantitatif.", author: "Kartika Wulan, M.Stat.", date: "27 Apr 2025", views: "2.090", readTime: "6 mnt baca", href: "post.html" },
-  { id: 17, channel: "Mahasiswa", title: "Tata Cara Sitasi Ilmiah Gaya APA Edisi ke-7 untuk Artikel Jurnal dan Tugas Akhir", excerpt: "Contoh penulisan kutipan langsung, parafrase, dan daftar pustaka dari buku, jurnal daring, serta dokumen resmi.", author: "Nadia Kusuma, S.Pd.", date: "22 Apr 2025", views: "1.880", readTime: "5 mnt baca", href: "post.html" },
-  { id: 18, channel: "Mahasiswa", title: "Persiapan Tes Potensi Akademik & Penalaran Logis Seleksi Mitra Statistik", excerpt: "Latihan soal silogisme, analitik posisi, dan interpretasi tabel statistik untuk meningkatkan ketepatan menjawab.", author: "Budi Santoso, M.Si.", date: "19 Apr 2025", views: "2.640", readTime: "6 mnt baca", href: "post.html" },
-  { id: 19, channel: "Tenaga Pendidik", title: "Merancang Asesmen Diagnostik Awal Semester Menggunakan Soal Berbasis Literasi", excerpt: "Referensi penyusunan kisi-kisi instrumen pemetaan kemampuan awal siswa agar pembelajaran berdiferensiasi berjalan efektif.", author: "Rina Oktaviani, M.Psi.", date: "29 Apr 2025", views: "1.820", readTime: "6 mnt baca", href: "post.html" },
-  { id: 20, channel: "Tenaga Pendidik", title: "Pemanfaatan Spreadsheet Terbuka untuk Rekapitulasi Nilai & Analisis Butir Soal Kelas", excerpt: "Rumus praktis menghitung tingkat kesukaran soal serta memantau perkembangan ketuntasan belajar peserta didik.", author: "Ahmad Rasyid, M.Pd.", date: "26 Apr 2025", views: "1.495", readTime: "5 mnt baca", href: "post.html" },
-  { id: 21, channel: "Tenaga Pendidik", title: "Menyusun Rubrik Penilaian Proyek Kurikulum Merdeka yang Objektif dan Transparan", excerpt: "Langkah merumuskan indikator ketercapaian kompetensi agar umpan balik kepada peserta didik lebih terarah.", author: "M. Zulkarnain, M.Pd.", date: "21 Apr 2025", views: "1.410", readTime: "5 mnt baca", href: "post.html" }
+  {
+    id: 1,
+    channel: "Sekolah Dasar",
+    title:
+      "Mengenal Pecahan Sederhana dan Garis Bilangan dengan Ilustrasi Sehari-hari",
+    excerpt:
+      "Pendekatan visual membagi benda konkret untuk membantu siswa Sekolah Dasar memahami konsep pembilang dan penyebut.",
+    author: "Nadia Kusuma, S.Pd.",
+    date: "15 Mei 2025",
+    views: "1.420",
+    readTime: "4 mnt baca",
+    href: "post.html",
+  },
+  {
+    id: 2,
+    channel: "Sekolah Dasar",
+    title:
+      "Latihan Membaca Pemahaman & Menemukan Ide Pokok Paragraf untuk Kelas 4–6 SD",
+    excerpt:
+      "Kumpulan cerita pendek bertema lingkungan disertai pertanyaan pemantik agar anak terbiasa menyimpulkan isi bacaan.",
+    author: "Siti Rahmawati, S.Pd.",
+    date: "13 Mei 2025",
+    views: "1.190",
+    readTime: "5 mnt baca",
+    href: "post.html",
+  },
+  {
+    id: 3,
+    channel: "Sekolah Dasar",
+    title:
+      "Mengukur Keliling dan Luas Bangun Datar Persegi Panjang Secara Praktis",
+    excerpt:
+      "Latihan soal bergambar untuk menghitung keliling dan luas permukaan benda di sekitar ruang kelas.",
+    author: "Dimas Anggara, M.Pd.",
+    date: "08 Mei 2025",
+    views: "980",
+    readTime: "4 mnt baca",
+    href: "post.html",
+  },
+  {
+    id: 4,
+    channel: "Sekolah Dasar",
+    title:
+      "Mengenal Siklus Air dan Perubahan Wujud Benda untuk Pelajaran IPAS SD",
+    excerpt:
+      "Penjelasan sederhana proses penguapan, pengembunan, dan hujan disertai eksperimen aman di rumah.",
+    author: "Siti Rahmawati, S.Pd.",
+    date: "02 Mei 2025",
+    views: "1.050",
+    readTime: "5 mnt baca",
+    href: "post.html",
+  },
+  {
+    id: 5,
+    channel: "Menengah Pertama",
+    title:
+      "Ringkasan IPA Terpadu SMP: Hukum Newton, Gaya Gesek, dan Contoh Soal Terapan",
+    excerpt:
+      "Pembahasan langkah demi langkah menghitung percepatan benda pada bidang datar serta penerapan konsep aksi-reaksi.",
+    author: "Budi Santoso, M.Si.",
+    date: "12 Mei 2025",
+    views: "2.115",
+    readTime: "6 mnt baca",
+    href: "post.html",
+  },
+  {
+    id: 6,
+    channel: "Menengah Pertama",
+    title:
+      "Strategi Menyelesaikan Persamaan Linear Satu Variabel Tanpa Menghafal Rumus",
+    excerpt:
+      "Memahami keseimbangan ruas kanan dan kiri agar siswa SMP mampu memecahkan soal cerita aljabar dengan percaya diri.",
+    author: "Nadia Kusuma, S.Pd.",
+    date: "10 Mei 2025",
+    views: "1.780",
+    readTime: "5 mnt baca",
+    href: "post.html",
+  },
+  {
+    id: 7,
+    channel: "Menengah Pertama",
+    title:
+      "Panduan Menulis Teks Eksposisi dan Menyusun Argumen Berbasis Fakta untuk SMP",
+    excerpt:
+      "Struktur tesis, rangkaian argumen, dan penegasan ulang lengkap dengan contoh paragraf siap pakai.",
+    author: "Nadia Kusuma, S.Pd.",
+    date: "05 Mei 2025",
+    views: "1.340",
+    readTime: "5 mnt baca",
+    href: "post.html",
+  },
+  {
+    id: 8,
+    channel: "Menengah Atas",
+    title:
+      "Strategi Cepat Menguasai Penalaran Numerik & Deret Angka untuk Simulasi CBT",
+    excerpt:
+      "Pelajari pola umum barisan aritmetika, geometri bertingkat, serta trik eliminasi jawaban agar pengerjaan soal lebih efisien.",
+    author: "Redaksi Radamerta",
+    date: "09 Mei 2025",
+    views: "2.480",
+    readTime: "6 mnt baca",
+    href: "post.html",
+  },
+  {
+    id: 9,
+    channel: "Menengah Atas",
+    title:
+      "Memahami Kaidah Peluang, Permutasi, dan Kombinasi pada Soal Ujian Sekolah",
+    excerpt:
+      "Perbedaan mendasar kapan urutan diperhitungkan atau diabaikan lengkap dengan latihan kasus kontekstual.",
+    author: "Budi Santoso, M.Si.",
+    date: "07 Mei 2025",
+    views: "1.930",
+    readTime: "6 mnt baca",
+    href: "post.html",
+  },
+  {
+    id: 10,
+    channel: "Menengah Atas",
+    title: "Ringkasan Stoikiometri dan Penyetaraan Reaksi Kimia Kelas XI SMA",
+    excerpt:
+      "Cara menentukan pereaksi pembatas serta menghitung mol zat hasil reaksi tanpa kekeliruan satuan.",
+    author: "Siti Rahmawati, S.Pd.",
+    date: "03 Mei 2025",
+    views: "1.670",
+    readTime: "6 mnt baca",
+    href: "post.html",
+  },
+  {
+    id: 11,
+    channel: "Menengah Atas",
+    title:
+      "Teknik Skimming dan Scanning pada Teks Reading Comprehension Bahasa Inggris",
+    excerpt:
+      "Strategi menemukan gagasan utama dan informasi tersirat secara cepat saat mengerjakan ujian berbasis komputer.",
+    author: "Yusuf Naufal, M.Hum.",
+    date: "28 Apr 2025",
+    views: "1.540",
+    readTime: "5 mnt baca",
+    href: "post.html",
+  },
+  {
+    id: 12,
+    channel: "Menengah Kejuruan",
+    title:
+      "Simulasi Pencatatan Arus Kas & Laporan Laba Rugi Sederhana untuk Siswa SMK",
+    excerpt:
+      "Praktik penyusunan buku kas masuk-keluar usaha mikro sesuai standar akuntansi dasar dan klasifikasi usaha SE2026.",
+    author: "Drs. Hendra Wijaya",
+    date: "06 Mei 2025",
+    views: "1.640",
+    readTime: "5 mnt baca",
+    href: "post.html",
+  },
+  {
+    id: 13,
+    channel: "Menengah Kejuruan",
+    title:
+      "Dasar Keamanan Jaringan & Autentikasi Dua Faktor untuk Praktik Kompetensi Keahlian",
+    excerpt:
+      "Langkah membangun kesadaran keamanan siber, proteksi kredensial, serta konfigurasi akses aman di lingkungan lab komputer.",
+    author: "Fajar Pratama, S.Kom.",
+    date: "04 Mei 2025",
+    views: "1.510",
+    readTime: "5 mnt baca",
+    href: "post.html",
+  },
+  {
+    id: 14,
+    channel: "Mahasiswa",
+    title:
+      "Panduan Lengkap Menghitung Kontribusi Nilai Tuton, TMK, dan UAS Universitas Terbuka",
+    excerpt:
+      "Simak pembobotan nilai akhir sesuai ketentuan terbaru UT sehingga target IPK semester dapat diproyeksikan sejak awal.",
+    author: "Tim Akademik UT",
+    date: "03 Mei 2025",
+    views: "3.910",
+    readTime: "7 mnt baca",
+    href: "post.html",
+  },
+  {
+    id: 15,
+    channel: "Mahasiswa",
+    title:
+      "Teknik Mengolah Data Survei & Uji Deskriptif untuk Persiapan Skripsi dan Mitra Statistik",
+    excerpt:
+      "Panduan ringkas membaca mean, median, simpangan baku, serta menghindari bias pencacahan saat pengumpulan data lapangan.",
+    author: "Budi Santoso, M.Si.",
+    date: "01 Mei 2025",
+    views: "2.275",
+    readTime: "7 mnt baca",
+    href: "post.html",
+  },
+  {
+    id: 16,
+    channel: "Mahasiswa",
+    title:
+      "Menghitung Ukuran Sampel Minimum Survei Menggunakan Rumus Slovin dan Cochran",
+    excerpt:
+      "Perbandingan kapan memakai populasi terbatas atau tak terbatas dalam penyusunan proposal penelitian kuantitatif.",
+    author: "Kartika Wulan, M.Stat.",
+    date: "27 Apr 2025",
+    views: "2.090",
+    readTime: "6 mnt baca",
+    href: "post.html",
+  },
+  {
+    id: 17,
+    channel: "Mahasiswa",
+    title:
+      "Tata Cara Sitasi Ilmiah Gaya APA Edisi ke-7 untuk Artikel Jurnal dan Tugas Akhir",
+    excerpt:
+      "Contoh penulisan kutipan langsung, parafrase, dan daftar pustaka dari buku, jurnal daring, serta dokumen resmi.",
+    author: "Nadia Kusuma, S.Pd.",
+    date: "22 Apr 2025",
+    views: "1.880",
+    readTime: "5 mnt baca",
+    href: "post.html",
+  },
+  {
+    id: 18,
+    channel: "Mahasiswa",
+    title:
+      "Persiapan Tes Potensi Akademik & Penalaran Logis Seleksi Mitra Statistik",
+    excerpt:
+      "Latihan soal silogisme, analitik posisi, dan interpretasi tabel statistik untuk meningkatkan ketepatan menjawab.",
+    author: "Budi Santoso, M.Si.",
+    date: "19 Apr 2025",
+    views: "2.640",
+    readTime: "6 mnt baca",
+    href: "post.html",
+  },
+  {
+    id: 19,
+    channel: "Tenaga Pendidik",
+    title:
+      "Merancang Asesmen Diagnostik Awal Semester Menggunakan Soal Berbasis Literasi",
+    excerpt:
+      "Referensi penyusunan kisi-kisi instrumen pemetaan kemampuan awal siswa agar pembelajaran berdiferensiasi berjalan efektif.",
+    author: "Rina Oktaviani, M.Psi.",
+    date: "29 Apr 2025",
+    views: "1.820",
+    readTime: "6 mnt baca",
+    href: "post.html",
+  },
+  {
+    id: 20,
+    channel: "Tenaga Pendidik",
+    title:
+      "Pemanfaatan Spreadsheet Terbuka untuk Rekapitulasi Nilai & Analisis Butir Soal Kelas",
+    excerpt:
+      "Rumus praktis menghitung tingkat kesukaran soal serta memantau perkembangan ketuntasan belajar peserta didik.",
+    author: "Ahmad Rasyid, M.Pd.",
+    date: "26 Apr 2025",
+    views: "1.495",
+    readTime: "5 mnt baca",
+    href: "post.html",
+  },
+  {
+    id: 21,
+    channel: "Tenaga Pendidik",
+    title:
+      "Menyusun Rubrik Penilaian Proyek Kurikulum Merdeka yang Objektif dan Transparan",
+    excerpt:
+      "Langkah merumuskan indikator ketercapaian kompetensi agar umpan balik kepada peserta didik lebih terarah.",
+    author: "M. Zulkarnain, M.Pd.",
+    date: "21 Apr 2025",
+    views: "1.410",
+    readTime: "5 mnt baca",
+    href: "post.html",
+  },
 ];
 
 function initChannelFeedSection() {
@@ -2294,12 +3083,13 @@ function initChannelFeedSection() {
   const feedArchiveLinkEl = document.getElementById("rm-feed-archive-link");
   if (!channelListEl || !feedEl) return;
 
-let activeChannelsList = EDU_CHANNELS;
+  let activeChannelsList = EDU_CHANNELS;
   try {
     const chJsonEl = document.getElementById("rm-channels-json");
     if (chJsonEl && chJsonEl.textContent.trim()) {
       const parsedCh = JSON.parse(chJsonEl.textContent.trim());
-      if (Array.isArray(parsedCh) && parsedCh.length > 0) activeChannelsList = parsedCh;
+      if (Array.isArray(parsedCh) && parsedCh.length > 0)
+        activeChannelsList = parsedCh;
     }
   } catch {}
 
@@ -2323,7 +3113,9 @@ let activeChannelsList = EDU_CHANNELS;
     getSourcePosts().filter((art) => matchesChannel(art, chId)).length;
 
   const getChannelPosts = (chId) =>
-    getSourcePosts().filter((art) => matchesChannel(art, chId)).slice(0, MAX_POSTS);
+    getSourcePosts()
+      .filter((art) => matchesChannel(art, chId))
+      .slice(0, MAX_POSTS);
 
   const setDropdownOpen = (isOpen) => {
     if (!dropdownBtn || !dropdownMenu) return;
@@ -2332,21 +3124,25 @@ let activeChannelsList = EDU_CHANNELS;
   };
 
   const renderChannelList = () => {
-    const buttonsMarkup = activeChannelsList.map((ch) => {
-      const totalCount = getChannelTotalCount(ch.id);
-      const isActive = ch.id === activeChannel;
-      return `
+    const buttonsMarkup = activeChannelsList
+      .map((ch) => {
+        const totalCount = getChannelTotalCount(ch.id);
+        const isActive = ch.id === activeChannel;
+        return `
         <button type="button" role="tab" aria-selected="${isActive}" data-channel-filter="${rmEscapeHtml(ch.id)}" class="rm-channel-btn ${isActive ? "is-active" : ""}">
           <span class="truncate">${rmEscapeHtml(ch.name)}</span>
           <span class="rm-channel-count">${totalCount}</span>
         </button>
       `;
-    }).join("");
+      })
+      .join("");
 
     channelListEl.innerHTML = buttonsMarkup;
     if (dropdownMenu) dropdownMenu.innerHTML = buttonsMarkup;
 
-    const activeObj = activeChannelsList.find((c) => c.id === activeChannel) || activeChannelsList[0];
+    const activeObj =
+      activeChannelsList.find((c) => c.id === activeChannel) ||
+      activeChannelsList[0];
     const activeTotal = getChannelTotalCount(activeChannel);
     if (activeLabelEl) activeLabelEl.textContent = activeObj.name;
     if (activeCountEl) activeCountEl.textContent = String(activeTotal);
@@ -2372,7 +3168,10 @@ let activeChannelsList = EDU_CHANNELS;
     const visibleItems = getChannelPosts(activeChannel);
     if (feedTitleEl) feedTitleEl.textContent = `Kanal: ${activeChannel}`;
     if (feedArchiveLinkEl) {
-      feedArchiveLinkEl.setAttribute("href", `/search/label/${encodeURIComponent(activeChannel)}`);
+      feedArchiveLinkEl.setAttribute(
+        "href",
+        `/search/label/${encodeURIComponent(activeChannel)}`,
+      );
       feedArchiveLinkEl.innerHTML = `<span>Indeks arsip</span><svg class="w-4 h-4 ml-1 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M1.99974 13.0001L1.9996 11.0002L18.1715 11.0002L14.2218 7.05044L15.636 5.63623L22 12.0002L15.636 18.3642L14.2218 16.9499L18.1716 13.0002L1.99974 13.0001Z"></path></svg>`;
     }
 
@@ -2414,7 +3213,7 @@ let activeChannelsList = EDU_CHANNELS;
             </div>
           </div>
         </article>
-      `
+      `,
       )
       .join("");
   };
@@ -2451,29 +3250,129 @@ let activeChannelsList = EDU_CHANNELS;
    [13] DATA WIDGET & INISIALISASI SLIDER INTERAKTIF
    ========================================================================== */
 const TEACHERS_DATA = [
-  { role: "Editor", name: "Budi Santoso, M.Si.", slug: "budi-santoso", photo: makePortraitAvatar("BS", "#1D4ED8", "#0F172A") },
-  { role: "Peneliti", name: "Drs. Hendra Wijaya", slug: "hendra-wijaya", photo: makePortraitAvatar("HW", "#047857", "#064E3B") },
-  { role: "Kurator", name: "Rina Oktaviani, M.Psi.", slug: "rina-oktaviani", photo: makePortraitAvatar("RO", "#4338CA", "#312E81") },
-  { role: "Penulis", name: "Fajar Pratama, S.Kom.", slug: "fajar-pratama", photo: makePortraitAvatar("FP", "#0F766E", "#134E4A") },
-  { role: "Editor", name: "Nadia Kusuma, S.Pd.", slug: "nadia-kusuma", photo: makePortraitAvatar("NK", "#9F1239", "#4C0519") },
-  { role: "Kontributor", name: "Ahmad Rasyid, M.Pd.", slug: "ahmad-rasyid", photo: makePortraitAvatar("AR", "#1E3A8A", "#1E293B") },
-  { role: "Penulis", name: "Siti Rahmawati, S.Pd.", slug: "siti-rahmawati", photo: makePortraitAvatar("SR", "#6D28D9", "#2E1065") },
-  { role: "Kurator", name: "Dimas Anggara, M.Pd.", slug: "dimas-anggara", photo: makePortraitAvatar("DA", "#0284C7", "#0F172A") },
-  { role: "Kontributor", name: "Lestari Mulyani, S.E.", slug: "lestari-mulyani", photo: makePortraitAvatar("LM", "#92400E", "#451A03") },
-  { role: "Penulis", name: "Yusuf Naufal, M.Hum.", slug: "yusuf-naufal", photo: makePortraitAvatar("YN", "#334155", "#0F172A") },
-  { role: "Peneliti", name: "Kartika Wulan, M.Stat.", slug: "kartika-wulan", photo: makePortraitAvatar("KW", "#0D9488", "#134E4A") },
-  { role: "Kontributor", name: "M. Zulkarnain, M.Pd.", slug: "m-zulkarnain", photo: makePortraitAvatar("MZ", "#7C3AED", "#2E1065") }
+  {
+    role: "Editor",
+    name: "Budi Santoso, M.Si.",
+    slug: "budi-santoso",
+    photo: makePortraitAvatar("BS", "#1D4ED8", "#0F172A"),
+  },
+  {
+    role: "Peneliti",
+    name: "Drs. Hendra Wijaya",
+    slug: "hendra-wijaya",
+    photo: makePortraitAvatar("HW", "#047857", "#064E3B"),
+  },
+  {
+    role: "Kurator",
+    name: "Rina Oktaviani, M.Psi.",
+    slug: "rina-oktaviani",
+    photo: makePortraitAvatar("RO", "#4338CA", "#312E81"),
+  },
+  {
+    role: "Penulis",
+    name: "Fajar Pratama, S.Kom.",
+    slug: "fajar-pratama",
+    photo: makePortraitAvatar("FP", "#0F766E", "#134E4A"),
+  },
+  {
+    role: "Editor",
+    name: "Nadia Kusuma, S.Pd.",
+    slug: "nadia-kusuma",
+    photo: makePortraitAvatar("NK", "#9F1239", "#4C0519"),
+  },
+  {
+    role: "Kontributor",
+    name: "Ahmad Rasyid, M.Pd.",
+    slug: "ahmad-rasyid",
+    photo: makePortraitAvatar("AR", "#1E3A8A", "#1E293B"),
+  },
+  {
+    role: "Penulis",
+    name: "Siti Rahmawati, S.Pd.",
+    slug: "siti-rahmawati",
+    photo: makePortraitAvatar("SR", "#6D28D9", "#2E1065"),
+  },
+  {
+    role: "Kurator",
+    name: "Dimas Anggara, M.Pd.",
+    slug: "dimas-anggara",
+    photo: makePortraitAvatar("DA", "#0284C7", "#0F172A"),
+  },
+  {
+    role: "Kontributor",
+    name: "Lestari Mulyani, S.E.",
+    slug: "lestari-mulyani",
+    photo: makePortraitAvatar("LM", "#92400E", "#451A03"),
+  },
+  {
+    role: "Penulis",
+    name: "Yusuf Naufal, M.Hum.",
+    slug: "yusuf-naufal",
+    photo: makePortraitAvatar("YN", "#334155", "#0F172A"),
+  },
+  {
+    role: "Peneliti",
+    name: "Kartika Wulan, M.Stat.",
+    slug: "kartika-wulan",
+    photo: makePortraitAvatar("KW", "#0D9488", "#134E4A"),
+  },
+  {
+    role: "Kontributor",
+    name: "M. Zulkarnain, M.Pd.",
+    slug: "m-zulkarnain",
+    photo: makePortraitAvatar("MZ", "#7C3AED", "#2E1065"),
+  },
 ];
 
 const RELATED_PARTNERS = [
-  { code: "UT", name: "Universitas Terbuka", tag: "Akademik & Nilai UAS", href: "page.html" },
-  { code: "BPS", name: "BPS / SE2026", tag: "Statistik & Sensus Ekonomi", href: "page.html" },
-  { code: "KMD", name: "Kemendikbudristek", tag: "Kurikulum & Referensi", href: "archive.html" },
-  { code: "CAT", name: "Portal Simulasi CAT", tag: "Bank Soal & Tryout", href: "page.html" },
-  { code: "AKB", name: "Akun Belajar.id", tag: "Akses Platform Edukasi", href: "archive.html" },
-  { code: "PMM", name: "Merdeka Mengajar", tag: "Perangkat Ajar Guru", href: "archive.html" },
-  { code: "GIT", name: "GitHub Radamerta", tag: "Proyek Terbuka & Skrip", href: "page.html" },
-  { code: "LIB", name: "Perpustakaan Digital", tag: "E-Book & Modul Terbuka", href: "archive.html" }
+  {
+    code: "UT",
+    name: "Universitas Terbuka",
+    tag: "Akademik & Nilai UAS",
+    href: "page.html",
+  },
+  {
+    code: "BPS",
+    name: "BPS / SE2026",
+    tag: "Statistik & Sensus Ekonomi",
+    href: "page.html",
+  },
+  {
+    code: "KMD",
+    name: "Kemendikbudristek",
+    tag: "Kurikulum & Referensi",
+    href: "archive.html",
+  },
+  {
+    code: "CAT",
+    name: "Portal Simulasi CAT",
+    tag: "Bank Soal & Tryout",
+    href: "page.html",
+  },
+  {
+    code: "AKB",
+    name: "Akun Belajar.id",
+    tag: "Akses Platform Edukasi",
+    href: "archive.html",
+  },
+  {
+    code: "PMM",
+    name: "Merdeka Mengajar",
+    tag: "Perangkat Ajar Guru",
+    href: "archive.html",
+  },
+  {
+    code: "GIT",
+    name: "GitHub Radamerta",
+    tag: "Proyek Terbuka & Skrip",
+    href: "page.html",
+  },
+  {
+    code: "LIB",
+    name: "Perpustakaan Digital",
+    tag: "E-Book & Modul Terbuka",
+    href: "archive.html",
+  },
 ];
 
 const SPECIAL_STUDIES_SECTIONS = [
@@ -2484,75 +3383,385 @@ const SPECIAL_STUDIES_SECTIONS = [
     labelHref: "archive.html",
     icon: `<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
     articles: [
-      { subtopic: "UMKM & SE2026", title: "Menghitung Struktur Biaya & Margin Laba Bersih Usaha Mikro", excerpt: "Panduan praktis memisahkan arus kas pribadi dan usaha untuk pencatatan omzet bulanan.", date: "14 Mei 2025", readTime: "5 mnt", href: "post.html" },
-      { subtopic: "Klasifikasi KBLI", title: "Mengenal Kode KBLI 5 Digit Usaha Perdagangan Daring", excerpt: "Cara mencocokkan deskripsi kegiatan usaha agar tidak keliru saat pendataan ekonomi.", date: "11 Mei 2025", readTime: "4 mnt", href: "post.html" },
-      { subtopic: "Ekonomi Makro", title: "Memahami Indikator Inflasi Daerah dan Daya Beli Rumah Tangga", excerpt: "Membaca perubahan Indeks Harga Konsumen serta komoditas penyumbang fluktuasi harga.", date: "07 Mei 2025", readTime: "6 mnt", href: "post.html" },
-      { subtopic: "Keuangan Pelajar", title: "Menyusun Anggaran Bulanan Mahasiswa Rantau Berbasis Prioritas", excerpt: "Alokasi kebutuhan pokok, dana darurat, dan biaya kuliah dengan metode 50/30/20.", date: "04 Mei 2025", readTime: "4 mnt", href: "post.html" },
-      { subtopic: "Koperasi Digital", title: "Transformasi Pencatatan Koperasi Sekolah Menuju Sistem Terbuka", excerpt: "Digitalisasi buku kas anggota untuk transparansi laporan sisa hasil usaha.", date: "01 Mei 2025", readTime: "5 mnt", href: "post.html" },
-      { subtopic: "Statistik Harga", title: "Peran Survei Biaya Hidup dalam Menentukan Upah Minimum Wilayah", excerpt: "Mengenal metode penimbangan paket komoditas di tingkat kabupaten dan kota.", date: "28 Apr 2025", readTime: "6 mnt", href: "post.html" },
-      { subtopic: "Pasar Tenaga Kerja", title: "Membaca Tren Sektor Pekerjaan Informal pada Sensus Ekonomi", excerpt: "Kontribusi pekerja mandiri digital terhadap penyerapan tenaga kerja lokal.", date: "24 Apr 2025", readTime: "5 mnt", href: "post.html" }
-    ]
+      {
+        subtopic: "UMKM & SE2026",
+        title: "Menghitung Struktur Biaya & Margin Laba Bersih Usaha Mikro",
+        excerpt:
+          "Panduan praktis memisahkan arus kas pribadi dan usaha untuk pencatatan omzet bulanan.",
+        date: "14 Mei 2025",
+        readTime: "5 mnt",
+        href: "post.html",
+      },
+      {
+        subtopic: "Klasifikasi KBLI",
+        title: "Mengenal Kode KBLI 5 Digit Usaha Perdagangan Daring",
+        excerpt:
+          "Cara mencocokkan deskripsi kegiatan usaha agar tidak keliru saat pendataan ekonomi.",
+        date: "11 Mei 2025",
+        readTime: "4 mnt",
+        href: "post.html",
+      },
+      {
+        subtopic: "Ekonomi Makro",
+        title: "Memahami Indikator Inflasi Daerah dan Daya Beli Rumah Tangga",
+        excerpt:
+          "Membaca perubahan Indeks Harga Konsumen serta komoditas penyumbang fluktuasi harga.",
+        date: "07 Mei 2025",
+        readTime: "6 mnt",
+        href: "post.html",
+      },
+      {
+        subtopic: "Keuangan Pelajar",
+        title: "Menyusun Anggaran Bulanan Mahasiswa Rantau Berbasis Prioritas",
+        excerpt:
+          "Alokasi kebutuhan pokok, dana darurat, dan biaya kuliah dengan metode 50/30/20.",
+        date: "04 Mei 2025",
+        readTime: "4 mnt",
+        href: "post.html",
+      },
+      {
+        subtopic: "Koperasi Digital",
+        title: "Transformasi Pencatatan Koperasi Sekolah Menuju Sistem Terbuka",
+        excerpt:
+          "Digitalisasi buku kas anggota untuk transparansi laporan sisa hasil usaha.",
+        date: "01 Mei 2025",
+        readTime: "5 mnt",
+        href: "post.html",
+      },
+      {
+        subtopic: "Statistik Harga",
+        title: "Peran Survei Biaya Hidup dalam Menentukan Upah Minimum Wilayah",
+        excerpt:
+          "Mengenal metode penimbangan paket komoditas di tingkat kabupaten dan kota.",
+        date: "28 Apr 2025",
+        readTime: "6 mnt",
+        href: "post.html",
+      },
+      {
+        subtopic: "Pasar Tenaga Kerja",
+        title: "Membaca Tren Sektor Pekerjaan Informal pada Sensus Ekonomi",
+        excerpt:
+          "Kontribusi pekerja mandiri digital terhadap penyerapan tenaga kerja lokal.",
+        date: "24 Apr 2025",
+        readTime: "5 mnt",
+        href: "post.html",
+      },
+    ],
   },
   {
     id: "social",
     title: "Lensa Sosial",
-    subtitle: "Sorotan dinamika pendidikan masyarakat, komunitas belajar, dan demografi.",
+    subtitle:
+      "Sorotan dinamika pendidikan masyarakat, komunitas belajar, dan demografi.",
     labelHref: "archive.html",
     icon: `<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>`,
     articles: [
-      { subtopic: "Komunitas Belajar", title: "Kolaborasi Taman Baca Masyarakat dalam Mendorong Minat Baca", excerpt: "Pendampingan rutin dua kali sepekan terbukti meningkatkan partisipasi literasi anak.", date: "13 Mei 2025", readTime: "5 mnt", href: "post.html" },
-      { subtopic: "Demografi", title: "Bonus Demografi dan Kesiapan Angkatan Kerja Muda Daerah", excerpt: "Keterkaitan antara penguasaan keterampilan terapan dan penyerapan tenaga kerja.", date: "09 Mei 2025", readTime: "6 mnt", href: "post.html" },
-      { subtopic: "Pendidikan Inklusif", title: "Merancang Materi Ajar Ramah Aksesibilitas Bagi Semua Siswa", excerpt: "Penggunaan tipografi jelas dan kontras warna terjaga untuk pemerataan pemahaman.", date: "05 Mei 2025", readTime: "4 mnt", href: "post.html" },
-      { subtopic: "Etika Akademik", title: "Membangun Budaya Diskusi Sehat di Kelas Daring Mahasiswa", excerpt: "Cara menanggapi argumen teman sejawat secara objektif berdasarkan data riset.", date: "02 Mei 2025", readTime: "4 mnt", href: "post.html" },
-      { subtopic: "Kewarganegaraan", title: "Partisipasi Pemuda dalam Pengawasan Data Publik Desa", excerpt: "Mendorong keterbukaan informasi desa melalui infografis data kependudukan.", date: "29 Apr 2025", readTime: "5 mnt", href: "post.html" },
-      { subtopic: "Psikologi Belajar", title: "Mengatasi Kecemasan Akademik Menjelang Pekan Ujian Akhir", excerpt: "Teknik regulasi emosi dan pembagian target harian agar tetap tenang.", date: "25 Apr 2025", readTime: "5 mnt", href: "post.html" },
-      { subtopic: "Kolaborasi Sekolah", title: "Peran Wali Murid dalam Mendampingi Literasi Numerasi di Rumah", excerpt: "Aktivitas sederhana berhitung bersama anak melalui kegiatan belanja harian.", date: "20 Apr 2025", readTime: "4 mnt", href: "post.html" }
-    ]
+      {
+        subtopic: "Komunitas Belajar",
+        title: "Kolaborasi Taman Baca Masyarakat dalam Mendorong Minat Baca",
+        excerpt:
+          "Pendampingan rutin dua kali sepekan terbukti meningkatkan partisipasi literasi anak.",
+        date: "13 Mei 2025",
+        readTime: "5 mnt",
+        href: "post.html",
+      },
+      {
+        subtopic: "Demografi",
+        title: "Bonus Demografi dan Kesiapan Angkatan Kerja Muda Daerah",
+        excerpt:
+          "Keterkaitan antara penguasaan keterampilan terapan dan penyerapan tenaga kerja.",
+        date: "09 Mei 2025",
+        readTime: "6 mnt",
+        href: "post.html",
+      },
+      {
+        subtopic: "Pendidikan Inklusif",
+        title: "Merancang Materi Ajar Ramah Aksesibilitas Bagi Semua Siswa",
+        excerpt:
+          "Penggunaan tipografi jelas dan kontras warna terjaga untuk pemerataan pemahaman.",
+        date: "05 Mei 2025",
+        readTime: "4 mnt",
+        href: "post.html",
+      },
+      {
+        subtopic: "Etika Akademik",
+        title: "Membangun Budaya Diskusi Sehat di Kelas Daring Mahasiswa",
+        excerpt:
+          "Cara menanggapi argumen teman sejawat secara objektif berdasarkan data riset.",
+        date: "02 Mei 2025",
+        readTime: "4 mnt",
+        href: "post.html",
+      },
+      {
+        subtopic: "Kewarganegaraan",
+        title: "Partisipasi Pemuda dalam Pengawasan Data Publik Desa",
+        excerpt:
+          "Mendorong keterbukaan informasi desa melalui infografis data kependudukan.",
+        date: "29 Apr 2025",
+        readTime: "5 mnt",
+        href: "post.html",
+      },
+      {
+        subtopic: "Psikologi Belajar",
+        title: "Mengatasi Kecemasan Akademik Menjelang Pekan Ujian Akhir",
+        excerpt:
+          "Teknik regulasi emosi dan pembagian target harian agar tetap tenang.",
+        date: "25 Apr 2025",
+        readTime: "5 mnt",
+        href: "post.html",
+      },
+      {
+        subtopic: "Kolaborasi Sekolah",
+        title: "Peran Wali Murid dalam Mendampingi Literasi Numerasi di Rumah",
+        excerpt:
+          "Aktivitas sederhana berhitung bersama anak melalui kegiatan belanja harian.",
+        date: "20 Apr 2025",
+        readTime: "4 mnt",
+        href: "post.html",
+      },
+    ],
   },
   {
     id: "technology",
     title: "Literasi & Teknologi",
-    subtitle: "Pemanfaatan perangkat digital, keamanan siber edukasi, dan otomasi belajar.",
+    subtitle:
+      "Pemanfaatan perangkat digital, keamanan siber edukasi, dan otomasi belajar.",
     labelHref: "archive.html",
     icon: `<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>`,
     articles: [
-      { subtopic: "Sistem CBT", title: "Mekanisme Pengacakan Soal & Timer Otomatis pada Ujian CAT", excerpt: "Mengenal arsitektur simulasi Computer Assisted Test agar terbiasa mengatur waktu.", date: "15 Mei 2025", readTime: "6 mnt", href: "post.html" },
-      { subtopic: "Keamanan Digital", title: "Daftar Periksa Keamanan Akun Akademik & Autentikasi Dua Faktor", excerpt: "Langkah sederhana mencegah peretasan akun portal kuliah dan ujian daring.", date: "10 Mei 2025", readTime: "4 mnt", href: "post.html" },
-      { subtopic: "Produktivitas", title: "Mengolah Tabel Nilai & Grafik Belajar dengan Spreadsheet Terbuka", excerpt: "Rumus rata-rata tertimbang dan visualisasi tren skor untuk evaluasi mandiri.", date: "03 Mei 2025", readTime: "5 mnt", href: "post.html" },
-      { subtopic: "Pengembangan Web", title: "Merancang Antarmuka Responsif Mulai Layar 360px untuk Siswa", excerpt: "Prinsip mobile-first dan efisiensi aset agar halaman tetap ringan di jaringan lambat.", date: "30 Apr 2025", readTime: "6 mnt", href: "post.html" },
-      { subtopic: "Literasi AI", title: "Menggunakan Asisten AI Secara Etis untuk Latihan Soal Mandiri", excerpt: "Cara menyusun prompt verifikasi konsep tanpa menggantikan proses berpikir kritis.", date: "26 Apr 2025", readTime: "5 mnt", href: "post.html" },
-      { subtopic: "Manajemen Data", title: "Struktur JSON Sederhana untuk Bank Soal & Pembahasan CBT", excerpt: "Format penyimpanan soal pilihan ganda yang mudah dikelola di sisi klien.", date: "22 Apr 2025", readTime: "6 mnt", href: "post.html" },
-      { subtopic: "Aksesibilitas", title: "Pentingnya Font Hyperlegible & Mode Gelap untuk Ujian Durasi Panjang", excerpt: "Mengurangi kelelahan visual peserta ujian melalui pembedaan karakter yang tegas.", date: "18 Apr 2025", readTime: "4 mnt", href: "post.html" }
-    ]
-  }
+      {
+        subtopic: "Sistem CBT",
+        title: "Mekanisme Pengacakan Soal & Timer Otomatis pada Ujian CAT",
+        excerpt:
+          "Mengenal arsitektur simulasi Computer Assisted Test agar terbiasa mengatur waktu.",
+        date: "15 Mei 2025",
+        readTime: "6 mnt",
+        href: "post.html",
+      },
+      {
+        subtopic: "Keamanan Digital",
+        title: "Daftar Periksa Keamanan Akun Akademik & Autentikasi Dua Faktor",
+        excerpt:
+          "Langkah sederhana mencegah peretasan akun portal kuliah dan ujian daring.",
+        date: "10 Mei 2025",
+        readTime: "4 mnt",
+        href: "post.html",
+      },
+      {
+        subtopic: "Produktivitas",
+        title:
+          "Mengolah Tabel Nilai & Grafik Belajar dengan Spreadsheet Terbuka",
+        excerpt:
+          "Rumus rata-rata tertimbang dan visualisasi tren skor untuk evaluasi mandiri.",
+        date: "03 Mei 2025",
+        readTime: "5 mnt",
+        href: "post.html",
+      },
+      {
+        subtopic: "Pengembangan Web",
+        title: "Merancang Antarmuka Responsif Mulai Layar 360px untuk Siswa",
+        excerpt:
+          "Prinsip mobile-first dan efisiensi aset agar halaman tetap ringan di jaringan lambat.",
+        date: "30 Apr 2025",
+        readTime: "6 mnt",
+        href: "post.html",
+      },
+      {
+        subtopic: "Literasi AI",
+        title: "Menggunakan Asisten AI Secara Etis untuk Latihan Soal Mandiri",
+        excerpt:
+          "Cara menyusun prompt verifikasi konsep tanpa menggantikan proses berpikir kritis.",
+        date: "26 Apr 2025",
+        readTime: "5 mnt",
+        href: "post.html",
+      },
+      {
+        subtopic: "Manajemen Data",
+        title: "Struktur JSON Sederhana untuk Bank Soal & Pembahasan CBT",
+        excerpt:
+          "Format penyimpanan soal pilihan ganda yang mudah dikelola di sisi klien.",
+        date: "22 Apr 2025",
+        readTime: "6 mnt",
+        href: "post.html",
+      },
+      {
+        subtopic: "Aksesibilitas",
+        title:
+          "Pentingnya Font Hyperlegible & Mode Gelap untuk Ujian Durasi Panjang",
+        excerpt:
+          "Mengurangi kelelahan visual peserta ujian melalui pembedaan karakter yang tegas.",
+        date: "18 Apr 2025",
+        readTime: "4 mnt",
+        href: "post.html",
+      },
+    ],
+  },
 ];
 
 const GALLERY_MEDIA_ITEMS = [
-  { id: 1, type: "video", badge: "08:24", yt: "M7lc1UVf-VE", url: "post.html", title: "Video 7 Tips Bahagia & Manajemen Stres Menghadapi Ujian CBT", desc: "Panduan praktis menjaga ketenangan mental, manajemen napas, dan fokus pengerjaan soal berbasis waktu.", meta: "Video Tutorial • 08:24" },
-  { id: 2, type: "foto", badge: "Pelatihan", url: "post.html", title: "Workshop Persiapan Simulasi CAT Calon Mitra Statistik Daerah", desc: "Dokumentasi sesi bedah soal penalaran numerik dan logika bersama peserta pelatihan intensif.", meta: "Foto Kegiatan • Pelatihan" },
-  { id: 3, type: "video", badge: "12:15", yt: "aqz-KE-bpKQ", url: "post.html", title: "Video Strategi Hitung Cepat Nilai UAS Universitas Terbuka", desc: "Demonstrasi penggunaan Kalkulator Nilai UAS UT untuk mensimulasikan kontribusi Tuton dan TMK.", meta: "Video Tutorial • 12:15" },
-  { id: 4, type: "foto", badge: "Riset", url: "post.html", title: "Diskusi Lapangan Klasifikasi Usaha UMKM Menjelang SE2026", desc: "Pemetaan unit usaha mikro dan pengenalan kode KBLI lima digit bersama relawan literasi ekonomi.", meta: "Foto Kegiatan • Riset" },
-  { id: 5, type: "video", badge: "06:40", yt: "ScMzIvxBSi4", url: "post.html", title: "Video Kolaborasi Belajar Kelompok Efektif Lintas Jenjang", desc: "Inspirasi membangun komunitas belajar sebaya yang produktif, konsisten, dan saling mendukung.", meta: "Video Tutorial • 06:40" },
-  { id: 6, type: "foto", badge: "Webinar", url: "post.html", title: "Webinar Literasi Digital & Keamanan Akun Belajar Pelajar", desc: "Sesi pemaparan etika referensi terbuka dan perlindungan akun akademik dari tautan berbahaya.", meta: "Foto Kegiatan • Webinar" },
-  { id: 7, type: "video", badge: "09:10", yt: "M7lc1UVf-VE", url: "post.html", title: "Video Pengenalan Arsitektur CBT CAT & Strategi Waktu", desc: "Tips alokasi waktu ideal per subtes numerik, verbal, dan pemahaman wacana.", meta: "Video Tutorial • 09:10" },
-  { id: 8, type: "foto", badge: "Seminar", url: "post.html", title: "Seminar Nasional Literasi Statistik & Data Terbuka 2026", desc: "Berbagi praktik pemanfaatan statistik deskriptif dalam perencanaan proyek sekolah dan kampus.", meta: "Foto Kegiatan • Seminar" },
-  { id: 9, type: "video", badge: "07:55", yt: "aqz-KE-bpKQ", url: "post.html", title: "Video Panduan Pengisian KBLI 5 Digit Usaha Mikro", desc: "Contoh kasus menentukan klasifikasi baku lapangan usaha bagi UMKM perdagangan daring.", meta: "Video Tutorial • 07:55" },
-  { id: 10, type: "foto", badge: "Komunitas", url: "post.html", title: "Temu Relawan Taman Baca & Pendampingan Numerasi SD", desc: "Kegiatan pendampingan membaca pemahaman dan permainan matematika kreatif di lapangan.", meta: "Foto Kegiatan • Komunitas" },
-  { id: 11, type: "video", badge: "10:05", yt: "ScMzIvxBSi4", url: "post.html", title: "Video Tips Menyusun Artikel Edukasi Ramah SEO", desc: "Struktur heading, deskripsi penelusuran, dan internal linking agar artikel mudah ditemukan.", meta: "Video Tutorial • 10:05" },
-  { id: 12, type: "foto", badge: "Workshop", url: "post.html", title: "Pelatihan Analisis Butir Soal dengan Spreadsheet Terbuka", desc: "Praktik langsung guru SMK menghitung tingkat kesukaran dan ketuntasan belajar kelas.", meta: "Foto Kegiatan • Workshop" }
+  {
+    id: 1,
+    type: "video",
+    badge: "08:24",
+    yt: "M7lc1UVf-VE",
+    url: "post.html",
+    title: "Video 7 Tips Bahagia & Manajemen Stres Menghadapi Ujian CBT",
+    desc: "Panduan praktis menjaga ketenangan mental, manajemen napas, dan fokus pengerjaan soal berbasis waktu.",
+    meta: "Video Tutorial • 08:24",
+  },
+  {
+    id: 2,
+    type: "foto",
+    badge: "Pelatihan",
+    url: "post.html",
+    title: "Workshop Persiapan Simulasi CAT Calon Mitra Statistik Daerah",
+    desc: "Dokumentasi sesi bedah soal penalaran numerik dan logika bersama peserta pelatihan intensif.",
+    meta: "Foto Kegiatan • Pelatihan",
+  },
+  {
+    id: 3,
+    type: "video",
+    badge: "12:15",
+    yt: "aqz-KE-bpKQ",
+    url: "post.html",
+    title: "Video Strategi Hitung Cepat Nilai UAS Universitas Terbuka",
+    desc: "Demonstrasi penggunaan Kalkulator Nilai UAS UT untuk mensimulasikan kontribusi Tuton dan TMK.",
+    meta: "Video Tutorial • 12:15",
+  },
+  {
+    id: 4,
+    type: "foto",
+    badge: "Riset",
+    url: "post.html",
+    title: "Diskusi Lapangan Klasifikasi Usaha UMKM Menjelang SE2026",
+    desc: "Pemetaan unit usaha mikro dan pengenalan kode KBLI lima digit bersama relawan literasi ekonomi.",
+    meta: "Foto Kegiatan • Riset",
+  },
+  {
+    id: 5,
+    type: "video",
+    badge: "06:40",
+    yt: "ScMzIvxBSi4",
+    url: "post.html",
+    title: "Video Kolaborasi Belajar Kelompok Efektif Lintas Jenjang",
+    desc: "Inspirasi membangun komunitas belajar sebaya yang produktif, konsisten, dan saling mendukung.",
+    meta: "Video Tutorial • 06:40",
+  },
+  {
+    id: 6,
+    type: "foto",
+    badge: "Webinar",
+    url: "post.html",
+    title: "Webinar Literasi Digital & Keamanan Akun Belajar Pelajar",
+    desc: "Sesi pemaparan etika referensi terbuka dan perlindungan akun akademik dari tautan berbahaya.",
+    meta: "Foto Kegiatan • Webinar",
+  },
+  {
+    id: 7,
+    type: "video",
+    badge: "09:10",
+    yt: "M7lc1UVf-VE",
+    url: "post.html",
+    title: "Video Pengenalan Arsitektur CBT CAT & Strategi Waktu",
+    desc: "Tips alokasi waktu ideal per subtes numerik, verbal, dan pemahaman wacana.",
+    meta: "Video Tutorial • 09:10",
+  },
+  {
+    id: 8,
+    type: "foto",
+    badge: "Seminar",
+    url: "post.html",
+    title: "Seminar Nasional Literasi Statistik & Data Terbuka 2026",
+    desc: "Berbagi praktik pemanfaatan statistik deskriptif dalam perencanaan proyek sekolah dan kampus.",
+    meta: "Foto Kegiatan • Seminar",
+  },
+  {
+    id: 9,
+    type: "video",
+    badge: "07:55",
+    yt: "aqz-KE-bpKQ",
+    url: "post.html",
+    title: "Video Panduan Pengisian KBLI 5 Digit Usaha Mikro",
+    desc: "Contoh kasus menentukan klasifikasi baku lapangan usaha bagi UMKM perdagangan daring.",
+    meta: "Video Tutorial • 07:55",
+  },
+  {
+    id: 10,
+    type: "foto",
+    badge: "Komunitas",
+    url: "post.html",
+    title: "Temu Relawan Taman Baca & Pendampingan Numerasi SD",
+    desc: "Kegiatan pendampingan membaca pemahaman dan permainan matematika kreatif di lapangan.",
+    meta: "Foto Kegiatan • Komunitas",
+  },
+  {
+    id: 11,
+    type: "video",
+    badge: "10:05",
+    yt: "ScMzIvxBSi4",
+    url: "post.html",
+    title: "Video Tips Menyusun Artikel Edukasi Ramah SEO",
+    desc: "Struktur heading, deskripsi penelusuran, dan internal linking agar artikel mudah ditemukan.",
+    meta: "Video Tutorial • 10:05",
+  },
+  {
+    id: 12,
+    type: "foto",
+    badge: "Workshop",
+    url: "post.html",
+    title: "Pelatihan Analisis Butir Soal dengan Spreadsheet Terbuka",
+    desc: "Praktik langsung guru SMK menghitung tingkat kesukaran dan ketuntasan belajar kelas.",
+    meta: "Foto Kegiatan • Workshop",
+  },
 ];
 
 const COMMENTS_SLIDER_DATA = [
-  { quote: "Kalkulator Nilai UAS UT sangat membantu saya memetakan target nilai ujian sejak awal semester. Rumus bobotnya sesuai panduan.", name: "Andini Pratiwi", status: "Mahasiswa UT", photo: makePortraitAvatar("AP", "#1D4ED8", "#0284C7") },
-  { quote: "Latihan Simulasi CBT CAT Mitra Statistik di sini terasa mirip kondisi ujian asli. Fitur ganti font Aksesibilitas juga nyaman di mata.", name: "Rizky Hidayat", status: "Peserta Simulasi CBT", photo: makePortraitAvatar("RH", "#047857", "#0D9488") },
-  { quote: "Pintasan mata pelajaran Matematika dan IPA memudahkan saya mencari ringkasan materi sebelum ulangan harian.", name: "Dina Maharani", status: "Pelajar SMA", photo: makePortraitAvatar("DM", "#4338CA", "#7C3AED") },
-  { quote: "Kalkulator Usaha SE2026 membantu kami menjelaskan klasifikasi omzet dan KBLI kepada pelaku UMKM binaan secara ringkas.", name: "Bagus Saputra", status: "Petugas Lapangan", photo: makePortraitAvatar("BS", "#9F1239", "#EA580C") },
-  { quote: "Mode Terang dan Mode Gelapnya sangat mulus. Saya sering memakai Mode Buku saat membaca artikel panjang di malam hari.", name: "Nabila Azzahra", status: "Mahasiswa Statistika", photo: makePortraitAvatar("NA", "#0F766E", "#0891B2") },
-  { quote: "Sebagai guru SMK, modul pencatatan arus kas dan soal asesmen diagnostik di RADAMERTA sangat siap pakai untuk kelas.", name: "Teguh Prasetyo", status: "Tenaga Pendidik", photo: makePortraitAvatar("TP", "#6D28D9", "#C026D3") }
+  {
+    quote:
+      "Kalkulator Nilai UAS UT sangat membantu saya memetakan target nilai ujian sejak awal semester. Rumus bobotnya sesuai panduan.",
+    name: "Andini Pratiwi",
+    status: "Mahasiswa UT",
+    photo: makePortraitAvatar("AP", "#1D4ED8", "#0284C7"),
+  },
+  {
+    quote:
+      "Latihan Simulasi CBT CAT Mitra Statistik di sini terasa mirip kondisi ujian asli. Fitur ganti font Aksesibilitas juga nyaman di mata.",
+    name: "Rizky Hidayat",
+    status: "Peserta Simulasi CBT",
+    photo: makePortraitAvatar("RH", "#047857", "#0D9488"),
+  },
+  {
+    quote:
+      "Pintasan mata pelajaran Matematika dan IPA memudahkan saya mencari ringkasan materi sebelum ulangan harian.",
+    name: "Dina Maharani",
+    status: "Pelajar SMA",
+    photo: makePortraitAvatar("DM", "#4338CA", "#7C3AED"),
+  },
+  {
+    quote:
+      "Kalkulator Usaha SE2026 membantu kami menjelaskan klasifikasi omzet dan KBLI kepada pelaku UMKM binaan secara ringkas.",
+    name: "Bagus Saputra",
+    status: "Petugas Lapangan",
+    photo: makePortraitAvatar("BS", "#9F1239", "#EA580C"),
+  },
+  {
+    quote:
+      "Mode Terang dan Mode Gelapnya sangat mulus. Saya sering memakai Mode Buku saat membaca artikel panjang di malam hari.",
+    name: "Nabila Azzahra",
+    status: "Mahasiswa Statistika",
+    photo: makePortraitAvatar("NA", "#0F766E", "#0891B2"),
+  },
+  {
+    quote:
+      "Sebagai guru SMK, modul pencatatan arus kas dan soal asesmen diagnostik di RADAMERTA sangat siap pakai untuk kelas.",
+    name: "Teguh Prasetyo",
+    status: "Tenaga Pendidik",
+    photo: makePortraitAvatar("TP", "#6D28D9", "#C026D3"),
+  },
 ];
 
 function initAllSlidersAndMedia() {
-// Section 11: Teacher Slider Non-Otomatis (12 Widget: 4 Desktop / 2 Mobile, Hitung Tulisan Otomatis)
+  // Section 11: Teacher Slider Non-Otomatis (12 Widget: 4 Desktop / 2 Mobile, Hitung Tulisan Otomatis)
   const teacherTrack = document.getElementById("rm-teacher-track");
   const teacherPrev = document.getElementById("rm-teacher-prev");
   const teacherNext = document.getElementById("rm-teacher-next");
@@ -2578,15 +3787,15 @@ function initAllSlidersAndMedia() {
     const target = (authorName || "").trim().toLowerCase();
     if (window.RM_BLOG_STATE?.isLive && window.RM_BLOG_STATE.posts.length > 0) {
       return window.RM_BLOG_STATE.posts.filter(
-        (art) => (art.author || "").trim().toLowerCase() === target
+        (art) => (art.author || "").trim().toLowerCase() === target,
       ).length;
     }
     const channelCount = CHANNEL_ARTICLES.filter(
-      (art) => (art.author || "").trim().toLowerCase() === target
+      (art) => (art.author || "").trim().toLowerCase() === target,
     ).length;
     const studyCount = SPECIAL_STUDIES_SECTIONS.reduce((acc, sec) => {
       const matched = (sec.articles || []).filter(
-        (art) => (art.author || "").trim().toLowerCase() === target
+        (art) => (art.author || "").trim().toLowerCase() === target,
       ).length;
       return acc + matched;
     }, 0);
@@ -2599,18 +3808,33 @@ function initAllSlidersAndMedia() {
       const tJsonEl = document.getElementById("rm-teachers-json");
       if (tJsonEl && tJsonEl.textContent.trim()) {
         const parsedT = JSON.parse(tJsonEl.textContent.trim());
-        if (Array.isArray(parsedT) && parsedT.length > 0) activeTeachers = parsedT;
+        if (Array.isArray(parsedT) && parsedT.length > 0)
+          activeTeachers = parsedT;
       }
     } catch {}
 
     const renderTeacherCards = () => {
-      teacherTrack.innerHTML = activeTeachers.map((t) => {
-        const postCount = countPostsByAuthor(t.name);
-        const profileSlug = t.slug || t.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-        const hostName = (window.location.hostname || "").toLowerCase();
-        const isLiveBlogger = hostName.includes("blogspot.") || Boolean(document.querySelector('link[rel="alternate"][type="application/atom+xml"]'));
-        const teacherProfileUrl = isLiveBlogger ? `/p/${profileSlug}.html` : `author.html?author=${encodeURIComponent(profileSlug)}`;
-        return `
+      teacherTrack.innerHTML = activeTeachers
+        .map((t) => {
+          const postCount = countPostsByAuthor(t.name);
+          const profileSlug =
+            t.slug ||
+            t.name
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, "-")
+              .replace(/^-|-$/g, "");
+          const hostName = (window.location.hostname || "").toLowerCase();
+          const isLiveBlogger =
+            hostName.includes("blogspot.") ||
+            Boolean(
+              document.querySelector(
+                'link[rel="alternate"][type="application/atom+xml"]',
+              ),
+            );
+          const teacherProfileUrl = isLiveBlogger
+            ? `/p/${profileSlug}.html`
+            : `author.html?author=${encodeURIComponent(profileSlug)}`;
+          return `
         <article class="rm-teacher-slide-card snap-start">
           <div class="rm-teacher-portrait">
             <span class="rm-teacher-role-pill">
@@ -2631,7 +3855,8 @@ function initAllSlidersAndMedia() {
           </div>
         </article>
       `;
-      }).join("");
+        })
+        .join("");
     };
 
     window.RM_REFRESH_TEACHERS = renderTeacherCards;
@@ -2639,14 +3864,18 @@ function initAllSlidersAndMedia() {
 
     const stepTeacher = (dir) => {
       const card = teacherTrack.querySelector(".rm-teacher-slide-card");
-      const step = card ? (card.offsetWidth + 14) * (window.innerWidth >= 1024 ? 2 : 1) : 280;
+      const step = card
+        ? (card.offsetWidth + 14) * (window.innerWidth >= 1024 ? 2 : 1)
+        : 280;
       teacherTrack.scrollBy({ left: dir * step, behavior: "smooth" });
     };
-    if (teacherPrev) teacherPrev.addEventListener("click", () => stepTeacher(-1));
-    if (teacherNext) teacherNext.addEventListener("click", () => stepTeacher(1));
+    if (teacherPrev)
+      teacherPrev.addEventListener("click", () => stepTeacher(-1));
+    if (teacherNext)
+      teacherNext.addEventListener("click", () => stepTeacher(1));
   }
 
- // Section 11B: Slider Link Terkait (Desktop 4/view, Mobile 2/view, Gambar Bulat +2rem Tanpa Card)
+  // Section 11B: Slider Link Terkait (Desktop 4/view, Mobile 2/view, Gambar Bulat +2rem Tanpa Card)
   const partnerTrack = document.getElementById("rm-partner-track");
   const partnerPrev = document.getElementById("rm-partner-prev");
   const partnerNext = document.getElementById("rm-partner-next");
@@ -2657,14 +3886,20 @@ function initAllSlidersAndMedia() {
       const pJsonEl = document.getElementById("rm-partners-json");
       if (pJsonEl && pJsonEl.textContent.trim()) {
         const parsedP = JSON.parse(pJsonEl.textContent.trim());
-        if (Array.isArray(parsedP) && parsedP.length > 0) activePartners = parsedP;
+        if (Array.isArray(parsedP) && parsedP.length > 0)
+          activePartners = parsedP;
       }
     } catch {}
 
-    partnerTrack.innerHTML = activePartners.map((p) => {
-      const emblemSvg = makePortraitAvatar(p.code || "RM", "#1D4ED8", "#0F172A");
-      const imgSrc = p.image || emblemSvg;
-      return `
+    partnerTrack.innerHTML = activePartners
+      .map((p) => {
+        const emblemSvg = makePortraitAvatar(
+          p.code || "RM",
+          "#1D4ED8",
+          "#0F172A",
+        );
+        const imgSrc = p.image || emblemSvg;
+        return `
       <a href="${rmEscapeHtml(p.href)}" class="rm-partner-card snap-start" role="listitem">
         <span class="rm-partner-logo shrink-0">
           <img src="${rmEscapeHtml(imgSrc)}" alt="Logo ${rmEscapeHtml(p.name)}" width="70" height="70" loading="lazy" decoding="async" />
@@ -2675,12 +3910,15 @@ function initAllSlidersAndMedia() {
         </span>
       </a>
     `;
-    }).join("");
+      })
+      .join("");
 
     const scrollPartner = (dir) => {
       const card = partnerTrack.querySelector(".rm-partner-card");
       const gapPx = window.innerWidth >= 1024 ? 16 : 12;
-      const step = card ? (card.offsetWidth + gapPx) * (window.innerWidth >= 1024 ? 2 : 1) : 260;
+      const step = card
+        ? (card.offsetWidth + gapPx) * (window.innerWidth >= 1024 ? 2 : 1)
+        : 260;
       const maxScroll = partnerTrack.scrollWidth - partnerTrack.clientWidth;
       if (dir > 0 && partnerTrack.scrollLeft >= maxScroll - 8) {
         partnerTrack.scrollTo({ left: 0, behavior: "smooth" });
@@ -2697,13 +3935,23 @@ function initAllSlidersAndMedia() {
       partnerTimer = setInterval(() => scrollPartner(1), 3800);
     };
 
-    if (partnerPrev) partnerPrev.addEventListener("click", () => { scrollPartner(-1); resetPartnerTimer(); });
-    if (partnerNext) partnerNext.addEventListener("click", () => { scrollPartner(1); resetPartnerTimer(); });
-    partnerTrack.addEventListener("mouseenter", () => clearInterval(partnerTimer));
+    if (partnerPrev)
+      partnerPrev.addEventListener("click", () => {
+        scrollPartner(-1);
+        resetPartnerTimer();
+      });
+    if (partnerNext)
+      partnerNext.addEventListener("click", () => {
+        scrollPartner(1);
+        resetPartnerTimer();
+      });
+    partnerTrack.addEventListener("mouseenter", () =>
+      clearInterval(partnerTimer),
+    );
     partnerTrack.addEventListener("mouseleave", resetPartnerTimer);
   }
 
-/* ========================================================================
+  /* ========================================================================
      [SECTION 5: ARTIKEL KAJIAN KHUSUS]
      (3 Rubrik Slider Manual + Dukungan JSON Widget & Live Blogger Feed)
      ======================================================================== */
@@ -2714,20 +3962,43 @@ function initAllSlidersAndMedia() {
       const stJsonEl = document.getElementById("rm-studies-json");
       if (stJsonEl && stJsonEl.textContent.trim()) {
         const parsedSt = JSON.parse(stJsonEl.textContent.trim());
-        if (Array.isArray(parsedSt) && parsedSt.length > 0) activeStudiesConfig = parsedSt;
+        if (Array.isArray(parsedSt) && parsedSt.length > 0)
+          activeStudiesConfig = parsedSt;
       }
     } catch {}
 
     const getStudyArticles = (sec) => {
-      if (window.RM_BLOG_STATE?.isLive && window.RM_BLOG_STATE.posts.length > 0) {
+      if (
+        window.RM_BLOG_STATE?.isLive &&
+        window.RM_BLOG_STATE.posts.length > 0
+      ) {
         const keywords = {
-          economy: ["ekonomi", "umkm", "keuangan", "manajemen", "se2026", "kbli"],
-          social: ["sosial", "sosiologi", "demografi", "pendidikan", "komunitas", "humaniora"],
-          technology: ["teknologi", "cbt", "digital", "keamanan", "ai", "web"]
+          economy: [
+            "ekonomi",
+            "umkm",
+            "keuangan",
+            "manajemen",
+            "se2026",
+            "kbli",
+          ],
+          social: [
+            "sosial",
+            "sosiologi",
+            "demografi",
+            "pendidikan",
+            "komunitas",
+            "humaniora",
+          ],
+          technology: ["teknologi", "cbt", "digital", "keamanan", "ai", "web"],
         };
-        const keys = sec.keywords || keywords[sec.id] || [sec.title.toLowerCase()];
+        const keys = sec.keywords ||
+          keywords[sec.id] || [sec.title.toLowerCase()];
         const matched = window.RM_BLOG_STATE.posts
-          .filter((p) => (p.labels || []).some((lbl) => keys.some((k) => lbl.toLowerCase().includes(k))))
+          .filter((p) =>
+            (p.labels || []).some((lbl) =>
+              keys.some((k) => lbl.toLowerCase().includes(k)),
+            ),
+          )
           .slice(0, 7)
           .map((p) => ({
             subtopic: p.labels[0] || sec.title,
@@ -2735,7 +4006,7 @@ function initAllSlidersAndMedia() {
             excerpt: p.excerpt,
             date: p.date,
             readTime: p.readTime.replace(" baca", ""),
-            href: p.href
+            href: p.href,
           }));
         if (matched.length > 0) return matched;
       }
@@ -2743,12 +4014,13 @@ function initAllSlidersAndMedia() {
     };
 
     const renderSpecialStudies = () => {
-      studiesWrap.innerHTML = activeStudiesConfig.map((sec) => {
-        const items = getStudyArticles(sec);
-        const labelHref = window.RM_BLOG_STATE?.isLive
-          ? `/search/label/${encodeURIComponent(sec.title)}`
-          : sec.labelHref;
-        return `
+      studiesWrap.innerHTML = activeStudiesConfig
+        .map((sec) => {
+          const items = getStudyArticles(sec);
+          const labelHref = window.RM_BLOG_STATE?.isLive
+            ? `/search/label/${encodeURIComponent(sec.title)}`
+            : sec.labelHref;
+          return `
         <div id="sec-${rmEscapeHtml(sec.id)}">
           <div class="rm-slider-header-grid pb-4 border-b border-white/10 rm-section-divider">
             <div class="flex items-start gap-3 min-w-0 text-left">
@@ -2789,7 +4061,7 @@ function initAllSlidersAndMedia() {
                   <span>${rmEscapeHtml(art.readTime)}</span>
                 </div>
               </article>
-            `
+            `,
               )
               .join("")}
           </div>
@@ -2803,7 +4075,8 @@ function initAllSlidersAndMedia() {
           </div>
         </div>
       `;
-      }).join("");
+        })
+        .join("");
 
       activeStudiesConfig.forEach((sec) => {
         const track = document.getElementById(`rm-study-track-${sec.id}`);
@@ -2848,7 +4121,9 @@ function initAllSlidersAndMedia() {
     const val = (raw || "").trim();
     if (!val) return "";
     if (/^[a-zA-Z0-9_-]{11}$/.test(val)) return val;
-    const match = val.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+    const match = val.match(
+      /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/,
+    );
     return match ? match[1] : "";
   };
 
@@ -2857,13 +4132,14 @@ function initAllSlidersAndMedia() {
     const gJsonEl = document.getElementById("rm-gallery-json");
     if (gJsonEl && gJsonEl.textContent.trim()) {
       const parsedG = JSON.parse(gJsonEl.textContent.trim());
-      if (Array.isArray(parsedG) && parsedG.length > 0) activeGalleryRaw = parsedG;
+      if (Array.isArray(parsedG) && parsedG.length > 0)
+        activeGalleryRaw = parsedG;
     }
   } catch {}
 
   const activeGalleryItems = [
     ...activeGalleryRaw.filter((i) => i.type === "foto").slice(0, 6),
-    ...activeGalleryRaw.filter((i) => i.type === "video").slice(0, 6)
+    ...activeGalleryRaw.filter((i) => i.type === "video").slice(0, 6),
   ];
 
   let activeGalleryFilter = "all";
@@ -2881,8 +4157,16 @@ function initAllSlidersAndMedia() {
     if (!mediaModal) return;
     mediaModal.classList.toggle("is-mini", enableMini);
     if (!enableMini) resetMiniPosition();
-    if (mediaMinBtn) mediaMinBtn.classList.toggle("hidden", enableMini || !currentModalIsVideo);
-    if (mediaExpandBtn) mediaExpandBtn.classList.toggle("hidden", !enableMini || !currentModalIsVideo);
+    if (mediaMinBtn)
+      mediaMinBtn.classList.toggle(
+        "hidden",
+        enableMini || !currentModalIsVideo,
+      );
+    if (mediaExpandBtn)
+      mediaExpandBtn.classList.toggle(
+        "hidden",
+        !enableMini || !currentModalIsVideo,
+      );
   };
 
   const closeMediaCompletely = () => {
@@ -2903,11 +4187,17 @@ function initAllSlidersAndMedia() {
 
   const openMediaModal = (item) => {
     if (!mediaModal || !item) return;
-    const ytId = item.type === "video" ? rmExtractYtId(item.yt || item.videoUrl) : "";
+    const ytId =
+      item.type === "video" ? rmExtractYtId(item.yt || item.videoUrl) : "";
     const targetUrl = item.url || "post.html";
     currentModalIsVideo = Boolean(ytId);
 
-    if (mediaBadge) mediaBadge.textContent = ytId ? item.title : (item.type === "video" ? "VIDEO TUTORIAL" : "FOTO KEGIATAN");
+    if (mediaBadge)
+      mediaBadge.textContent = ytId
+        ? item.title
+        : item.type === "video"
+          ? "VIDEO TUTORIAL"
+          : "FOTO KEGIATAN";
     if (mediaTitle) {
       mediaTitle.textContent = item.title;
       mediaTitle.setAttribute("href", targetUrl);
@@ -2931,8 +4221,10 @@ function initAllSlidersAndMedia() {
   };
 
   if (mediaClose) mediaClose.addEventListener("click", closeMediaCompletely);
-  if (mediaMinBtn) mediaMinBtn.addEventListener("click", () => setMiniMode(true));
-  if (mediaExpandBtn) mediaExpandBtn.addEventListener("click", () => setMiniMode(false));
+  if (mediaMinBtn)
+    mediaMinBtn.addEventListener("click", () => setMiniMode(true));
+  if (mediaExpandBtn)
+    mediaExpandBtn.addEventListener("click", () => setMiniMode(false));
 
   // Drag saat mode .is-mini (Mouse & Sentuhan Mobile)
   if (mediaModal && mediaDragBar) {
@@ -2943,7 +4235,11 @@ function initAllSlidersAndMedia() {
     let originTop = 0;
 
     mediaDragBar.addEventListener("pointerdown", (e) => {
-      if (!mediaModal.classList.contains("is-mini") || e.target.closest("button")) return;
+      if (
+        !mediaModal.classList.contains("is-mini") ||
+        e.target.closest("button")
+      )
+        return;
       dragging = true;
       const rect = mediaModal.getBoundingClientRect();
       startX = e.clientX;
@@ -2959,27 +4255,39 @@ function initAllSlidersAndMedia() {
 
     mediaDragBar.addEventListener("pointermove", (e) => {
       if (!dragging) return;
-      const maxLeft = Math.max(8, window.innerWidth - mediaModal.offsetWidth - 8);
-      const maxTop = Math.max(8, window.innerHeight - mediaModal.offsetHeight - 8);
+      const maxLeft = Math.max(
+        8,
+        window.innerWidth - mediaModal.offsetWidth - 8,
+      );
+      const maxTop = Math.max(
+        8,
+        window.innerHeight - mediaModal.offsetHeight - 8,
+      );
       mediaModal.style.left = `${Math.min(maxLeft, Math.max(8, originLeft + (e.clientX - startX)))}px`;
       mediaModal.style.top = `${Math.min(maxTop, Math.max(8, originTop + (e.clientY - startY)))}px`;
     });
 
-    const stopDrag = () => { dragging = false; };
+    const stopDrag = () => {
+      dragging = false;
+    };
     mediaDragBar.addEventListener("pointerup", stopDrag);
     mediaDragBar.addEventListener("pointercancel", stopDrag);
   }
 
   const renderGallery = () => {
     if (!galleryTrack) return;
-    const filtered = activeGalleryFilter === "all"
-      ? activeGalleryRaw.slice(0, 12)
-      : activeGalleryItems.filter((i) => i.type === activeGalleryFilter);
+    const filtered =
+      activeGalleryFilter === "all"
+        ? activeGalleryRaw.slice(0, 12)
+        : activeGalleryItems.filter((i) => i.type === activeGalleryFilter);
 
     galleryTrack.innerHTML = filtered
       .map((item) => {
-        const ytId = item.type === "video" ? rmExtractYtId(item.yt || item.videoUrl) : "";
-        const thumbUrl = item.image || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : "");
+        const ytId =
+          item.type === "video" ? rmExtractYtId(item.yt || item.videoUrl) : "";
+        const thumbUrl =
+          item.image ||
+          (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : "");
         const targetUrl = item.url || "post.html";
         return `
         <article class="rm-gallery-card snap-start">
@@ -2989,7 +4297,9 @@ function initAllSlidersAndMedia() {
             ${
               item.type === "video"
                 ? `<span class="rm-play-circle" aria-hidden="true"><svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>`
-                : (!thumbUrl ? `<span class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-black/35 border border-white/25 text-white/90" aria-hidden="true"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg></span>` : "")
+                : !thumbUrl
+                  ? `<span class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-black/35 border border-white/25 text-white/90" aria-hidden="true"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg></span>`
+                  : ""
             }
           </button>
           <div class="p-3">
@@ -3005,7 +4315,10 @@ function initAllSlidersAndMedia() {
 
     galleryTrack.querySelectorAll("[data-media-id]").forEach((mediaBtn) => {
       mediaBtn.addEventListener("click", () => {
-        const found = activeGalleryItems.find((m) => String(m.id) === String(mediaBtn.getAttribute("data-media-id")));
+        const found = activeGalleryItems.find(
+          (m) =>
+            String(m.id) === String(mediaBtn.getAttribute("data-media-id")),
+        );
         openMediaModal(found);
       });
     });
@@ -3026,14 +4339,18 @@ function initAllSlidersAndMedia() {
   if (galleryTrack && galleryPrev) {
     galleryPrev.addEventListener("click", () => {
       const card = galleryTrack.querySelector(".rm-gallery-card");
-      const step = card ? (card.offsetWidth + 14) * (window.innerWidth >= 1024 ? 2 : 1) : 280;
+      const step = card
+        ? (card.offsetWidth + 14) * (window.innerWidth >= 1024 ? 2 : 1)
+        : 280;
       galleryTrack.scrollBy({ left: -step, behavior: "smooth" });
     });
   }
   if (galleryTrack && galleryNext) {
     galleryNext.addEventListener("click", () => {
       const card = galleryTrack.querySelector(".rm-gallery-card");
-      const step = card ? (card.offsetWidth + 14) * (window.innerWidth >= 1024 ? 2 : 1) : 280;
+      const step = card
+        ? (card.offsetWidth + 14) * (window.innerWidth >= 1024 ? 2 : 1)
+        : 280;
       galleryTrack.scrollBy({ left: step, behavior: "smooth" });
     });
   }
@@ -3049,7 +4366,8 @@ function initAllSlidersAndMedia() {
     const cJsonEl = document.getElementById("rm-comments-json");
     if (cJsonEl && cJsonEl.textContent.trim()) {
       const parsedC = JSON.parse(cJsonEl.textContent.trim());
-      if (Array.isArray(parsedC) && parsedC.length > 0) activeComments = parsedC;
+      if (Array.isArray(parsedC) && parsedC.length > 0)
+        activeComments = parsedC;
     }
   } catch {}
 
@@ -3082,18 +4400,22 @@ function initAllSlidersAndMedia() {
         })
         .join("");
 
-      commentStage.querySelectorAll(".rm-comment-focus-card.is-side").forEach((card) => {
-        card.addEventListener("click", () => {
-          centerIdx = Number(card.getAttribute("data-comment-jump"));
-          renderComments();
+      commentStage
+        .querySelectorAll(".rm-comment-focus-card.is-side")
+        .forEach((card) => {
+          card.addEventListener("click", () => {
+            centerIdx = Number(card.getAttribute("data-comment-jump"));
+            renderComments();
+          });
         });
-      });
 
-      commentDots.innerHTML = activeComments.map(
-        (c, idx) => `
+      commentDots.innerHTML = activeComments
+        .map(
+          (c, idx) => `
           <button type="button" class="rm-carousel-dot ${idx === centerIdx ? "is-active" : ""}" data-comment-dot="${idx}" role="tab" aria-selected="${idx === centerIdx}" aria-label="Komentar ${idx + 1}: ${rmEscapeHtml(c.name)}"></button>
-        `
-      ).join("");
+        `,
+        )
+        .join("");
 
       commentDots.querySelectorAll("[data-comment-dot]").forEach((dot) => {
         dot.addEventListener("click", () => {
@@ -3103,8 +4425,16 @@ function initAllSlidersAndMedia() {
       });
     };
 
-    if (commentPrev) commentPrev.addEventListener("click", () => { centerIdx = (centerIdx - 1 + total) % total; renderComments(); });
-    if (commentNext) commentNext.addEventListener("click", () => { centerIdx = (centerIdx + 1) % total; renderComments(); });
+    if (commentPrev)
+      commentPrev.addEventListener("click", () => {
+        centerIdx = (centerIdx - 1 + total) % total;
+        renderComments();
+      });
+    if (commentNext)
+      commentNext.addEventListener("click", () => {
+        centerIdx = (centerIdx + 1) % total;
+        renderComments();
+      });
     window.addEventListener("resize", renderComments);
     renderComments();
   }
@@ -3182,9 +4512,16 @@ function initAdsenseSlots() {
     const triggerEvents = ["scroll", "mousemove", "touchstart", "keydown"];
     const onFirstInteract = () => {
       loadAdsenseScript();
-      triggerEvents.forEach((ev) => window.removeEventListener(ev, onFirstInteract));
+      triggerEvents.forEach((ev) =>
+        window.removeEventListener(ev, onFirstInteract),
+      );
     };
-    triggerEvents.forEach((ev) => window.addEventListener(ev, onFirstInteract, { passive: true, once: true }));
+    triggerEvents.forEach((ev) =>
+      window.addEventListener(ev, onFirstInteract, {
+        passive: true,
+        once: true,
+      }),
+    );
     setTimeout(loadAdsenseScript, 3500);
   }
 }
@@ -3225,10 +4562,18 @@ document.addEventListener("DOMContentLoaded", () => {
   safeRun(initSiteStats);
   safeRun(initSitemapPage);
 
-  safeRun(() => applyColorTheme(localStorage.getItem(STORAGE_KEYS.theme) || DEFAULTS.theme));
-  safeRun(() => applyFontPreset(localStorage.getItem(STORAGE_KEYS.font) || DEFAULTS.font));
-  safeRun(() => applyLanguage(localStorage.getItem(STORAGE_KEYS.lang) || DEFAULTS.lang));
-  safeRun(() => applyColorMode(localStorage.getItem(STORAGE_KEYS.mode) || DEFAULTS.mode));
+  safeRun(() =>
+    applyColorTheme(localStorage.getItem(STORAGE_KEYS.theme) || DEFAULTS.theme),
+  );
+  safeRun(() =>
+    applyFontPreset(localStorage.getItem(STORAGE_KEYS.font) || DEFAULTS.font),
+  );
+  safeRun(() =>
+    applyLanguage(localStorage.getItem(STORAGE_KEYS.lang) || DEFAULTS.lang),
+  );
+  safeRun(() =>
+    applyColorMode(localStorage.getItem(STORAGE_KEYS.mode) || DEFAULTS.mode),
+  );
 });
 
 /* ==========================================================================
@@ -3246,7 +4591,7 @@ function initBlog1Features() {
     if (firstParagraph && !firstParagraph.classList.contains("rm-dropcap")) {
       firstParagraph.classList.add("rm-dropcap");
     }
-    
+
     const cfg = window.RM_CONFIG || readThemeConfig();
 
     if (cfg.protectArticleCopy) {
@@ -3255,7 +4600,11 @@ function initBlog1Features() {
     }
 
     const headings = Array.from(articleBody.querySelectorAll("h2, h3"));
-    if (cfg.autoToc && headings.length >= 2 && !document.getElementById("rm-b1-auto-toc")) {
+    if (
+      cfg.autoToc &&
+      headings.length >= 2 &&
+      !document.getElementById("rm-b1-auto-toc")
+    ) {
       const tocWrap = document.createElement("div");
       tocWrap.id = "rm-b1-auto-toc";
       tocWrap.className = "rm-b1-toc";
@@ -3334,15 +4683,18 @@ function initBlog1Features() {
   // 2. Pengisian Otomatis Tautan Berbagi (WA, Threads, FB, Telegram, X)
   if (shareButtons.length > 0) {
     const pageUrl = encodeURIComponent(window.location.href);
-    const titleEl = document.querySelector(".rm-b1-title") || document.querySelector("h1");
-    const pageTitle = encodeURIComponent((titleEl?.textContent || document.title).trim());
+    const titleEl =
+      document.querySelector(".rm-b1-title") || document.querySelector("h1");
+    const pageTitle = encodeURIComponent(
+      (titleEl?.textContent || document.title).trim(),
+    );
 
     const shareUrls = {
       wa: `https://api.whatsapp.com/send?text=${pageTitle}%20${pageUrl}`,
       threads: `https://www.threads.net/intent/post?text=${pageTitle}%20${pageUrl}`,
       fb: `https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`,
       tg: `https://t.me/share/url?url=${pageUrl}&text=${pageTitle}`,
-      x: `https://twitter.com/intent/tweet?url=${pageUrl}&text=${pageTitle}`
+      x: `https://twitter.com/intent/tweet?url=${pageUrl}&text=${pageTitle}`,
     };
 
     shareButtons.forEach((btn) => {
@@ -3358,17 +4710,23 @@ function initBlog1Features() {
   // 3. Render Otomatis 3 Postingan Terkait (Live Feed / Fallback Artikel Lokal)
   if (relatedGrid) {
     const renderRelated = () => {
-      const currentTitle = (document.querySelector(".rm-b1-title")?.textContent || "").trim().toLowerCase();
-      const source = window.RM_BLOG_STATE?.isLive && window.RM_BLOG_STATE.posts.length > 0
-        ? window.RM_BLOG_STATE.posts
-        : CHANNEL_ARTICLES;
+      const currentTitle = (
+        document.querySelector(".rm-b1-title")?.textContent || ""
+      )
+        .trim()
+        .toLowerCase();
+      const source =
+        window.RM_BLOG_STATE?.isLive && window.RM_BLOG_STATE.posts.length > 0
+          ? window.RM_BLOG_STATE.posts
+          : CHANNEL_ARTICLES;
 
-      const labelTags = Array.from(document.querySelectorAll("[data-b1-label]")).map((el) =>
-        el.getAttribute("data-b1-label").trim().toLowerCase()
-      );
+      const labelTags = Array.from(
+        document.querySelectorAll("[data-b1-label]"),
+      ).map((el) => el.getAttribute("data-b1-label").trim().toLowerCase());
 
       let matched = source.filter((art) => {
-        if ((art.title || "").trim().toLowerCase() === currentTitle) return false;
+        if ((art.title || "").trim().toLowerCase() === currentTitle)
+          return false;
         if (labelTags.length === 0) return true;
         const artLabels = Array.isArray(art.labels)
           ? art.labels.map((l) => l.toLowerCase())
@@ -3378,7 +4736,9 @@ function initBlog1Features() {
 
       if (matched.length < 3) {
         const extras = source.filter(
-          (art) => (art.title || "").trim().toLowerCase() !== currentTitle && !matched.includes(art)
+          (art) =>
+            (art.title || "").trim().toLowerCase() !== currentTitle &&
+            !matched.includes(art),
         );
         matched = matched.concat(extras);
       }
@@ -3386,7 +4746,13 @@ function initBlog1Features() {
       const items = matched.slice(0, 3);
       relatedGrid.innerHTML = items
         .map((art, i) => {
-          const thumbUrl = art.thumb || makeHeroIllustration(art.channel || "RADAMERTA", i % 2 === 0 ? "#1D4ED8" : "#0F766E", "#0F172A");
+          const thumbUrl =
+            art.thumb ||
+            makeHeroIllustration(
+              art.channel || "RADAMERTA",
+              i % 2 === 0 ? "#1D4ED8" : "#0F766E",
+              "#0F172A",
+            );
           return `
           <a href="${rmEscapeHtml(art.href)}" class="rm-b1-related-card group">
             <div class="rm-b1-related-thumb">
@@ -3411,7 +4777,8 @@ function initBlog1Features() {
 
     window.RM_REFRESH_BLOG1 = () => {
       renderRelated();
-      if (typeof window.RM_REFRESH_ARCHIVE === "function") window.RM_REFRESH_ARCHIVE();
+      if (typeof window.RM_REFRESH_ARCHIVE === "function")
+        window.RM_REFRESH_ARCHIVE();
     };
     renderRelated();
   }
@@ -3441,7 +4808,10 @@ function initBlog1Features() {
       const source = getArchiveSource();
       const labelSet = ["Semua"];
       source.forEach((art) => {
-        const list = Array.isArray(art.labels) && art.labels.length > 0 ? art.labels : [art.channel];
+        const list =
+          Array.isArray(art.labels) && art.labels.length > 0
+            ? art.labels
+            : [art.channel];
         list.forEach((lbl) => {
           if (lbl && !labelSet.includes(lbl)) labelSet.push(lbl);
         });
@@ -3456,17 +4826,22 @@ function initBlog1Features() {
           })
           .join("");
 
-        archiveFilters.querySelectorAll("[data-archive-label]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            activeLabel = btn.getAttribute("data-archive-label");
-            currentPage = 1;
-            renderArchive();
+        archiveFilters
+          .querySelectorAll("[data-archive-label]")
+          .forEach((btn) => {
+            btn.addEventListener("click", () => {
+              activeLabel = btn.getAttribute("data-archive-label");
+              currentPage = 1;
+              renderArchive();
+            });
           });
-        });
       }
 
       const filtered = source.filter((art) => {
-        const artLabels = Array.isArray(art.labels) && art.labels.length > 0 ? art.labels : [art.channel || ""];
+        const artLabels =
+          Array.isArray(art.labels) && art.labels.length > 0
+            ? art.labels
+            : [art.channel || ""];
         const matchLabel =
           activeLabel.toLowerCase() === "semua" ||
           artLabels.some((l) => l.toLowerCase() === activeLabel.toLowerCase());
@@ -3492,8 +4867,17 @@ function initBlog1Features() {
       } else {
         archiveGrid.innerHTML = pageItems
           .map((art, i) => {
-            const thumbUrl = art.thumb || makeHeroIllustration(art.channel || "RADAMERTA", i % 2 === 0 ? "#1D4ED8" : "#0F766E", "#0F172A");
-            const badgeText = Array.isArray(art.labels) && art.labels[0] ? art.labels[0] : (art.channel || "Artikel");
+            const thumbUrl =
+              art.thumb ||
+              makeHeroIllustration(
+                art.channel || "RADAMERTA",
+                i % 2 === 0 ? "#1D4ED8" : "#0F766E",
+                "#0F172A",
+              );
+            const badgeText =
+              Array.isArray(art.labels) && art.labels[0]
+                ? art.labels[0]
+                : art.channel || "Artikel";
             return `
             <a href="${rmEscapeHtml(art.href)}" class="rm-b1-related-card group">
               <div class="rm-b1-related-thumb">
@@ -3581,8 +4965,9 @@ const RM_DEFAULT_ROLE_SLOGANS = {
   Editor: "Menjaga ketajaman konsep, bahasa jernih, dan mutu sajian.",
   Peneliti: "Mengubah data mentah menjadi wawasan terapan yang mudah dipahami.",
   Kurator: "Menyusun jalur belajar runtut agar siswa tumbuh percaya diri.",
-  Penulis: "Berbagi catatan terstruktur untuk kemandirian belajar lintas jenjang.",
-  Kontributor: "Berkolaborasi menghadirkan bacaan relevan dan praktik nyata."
+  Penulis:
+    "Berbagi catatan terstruktur untuk kemandirian belajar lintas jenjang.",
+  Kontributor: "Berkolaborasi menghadirkan bacaan relevan dan praktik nyata.",
 };
 
 function initContributorsCatalog() {
@@ -3600,19 +4985,32 @@ function initContributorsCatalog() {
     }
   } catch {}
 
-  const roles = ["Semua", ...Array.from(new Set(catalogData.map((item) => item.role).filter(Boolean)))];
+  const roles = [
+    "Semua",
+    ...Array.from(
+      new Set(catalogData.map((item) => item.role).filter(Boolean)),
+    ),
+  ];
   let activeRole = "Semua";
 
   const isBloggerEnv = () => {
     const host = (window.location.hostname || "").toLowerCase();
-    return host.includes("blogspot.") || Boolean(document.querySelector('link[rel="alternate"][type="application/atom+xml"]'));
+    return (
+      host.includes("blogspot.") ||
+      Boolean(
+        document.querySelector(
+          'link[rel="alternate"][type="application/atom+xml"]',
+        ),
+      )
+    );
   };
 
   const renderCatalog = () => {
     if (filtersEl) {
       filtersEl.innerHTML = roles
         .map(
-          (role) => `<button type="button" role="tab" aria-selected="${role === activeRole}" data-contrib-role="${rmEscapeHtml(role)}" class="rm-contrib-filter-btn ${role === activeRole ? "is-active" : ""}">${rmEscapeHtml(role)}</button>`
+          (role) =>
+            `<button type="button" role="tab" aria-selected="${role === activeRole}" data-contrib-role="${rmEscapeHtml(role)}" class="rm-contrib-filter-btn ${role === activeRole ? "is-active" : ""}">${rmEscapeHtml(role)}</button>`,
         )
         .join("");
 
@@ -3624,9 +5022,13 @@ function initContributorsCatalog() {
       });
     }
 
-    const filtered = activeRole === "Semua"
-      ? catalogData
-      : catalogData.filter((item) => (item.role || "").toLowerCase() === activeRole.toLowerCase());
+    const filtered =
+      activeRole === "Semua"
+        ? catalogData
+        : catalogData.filter(
+            (item) =>
+              (item.role || "").toLowerCase() === activeRole.toLowerCase(),
+          );
 
     if (countEl) {
       countEl.textContent = `${filtered.length} Kontributor`;
@@ -3634,8 +5036,16 @@ function initContributorsCatalog() {
 
     gridEl.innerHTML = filtered
       .map((item) => {
-        const slug = item.slug || item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-        const slogan = item.slogan || RM_DEFAULT_ROLE_SLOGANS[item.role] || "Berbagi pengetahuan dan praktik belajar.";
+        const slug =
+          item.slug ||
+          item.name
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "");
+        const slogan =
+          item.slogan ||
+          RM_DEFAULT_ROLE_SLOGANS[item.role] ||
+          "Berbagi pengetahuan dan praktik belajar.";
         const profileHref = isBloggerEnv()
           ? `/p/${encodeURIComponent(slug)}.html`
           : `author.html?author=${encodeURIComponent(slug)}`;
@@ -3676,34 +5086,37 @@ const RM_AUTHOR_DETAILS_MAP = {
     focus: "Statistika Terapan, Probabilitas & Penalaran Numerik",
     location: "Indonesia",
     bio: "Berpengalaman menyusun bank soal numerik, panduan analisis data survei lapangan, serta strategi pengerjaan tes berbasis Computer Assisted Test (CAT) bagi mahasiswa dan calon mitra statistik.",
-    motivation: "Angka tidak pernah menakutkan ketika kita memahami cerita nyata di baliknya.",
+    motivation:
+      "Angka tidak pernah menakutkan ketika kita memahami cerita nyata di baliknya.",
     linkedin: "https://www.linkedin.com/",
     instagram: "https://www.instagram.com/",
     youtube: "https://www.youtube.com/",
-    email: "budi@radamerta.id"
+    email: "budi@radamerta.id",
   },
   "nadia-kusuma": {
     affiliation: "Editor Bahasa & Literasi RADAMERTA",
     focus: "Bahasa Indonesia, EYD V & Penalaran Verbal",
     location: "Indonesia",
     bio: "Fokus menyunting modul ajar agar jernih, komunikatif, dan mudah dicerna dari jenjang Sekolah Dasar hingga perguruan tinggi, termasuk teknik membaca kritis dan penulisan akademik.",
-    motivation: "Tulisan yang baik bukan yang rumit, melainkan yang membuat pembaca merasa mampu memahami.",
+    motivation:
+      "Tulisan yang baik bukan yang rumit, melainkan yang membuat pembaca merasa mampu memahami.",
     linkedin: "https://www.linkedin.com/",
     instagram: "https://www.instagram.com/",
     youtube: "https://www.youtube.com/",
-    email: "nadia@radamerta.id"
+    email: "nadia@radamerta.id",
   },
   "hendra-wijaya": {
     affiliation: "Peneliti Ekonomi Mikro & UMKM",
     focus: "Akuntansi Dasar, KBLI & Sensus Ekonomi 2026",
     location: "Indonesia",
     bio: "Menekuni literasi pencatatan arus kas usaha mikro, klasifikasi KBLI 5 digit, serta pendampingan edukasi ekonomi terapan bagi siswa kejuruan dan pelaku UMKM.",
-    motivation: "Pencatatan yang rapi adalah langkah pertama menuju usaha yang mandiri dan berkelanjutan.",
+    motivation:
+      "Pencatatan yang rapi adalah langkah pertama menuju usaha yang mandiri dan berkelanjutan.",
     linkedin: "https://www.linkedin.com/",
     instagram: "https://www.instagram.com/",
     youtube: "https://www.youtube.com/",
-    email: "hendra@radamerta.id"
-  }
+    email: "hendra@radamerta.id",
+  },
 };
 
 function initAuthorProfilePage() {
@@ -3715,11 +5128,14 @@ function initAuthorProfilePage() {
     let profileOverride = null;
     try {
       const jsonEl = document.getElementById("rm-author-profile-json");
-      if (jsonEl && jsonEl.textContent.trim()) profileOverride = JSON.parse(jsonEl.textContent.trim());
+      if (jsonEl && jsonEl.textContent.trim())
+        profileOverride = JSON.parse(jsonEl.textContent.trim());
     } catch {}
 
     const params = new URLSearchParams(window.location.search);
-    const pathMatch = (window.location.pathname || "").match(/\/p\/([^/.]+)\.html/i);
+    const pathMatch = (window.location.pathname || "").match(
+      /\/p\/([^/.]+)\.html/i,
+    );
     const targetSlug = (
       profileOverride?.slug ||
       params.get("author") ||
@@ -3729,20 +5145,27 @@ function initAuthorProfilePage() {
 
     const baseAuthor =
       TEACHERS_DATA.find((t) => (t.slug || "").toLowerCase() === targetSlug) ||
-      TEACHERS_DATA.find((t) => t.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").includes(targetSlug)) ||
+      TEACHERS_DATA.find((t) =>
+        t.name
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .includes(targetSlug),
+      ) ||
       TEACHERS_DATA[0];
 
-    const extra = profileOverride || RM_AUTHOR_DETAILS_MAP[baseAuthor.slug] || {
-      affiliation: `${baseAuthor.role} RADAMERTA`,
-      focus: "Literasi Akademik & Pengembangan Modul Digital",
-      location: "Indonesia",
-      bio: `${baseAuthor.name} aktif berkontribusi sebagai ${baseAuthor.role} dalam kurasi materi pendidikan, artikel kajian terapan, dan panduan belajar mandiri di ekosistem RADAMERTA.`,
-      motivation: "Belajar adalah perjalanan seumur hidup; berbagi membuatnya jauh lebih bermakna.",
-      linkedin: "https://www.linkedin.com/",
-      instagram: "https://www.instagram.com/",
-      youtube: "https://www.youtube.com/",
-      email: "redaksi@radamerta.id"
-    };
+    const extra = profileOverride ||
+      RM_AUTHOR_DETAILS_MAP[baseAuthor.slug] || {
+        affiliation: `${baseAuthor.role} RADAMERTA`,
+        focus: "Literasi Akademik & Pengembangan Modul Digital",
+        location: "Indonesia",
+        bio: `${baseAuthor.name} aktif berkontribusi sebagai ${baseAuthor.role} dalam kurasi materi pendidikan, artikel kajian terapan, dan panduan belajar mandiri di ekosistem RADAMERTA.`,
+        motivation:
+          "Belajar adalah perjalanan seumur hidup; berbagi membuatnya jauh lebih bermakna.",
+        linkedin: "https://www.linkedin.com/",
+        instagram: "https://www.instagram.com/",
+        youtube: "https://www.youtube.com/",
+        email: "redaksi@radamerta.id",
+      };
 
     const name = profileOverride?.name || baseAuthor.name;
     const role = profileOverride?.role || baseAuthor.role;
@@ -3754,7 +5177,8 @@ function initAuthorProfilePage() {
         : CHANNEL_ARTICLES;
 
     const authorArticles = sourcePosts.filter(
-      (art) => (art.author || "").trim().toLowerCase() === name.trim().toLowerCase()
+      (art) =>
+        (art.author || "").trim().toLowerCase() === name.trim().toLowerCase(),
     );
 
     const setElText = (id, val) => {
@@ -3784,15 +5208,32 @@ function initAuthorProfilePage() {
     const socialWrap = document.getElementById("rm-author-socials");
     if (socialWrap) {
       const links = [
-        { label: "LinkedIn", href: extra.linkedin, icon: `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>` },
-        { label: "Instagram", href: extra.instagram, icon: `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 2A3.75 3.75 0 004 7.75v8.5A3.75 3.75 0 007.75 20h8.5A3.75 3.75 0 0020 16.25v-8.5A3.75 3.75 0 0016.25 4h-8.5zm8.75 1.5a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z"/></svg>` },
-        { label: "YouTube", href: extra.youtube, icon: `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2 31.4 31.4 0 000 12a31.4 31.4 0 00.5 5.8 3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1A31.4 31.4 0 0024 12a31.4 31.4 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>` },
-        { label: "Email", href: `mailto:${extra.email}`, icon: `<svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>` }
+        {
+          label: "LinkedIn",
+          href: extra.linkedin,
+          icon: `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>`,
+        },
+        {
+          label: "Instagram",
+          href: extra.instagram,
+          icon: `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 2A3.75 3.75 0 004 7.75v8.5A3.75 3.75 0 007.75 20h8.5A3.75 3.75 0 0020 16.25v-8.5A3.75 3.75 0 0016.25 4h-8.5zm8.75 1.5a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z"/></svg>`,
+        },
+        {
+          label: "YouTube",
+          href: extra.youtube,
+          icon: `<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2 31.4 31.4 0 000 12a31.4 31.4 0 00.5 5.8 3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1A31.4 31.4 0 0024 12a31.4 31.4 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>`,
+        },
+        {
+          label: "Email",
+          href: `mailto:${extra.email}`,
+          icon: `<svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>`,
+        },
       ].filter((l) => l.href);
 
       socialWrap.innerHTML = links
         .map(
-          (l) => `<a href="${rmEscapeHtml(l.href)}" ${l.href.startsWith("http") ? 'target="_blank" rel="noopener noreferrer"' : ""} class="rm-author-social-btn">${l.icon}<span>${l.label}</span></a>`
+          (l) =>
+            `<a href="${rmEscapeHtml(l.href)}" ${l.href.startsWith("http") ? 'target="_blank" rel="noopener noreferrer"' : ""} class="rm-author-social-btn">${l.icon}<span>${l.label}</span></a>`,
         )
         .join("");
     }
@@ -3802,9 +5243,15 @@ function initAuthorProfilePage() {
     } else {
       tableBody.innerHTML = authorArticles
         .map((art, idx) => {
-          const labelsList = Array.isArray(art.labels) && art.labels.length > 0 ? art.labels : [art.channel || "Umum"];
+          const labelsList =
+            Array.isArray(art.labels) && art.labels.length > 0
+              ? art.labels
+              : [art.channel || "Umum"];
           const labelsHtml = labelsList
-            .map((lbl, li) => `<span class="rm-b1-tag-btn rm-b1-tag-v${(li % 6) + 1} !py-0.5 !px-2 !text-[10px] truncate max-w-full">#${rmEscapeHtml(lbl)}</span>`)
+            .map(
+              (lbl, li) =>
+                `<span class="rm-b1-tag-btn rm-b1-tag-v${(li % 6) + 1} !py-0.5 !px-2 !text-[10px] truncate max-w-full">#${rmEscapeHtml(lbl)}</span>`,
+            )
             .join(" ");
           return `
           <tr>
@@ -3845,7 +5292,9 @@ function initGuideShowcase() {
         const m = l.match(/^\s*/)[0].length;
         return Math.min(min, m);
       }, Infinity);
-    return lines.map((l) => (Number.isFinite(minIndent) ? l.slice(minIndent) : l)).join("\n");
+    return lines
+      .map((l) => (Number.isFinite(minIndent) ? l.slice(minIndent) : l))
+      .join("\n");
   };
 
   items.forEach((item) => {
@@ -3875,10 +5324,14 @@ function initGuideShowcase() {
         try {
           await navigator.clipboard.writeText(snippet);
           copyBtn.textContent = "Tersalin!";
-          setTimeout(() => { copyBtn.textContent = oldText; }, 1600);
+          setTimeout(() => {
+            copyBtn.textContent = oldText;
+          }, 1600);
         } catch {
           copyBtn.textContent = "Gagal Salin";
-          setTimeout(() => { copyBtn.textContent = oldText; }, 1600);
+          setTimeout(() => {
+            copyBtn.textContent = oldText;
+          }, 1600);
         }
       });
     }
@@ -3905,11 +5358,19 @@ function initGuideShowcase() {
 
 /* [TEMPLATE SERIES] Progress Bar & Status Bab Otomatis */
 function initSeriesProgress() {
-  const box = document.querySelector("[data-series-current][data-series-total]");
+  const box = document.querySelector(
+    "[data-series-current][data-series-total]",
+  );
   if (!box) return;
 
-  const current = Math.max(1, Number(box.getAttribute("data-series-current")) || 1);
-  const total = Math.max(current, Number(box.getAttribute("data-series-total")) || 1);
+  const current = Math.max(
+    1,
+    Number(box.getAttribute("data-series-current")) || 1,
+  );
+  const total = Math.max(
+    current,
+    Number(box.getAttribute("data-series-total")) || 1,
+  );
   const pct = Math.min(100, Math.round((current / total) * 100));
 
   const labelEl = box.querySelector("[data-series-label]");
@@ -3919,7 +5380,9 @@ function initSeriesProgress() {
     fillEl.style.width = "0%";
     fillEl.style.transition = "width 0.7s cubic-bezier(0.22, 1, 0.36, 1)";
     requestAnimationFrame(() => {
-      setTimeout(() => { fillEl.style.width = `${pct}%`; }, 60);
+      setTimeout(() => {
+        fillEl.style.width = `${pct}%`;
+      }, 60);
     });
   }
 }
@@ -3934,7 +5397,20 @@ function initPdfDownload() {
 
   const formatNowDate = () => {
     const now = new Date();
-    const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    const months = [
+      "Januari",
+      "Februari",
+      "Maret",
+      "April",
+      "Mei",
+      "Juni",
+      "Juli",
+      "Agustus",
+      "September",
+      "Oktober",
+      "November",
+      "Desember",
+    ];
     return `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
   };
 
@@ -3942,21 +5418,50 @@ function initPdfDownload() {
     const existing = document.getElementById("rm-pdf-sheet");
     if (existing) existing.remove();
 
-    const titleText = (document.querySelector(".rm-b1-title")?.textContent || document.title).trim();
-    const subtitleText = (document.querySelector(".rm-b1-subtitle")?.textContent || document.querySelector('meta[name="description"]')?.getAttribute("content") || "").trim();
-    const authorText = (document.querySelector(".rm-b1-meta-bar strong")?.textContent || document.querySelector('meta[name="author"]')?.getAttribute("content") || "Redaksi RADAMERTA").trim();
-    const dateText = (document.querySelector(".rm-b1-meta-bar time")?.textContent || formatNowDate()).trim();
+    const titleText = (
+      document.querySelector(".rm-b1-title")?.textContent || document.title
+    ).trim();
+    const subtitleText = (
+      document.querySelector(".rm-b1-subtitle")?.textContent ||
+      document
+        .querySelector('meta[name="description"]')
+        ?.getAttribute("content") ||
+      ""
+    ).trim();
+    const authorText = (
+      document.querySelector(".rm-b1-meta-bar strong")?.textContent ||
+      document.querySelector('meta[name="author"]')?.getAttribute("content") ||
+      "Redaksi RADAMERTA"
+    ).trim();
+    const dateText = (
+      document.querySelector(".rm-b1-meta-bar time")?.textContent ||
+      formatNowDate()
+    ).trim();
     const postUrl = window.location.href;
     const downloadDate = `Tanggal Unduh: ${formatNowDate()}`;
 
     const articleEl = document.getElementById("rm-b1-article-body");
-    const clonedArticle = articleEl ? articleEl.cloneNode(true) : document.createElement("div");
-    clonedArticle.querySelectorAll("#rm-b1-auto-toc, .rm-b1-toc, #rm-b1-ad-inline, .rm-ad-section, .rm-pg-actions, .rm-pg-code").forEach((node) => node.remove());
+    const clonedArticle = articleEl
+      ? articleEl.cloneNode(true)
+      : document.createElement("div");
+    clonedArticle
+      .querySelectorAll(
+        "#rm-b1-auto-toc, .rm-b1-toc, #rm-b1-ad-inline, .rm-ad-section, .rm-pg-actions, .rm-pg-code",
+      )
+      .forEach((node) => node.remove());
 
-    const labelNodes = Array.from(document.querySelectorAll("[data-b1-block='labels'] .rm-b1-tag-btn"));
-    const tagsHtml = labelNodes.length > 0
-      ? labelNodes.map((n) => `<span class="rm-pdf-tag-item">${rmEscapeHtml(n.textContent.trim())}</span>`).join("")
-      : `<span class="rm-pdf-tag-item">Umum</span>`;
+    const labelNodes = Array.from(
+      document.querySelectorAll("[data-b1-block='labels'] .rm-b1-tag-btn"),
+    );
+    const tagsHtml =
+      labelNodes.length > 0
+        ? labelNodes
+            .map(
+              (n) =>
+                `<span class="rm-pdf-tag-item">${rmEscapeHtml(n.textContent.trim())}</span>`,
+            )
+            .join("")
+        : `<span class="rm-pdf-tag-item">Umum</span>`;
 
     const siteLogoSrc =
       document.getElementById("rm-footer-logo-img")?.getAttribute("src") ||
@@ -3965,12 +5470,14 @@ function initPdfDownload() {
     const siteName = "RADAMERTA";
     const siteSlogan = "Digital Space for Learning & Sharing";
     const siteDesc = (
-      document.querySelector("#sec-footer [data-i18n='footer_desc']")?.textContent ||
+      document.querySelector("#sec-footer [data-i18n='footer_desc']")
+        ?.textContent ||
       "Portal blog pendidikan, simulasi tes CBT CAT, dan artikel kajian umum untuk mendukung kemandirian belajar."
     ).trim();
-    const siteOrigin = window.location.origin && window.location.origin !== "null"
-      ? window.location.origin
-      : "https://radamerta.id";
+    const siteOrigin =
+      window.location.origin && window.location.origin !== "null"
+        ? window.location.origin
+        : "https://radamerta.id";
 
     const sheet = document.createElement("div");
     sheet.id = "rm-pdf-sheet";
@@ -4047,17 +5554,27 @@ function initAccessibilityBar() {
   const articleBody = document.getElementById("rm-b1-article-body");
   if (!articleBody) return; // Hanya aktif di Post & Page (tidak di Beranda)
 
-  const cfg = window.RM_CONFIG || (typeof readThemeConfig === "function" ? readThemeConfig() : { showA11yBar: true });
+  const cfg =
+    window.RM_CONFIG ||
+    (typeof readThemeConfig === "function"
+      ? readThemeConfig()
+      : { showA11yBar: true });
   if (!cfg.showA11yBar) return;
 
   if (document.getElementById("rm-a11y-bar")) return;
 
   const SCALE_KEY = "rm_a11y_scale";
-  let scale = Math.min(1.45, Math.max(0.85, parseFloat(localStorage.getItem(SCALE_KEY) || "1") || 1));
+  let scale = Math.min(
+    1.45,
+    Math.max(0.85, parseFloat(localStorage.getItem(SCALE_KEY) || "1") || 1),
+  );
 
   const applyScale = (nextVal) => {
     scale = Math.round(Math.min(1.45, Math.max(0.85, nextVal)) * 100) / 100;
-    document.documentElement.style.setProperty("--rm-a11y-scale", String(scale));
+    document.documentElement.style.setProperty(
+      "--rm-a11y-scale",
+      String(scale),
+    );
     localStorage.setItem(SCALE_KEY, String(scale));
     const readout = document.getElementById("rm-a11y-readout");
     if (readout) readout.textContent = `${Math.round(scale * 100)}%`;
@@ -4097,9 +5614,15 @@ function initAccessibilityBar() {
   articleBody.insertAdjacentElement("beforebegin", bar);
   applyScale(scale);
 
-  document.getElementById("rm-a11y-dec")?.addEventListener("click", () => applyScale(scale - 0.1));
-  document.getElementById("rm-a11y-reset")?.addEventListener("click", () => applyScale(1));
-  document.getElementById("rm-a11y-inc")?.addEventListener("click", () => applyScale(scale + 0.1));
+  document
+    .getElementById("rm-a11y-dec")
+    ?.addEventListener("click", () => applyScale(scale - 0.1));
+  document
+    .getElementById("rm-a11y-reset")
+    ?.addEventListener("click", () => applyScale(1));
+  document
+    .getElementById("rm-a11y-inc")
+    ?.addEventListener("click", () => applyScale(scale + 0.1));
 
   // Web Speech API (Google Voices: Wanita Muda / Pria Muda)
   const synth = window.speechSynthesis;
@@ -4121,18 +5644,28 @@ function initAccessibilityBar() {
   let isSpeaking = false;
   let isPaused = false;
 
-  const refreshVoices = () => { availableVoices = synth.getVoices() || []; };
+  const refreshVoices = () => {
+    availableVoices = synth.getVoices() || [];
+  };
   refreshVoices();
-  if (typeof synth.onvoiceschanged !== "undefined") synth.onvoiceschanged = refreshVoices;
+  if (typeof synth.onvoiceschanged !== "undefined")
+    synth.onvoiceschanged = refreshVoices;
 
-  const setStatus = (msg) => { if (statusEl) statusEl.textContent = msg; };
+  const setStatus = (msg) => {
+    if (statusEl) statusEl.textContent = msg;
+  };
 
   const pickBestVoice = (gender) => {
-    const htmlLang = (document.documentElement.getAttribute("lang") || "id").toLowerCase();
+    const htmlLang = (
+      document.documentElement.getAttribute("lang") || "id"
+    ).toLowerCase();
     const langPrefix = htmlLang.slice(0, 2);
-    const matchedLang = availableVoices.filter((v) => (v.lang || "").toLowerCase().startsWith(langPrefix));
+    const matchedLang = availableVoices.filter((v) =>
+      (v.lang || "").toLowerCase().startsWith(langPrefix),
+    );
     const pool = matchedLang.length > 0 ? matchedLang : availableVoices;
-    const femaleHints = /female|woman|gadis|wanita|damayanti|siti|zira|samantha|victoria|google bahasa indonesia/i;
+    const femaleHints =
+      /female|woman|gadis|wanita|damayanti|siti|zira|samantha|victoria|google bahasa indonesia/i;
     const maleHints = /male|man|pria|ardhi|andika|david|mark|alex|daniel/i;
     const hint = gender === "male" ? maleHints : femaleHints;
 
@@ -4146,10 +5679,19 @@ function initAccessibilityBar() {
   };
 
   const buildArticleChunks = () => {
-    const title = (document.querySelector(".rm-b1-title")?.textContent || "").trim();
+    const title = (
+      document.querySelector(".rm-b1-title")?.textContent || ""
+    ).trim();
     const clone = articleBody.cloneNode(true);
-    clone.querySelectorAll("#rm-b1-auto-toc, .rm-b1-toc, #rm-b1-ad-inline, .rm-ad-section, .rm-pg-actions, .rm-pg-code, pre, script, style").forEach((n) => n.remove());
-    const fullText = [title, clone.textContent || ""].join(". ").replace(/\s+/g, " ").trim();
+    clone
+      .querySelectorAll(
+        "#rm-b1-auto-toc, .rm-b1-toc, #rm-b1-ad-inline, .rm-ad-section, .rm-pg-actions, .rm-pg-code, pre, script, style",
+      )
+      .forEach((n) => n.remove());
+    const fullText = [title, clone.textContent || ""]
+      .join(". ")
+      .replace(/\s+/g, " ")
+      .trim();
     if (!fullText) return [];
     const sentences = fullText.match(/[^.!?]+[.!?]*/g) || [fullText];
     const result = [];
@@ -4172,7 +5714,9 @@ function initAccessibilityBar() {
     isSpeaking = false;
     isPaused = false;
     chunkIdx = 0;
-    try { synth.cancel(); } catch {}
+    try {
+      synth.cancel();
+    } catch {}
     if (pauseBtn) pauseBtn.textContent = "Jeda";
     setStatus("Siap");
   };
@@ -4213,7 +5757,9 @@ function initAccessibilityBar() {
     playBtn.addEventListener("click", () => {
       if (isPaused) {
         isPaused = false;
-        try { synth.resume(); } catch {}
+        try {
+          synth.resume();
+        } catch {}
         if (pauseBtn) pauseBtn.textContent = "Jeda";
         setStatus(`Membaca ${chunkIdx + 1}/${chunks.length}`);
         return;
@@ -4232,12 +5778,16 @@ function initAccessibilityBar() {
       if (!isSpeaking) return;
       if (isPaused) {
         isPaused = false;
-        try { synth.resume(); } catch {}
+        try {
+          synth.resume();
+        } catch {}
         pauseBtn.textContent = "Jeda";
         setStatus(`Membaca ${chunkIdx + 1}/${chunks.length}`);
       } else {
         isPaused = true;
-        try { synth.pause(); } catch {}
+        try {
+          synth.pause();
+        } catch {}
         pauseBtn.textContent = "Lanjut";
         setStatus("Dijeda");
       }
@@ -4249,7 +5799,9 @@ function initAccessibilityBar() {
     voiceSelect.addEventListener("change", () => {
       if (isSpeaking) {
         const savedIdx = chunkIdx;
-        try { synth.cancel(); } catch {}
+        try {
+          synth.cancel();
+        } catch {}
         isPaused = false;
         chunkIdx = savedIdx;
         speakNextChunk();
@@ -4269,9 +5821,14 @@ function initSiteStats() {
   const baseUrl = (
     (cfgEl && cfgEl.getAttribute("data-firebase-url")) ||
     "https://radamerta-stats-default-rtdb.asia-southeast1.firebasedatabase.app"
-  ).trim().replace(/\/+$/, "");
+  )
+    .trim()
+    .replace(/\/+$/, "");
 
-  const hasStatsPage = Boolean(document.getElementById("rmStatDay") || document.getElementById("rmStatTotal"));
+  const hasStatsPage = Boolean(
+    document.getElementById("rmStatDay") ||
+    document.getElementById("rmStatTotal"),
+  );
 
   // Hitung tanggal & minggu saat ini dalam Zona Waktu WIB (Asia/Jakarta)
   const getWibKeys = () => {
@@ -4280,11 +5837,13 @@ function initSiteStats() {
       timeZone: "Asia/Jakarta",
       year: "numeric",
       month: "2-digit",
-      day: "2-digit"
+      day: "2-digit",
     }).formatToParts(now);
 
     const map = {};
-    parts.forEach((p) => { map[p.type] = p.value; });
+    parts.forEach((p) => {
+      map[p.type] = p.value;
+    });
     const y = map.year;
     const m = map.month;
     const d = map.day;
@@ -4301,22 +5860,33 @@ function initSiteStats() {
       weekKey: `${utcDate.getUTCFullYear()}-W${String(weekNo).padStart(2, "0")}`,
       monthKey: `${y}-${m}`,
       yearKey: y,
-      monthLabel: new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", month: "long", year: "numeric" }).format(now),
-      dayLabel: new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", day: "2-digit", month: "short", year: "numeric" }).format(now),
-      weekLabel: `Minggu ke-${weekNo}`
+      monthLabel: new Intl.DateTimeFormat("id-ID", {
+        timeZone: "Asia/Jakarta",
+        month: "long",
+        year: "numeric",
+      }).format(now),
+      dayLabel: new Intl.DateTimeFormat("id-ID", {
+        timeZone: "Asia/Jakarta",
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      }).format(now),
+      weekLabel: `Minggu ke-${weekNo}`,
     };
   };
 
   const keys = getWibKeys();
   const host = (window.location.hostname || "").toLowerCase();
-  const isPreview = host.includes("blogger.com") || host.includes("bp.blogspot.com");
+  const isPreview =
+    host.includes("blogger.com") || host.includes("bp.blogspot.com");
 
   // Catat 1 kunjungan per sesi hari ini (aman untuk semua halaman)
   const trackVisitOnce = () => {
     if (!baseUrl || isPreview) return Promise.resolve();
     const sessKey = "rm_rtdb_visited_day";
     try {
-      if (sessionStorage.getItem(sessKey) === keys.dayKey) return Promise.resolve();
+      if (sessionStorage.getItem(sessKey) === keys.dayKey)
+        return Promise.resolve();
     } catch {}
 
     const patchBody = {};
@@ -4329,11 +5899,13 @@ function initSiteStats() {
     return fetch(`${baseUrl}/visits.json`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(patchBody)
+      body: JSON.stringify(patchBody),
     })
       .then((res) => {
         if (res.ok) {
-          try { sessionStorage.setItem(sessKey, keys.dayKey); } catch {}
+          try {
+            sessionStorage.setItem(sessKey, keys.dayKey);
+          } catch {}
         }
       })
       .catch(() => {});
@@ -4345,9 +5917,13 @@ function initSiteStats() {
     const authorsEl = document.getElementById("rmPubAuthors");
     if (!postsEl && !labelsEl && !authorsEl) return;
 
-    const isLive = Boolean(window.RM_BLOG_STATE?.isLive && window.RM_BLOG_STATE.posts.length > 0);
+    const isLive = Boolean(
+      window.RM_BLOG_STATE?.isLive && window.RM_BLOG_STATE.posts.length > 0,
+    );
     const sourcePosts = isLive ? window.RM_BLOG_STATE.posts : CHANNEL_ARTICLES;
-    const totalPosts = isLive ? (window.RM_BLOG_STATE.totalResults || sourcePosts.length) : sourcePosts.length;
+    const totalPosts = isLive
+      ? window.RM_BLOG_STATE.totalResults || sourcePosts.length
+      : sourcePosts.length;
 
     const labelSet = new Set();
     const authorSet = new Set();
@@ -4360,12 +5936,17 @@ function initSiteStats() {
       if (p.author) authorSet.add(p.author);
     });
     if (!isLive && Array.isArray(TEACHERS_DATA)) {
-      TEACHERS_DATA.forEach((t) => { if (t.name) authorSet.add(t.name); });
+      TEACHERS_DATA.forEach((t) => {
+        if (t.name) authorSet.add(t.name);
+      });
     }
 
-    if (postsEl) postsEl.textContent = Number(totalPosts).toLocaleString("id-ID");
-    if (labelsEl) labelsEl.textContent = Number(labelSet.size).toLocaleString("id-ID");
-    if (authorsEl) authorsEl.textContent = Number(authorSet.size).toLocaleString("id-ID");
+    if (postsEl)
+      postsEl.textContent = Number(totalPosts).toLocaleString("id-ID");
+    if (labelsEl)
+      labelsEl.textContent = Number(labelSet.size).toLocaleString("id-ID");
+    if (authorsEl)
+      authorsEl.textContent = Number(authorSet.size).toLocaleString("id-ID");
   };
 
   window.RM_REFRESH_STATS = updatePublicationSummary;
@@ -4386,7 +5967,7 @@ function initSiteStats() {
       year: "numeric",
       hour: "2-digit",
       minute: "2-digit",
-      second: "2-digit"
+      second: "2-digit",
     }).format(new Date());
     clockEl.textContent = `WIB (Asia/Jakarta): ${nowStr}`;
   };
@@ -4394,7 +5975,10 @@ function initSiteStats() {
   setInterval(updateWibClock, 1000);
 
   // Label Periode Dinamis
-  const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  const setTxt = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  };
   setTxt("rmLabelDay", keys.dayLabel);
   setTxt("rmLabelWeek", keys.weekLabel);
   setTxt("rmLabelMonth", keys.monthLabel);
@@ -4407,7 +5991,9 @@ function initSiteStats() {
 
   const loadFirebaseStats = () => {
     fetch(`${baseUrl}/visits.json`)
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error("HTTP " + res.status))))
+      .then((res) =>
+        res.ok ? res.json() : Promise.reject(new Error("HTTP " + res.status)),
+      )
       .then((data) => {
         const d = data || {};
         const dayCount = Number(d.daily && d.daily[keys.dayKey]) || 0;
@@ -4422,11 +6008,14 @@ function initSiteStats() {
         setTxt("rmStatYear", yearCount.toLocaleString("id-ID"));
         setTxt("rmStatTotal", totalCount.toLocaleString("id-ID"));
 
-        if (statusEl) statusEl.textContent = "Terhubung • Statistik Real-Time Aktif";
+        if (statusEl)
+          statusEl.textContent = "Terhubung • Statistik Real-Time Aktif";
         if (liveDot) liveDot.classList.add("is-online");
       })
       .catch(() => {
-        if (statusEl) statusEl.textContent = "Menunggu koneksi atau izin baca/tulis Firebase RTDB";
+        if (statusEl)
+          statusEl.textContent =
+            "Menunggu koneksi atau izin baca/tulis Firebase RTDB";
       });
   };
 
@@ -4449,12 +6038,28 @@ function initSitemapPage() {
 
   const parseDateInfo = (dateStr) => {
     const clean = String(dateStr || "").trim();
-    const monthMap = { jan: 0, feb: 1, mar: 2, apr: 3, mei: 4, jun: 5, jul: 6, agu: 7, sep: 8, okt: 9, nov: 10, des: 11 };
+    const monthMap = {
+      jan: 0,
+      feb: 1,
+      mar: 2,
+      apr: 3,
+      mei: 4,
+      jun: 5,
+      jul: 6,
+      agu: 7,
+      sep: 8,
+      okt: 9,
+      nov: 10,
+      des: 11,
+    };
     const m = clean.match(/^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})$/);
     if (m) {
       const mon = monthMap[m[2].toLowerCase()];
       if (mon !== undefined) {
-        return { ms: new Date(Number(m[3]), mon, Number(m[1])).getTime(), year: m[3] };
+        return {
+          ms: new Date(Number(m[3]), mon, Number(m[1])).getTime(),
+          year: m[3],
+        };
       }
     }
     const yMatch = clean.match(/\b(20\d{2}|19\d{2})\b/);
@@ -4463,13 +6068,17 @@ function initSitemapPage() {
   };
 
   const getNormalizedSource = () => {
-    const raw = window.RM_BLOG_STATE?.isLive && window.RM_BLOG_STATE.posts.length > 0
-      ? window.RM_BLOG_STATE.posts
-      : CHANNEL_ARTICLES;
+    const raw =
+      window.RM_BLOG_STATE?.isLive && window.RM_BLOG_STATE.posts.length > 0
+        ? window.RM_BLOG_STATE.posts
+        : CHANNEL_ARTICLES;
 
     return raw.map((art) => {
       const info = parseDateInfo(art.date);
-      const labels = Array.isArray(art.labels) && art.labels.length > 0 ? art.labels : [art.channel || "Umum"];
+      const labels =
+        Array.isArray(art.labels) && art.labels.length > 0
+          ? art.labels
+          : [art.channel || "Umum"];
       return {
         title: art.title || "Tanpa Judul",
         author: art.author || "Redaksi RADAMERTA",
@@ -4477,7 +6086,7 @@ function initSitemapPage() {
         ms: info.ms,
         year: info.year || "-",
         labels,
-        href: art.href || "post.html"
+        href: art.href || "post.html",
       };
     });
   };
@@ -4487,17 +6096,47 @@ function initSitemapPage() {
     const prevAuthor = authorSel.value;
     const prevYear = yearSel.value;
 
-    const labels = Array.from(new Set(items.flatMap((i) => i.labels))).sort((a, b) => a.localeCompare(b, "id"));
-    const authors = Array.from(new Set(items.map((i) => i.author))).sort((a, b) => a.localeCompare(b, "id"));
-    const years = Array.from(new Set(items.map((i) => i.year).filter((y) => y && y !== "-"))).sort((a, b) => Number(b) - Number(a));
+    const labels = Array.from(new Set(items.flatMap((i) => i.labels))).sort(
+      (a, b) => a.localeCompare(b, "id"),
+    );
+    const authors = Array.from(new Set(items.map((i) => i.author))).sort(
+      (a, b) => a.localeCompare(b, "id"),
+    );
+    const years = Array.from(
+      new Set(items.map((i) => i.year).filter((y) => y && y !== "-")),
+    ).sort((a, b) => Number(b) - Number(a));
 
-    labelSel.innerHTML = `<option value="all">Semua Label</option>` + labels.map((l) => `<option value="${rmEscapeHtml(l)}">${rmEscapeHtml(l)}</option>`).join("");
-    authorSel.innerHTML = `<option value="all">Semua Penulis</option>` + authors.map((a) => `<option value="${rmEscapeHtml(a)}">${rmEscapeHtml(a)}</option>`).join("");
-    yearSel.innerHTML = `<option value="all">Semua Tahun</option>` + years.map((y) => `<option value="${rmEscapeHtml(y)}">${rmEscapeHtml(y)}</option>`).join("");
+    labelSel.innerHTML =
+      `<option value="all">Semua Label</option>` +
+      labels
+        .map(
+          (l) =>
+            `<option value="${rmEscapeHtml(l)}">${rmEscapeHtml(l)}</option>`,
+        )
+        .join("");
+    authorSel.innerHTML =
+      `<option value="all">Semua Penulis</option>` +
+      authors
+        .map(
+          (a) =>
+            `<option value="${rmEscapeHtml(a)}">${rmEscapeHtml(a)}</option>`,
+        )
+        .join("");
+    yearSel.innerHTML =
+      `<option value="all">Semua Tahun</option>` +
+      years
+        .map(
+          (y) =>
+            `<option value="${rmEscapeHtml(y)}">${rmEscapeHtml(y)}</option>`,
+        )
+        .join("");
 
-    if (Array.from(labelSel.options).some((o) => o.value === prevLabel)) labelSel.value = prevLabel;
-    if (Array.from(authorSel.options).some((o) => o.value === prevAuthor)) authorSel.value = prevAuthor;
-    if (Array.from(yearSel.options).some((o) => o.value === prevYear)) yearSel.value = prevYear;
+    if (Array.from(labelSel.options).some((o) => o.value === prevLabel))
+      labelSel.value = prevLabel;
+    if (Array.from(authorSel.options).some((o) => o.value === prevAuthor))
+      authorSel.value = prevAuthor;
+    if (Array.from(yearSel.options).some((o) => o.value === prevYear))
+      yearSel.value = prevYear;
   };
 
   const renderSitemap = (refreshFilters = false) => {
@@ -4545,7 +6184,7 @@ function initSitemapPage() {
         <td class="rm-sm-col-author">${rmEscapeHtml(item.author)}</td>
         <td class="rm-sm-col-date rm-mono-locked whitespace-nowrap">${rmEscapeHtml(item.date)}</td>
       </tr>
-    `
+    `,
       )
       .join("");
   };

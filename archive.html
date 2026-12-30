@@ -1,343 +1,989 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id" data-theme="samudra" data-mode="light">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arsip &amp; Indeks Artikel — RADAMERTA</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arsip &amp; Indeks Artikel — RADAMERTA</title>
 
-  <!-- SEO Meta Tags & Schema CollectionPage (Siap Blogger XML) -->
-  <meta
-    name="description"
-    content="Arsip lengkap artikel pendidikan, modul pembelajaran lintas jenjang, kajian ekonomi, sosial, teknologi, dan simulasi CBT di portal RADAMERTA."
-  />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#1D4ED8" />
-  <link rel="canonical" href="https://radamerta.id/archive.html" />
+    <!-- SEO Meta Tags & Schema CollectionPage (Siap Blogger XML) -->
+    <meta
+      name="description"
+      content="Arsip lengkap artikel pendidikan, modul pembelajaran lintas jenjang, kajian ekonomi, sosial, teknologi, dan simulasi CBT di portal RADAMERTA."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#1D4ED8" />
+    <link rel="canonical" href="https://radamerta.id/archive.html" />
 
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="id_ID" />
-  <meta property="og:site_name" content="RADAMERTA" />
-  <meta property="og:title" content="Arsip &amp; Indeks Artikel — RADAMERTA" />
-  <meta property="og:description" content="Telusuri seluruh arsip modul belajar dan artikel literasi berdasarkan label atau kata kunci." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="RADAMERTA" />
+    <meta
+      property="og:title"
+      content="Arsip &amp; Indeks Artikel — RADAMERTA"
+    />
+    <meta
+      property="og:description"
+      content="Telusuri seluruh arsip modul belajar dan artikel literasi berdasarkan label atau kata kunci."
+    />
 
-  <script type="application/ld+json" id="rm-schema-archive">
-    {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "name": "Arsip & Indeks Artikel RADAMERTA",
-      "url": "https://radamerta.id/archive.html"
-    }
-  </script>
+    <script type="application/ld+json" id="rm-schema-archive">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Arsip & Indeks Artikel RADAMERTA",
+        "url": "https://radamerta.id/archive.html"
+      }
+    </script>
 
-  <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-  <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
-  
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem("rm_theme_color");
-        var m = localStorage.getItem("rm_color_mode");
-        var h = (window.location.hash || "").toLowerCase();
-        if (t) document.documentElement.setAttribute("data-theme", t);
-        if (m === "dark" || m === "light") document.documentElement.setAttribute("data-mode", m);
-        if (/#!(clean|app)(\/|$)/.test(h)) {
-          document.documentElement.classList.add("rm-hide-header", "rm-hide-footer");
-          if (/#!app(\/|$)/.test(h)) document.documentElement.classList.add("rm-app-navfloat-mode");
-        }
-      } catch (e) {}
-    })();
-  </script>
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
 
-  <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("rm_theme_color");
+          var m = localStorage.getItem("rm_color_mode");
+          var h = (window.location.hash || "").toLowerCase();
+          if (t) document.documentElement.setAttribute("data-theme", t);
+          if (m === "dark" || m === "light")
+            document.documentElement.setAttribute("data-mode", m);
+          if (/#!(clean|app)(\/|$)/.test(h)) {
+            document.documentElement.classList.add(
+              "rm-hide-header",
+              "rm-hide-footer",
+            );
+            if (/#!app(\/|$)/.test(h))
+              document.documentElement.classList.add("rm-app-navfloat-mode");
+          }
+        } catch (e) {}
+      })();
+    </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link id="rm-dynamic-font" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/radamerta.css" />
-</head>
-<body id="top" class="rm-body min-h-screen antialiased selection:bg-[var(--rm-primary)] selection:text-[var(--rm-on-primary)]">
+    <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- [SECTION 0] Preloader & Slot Konfigurasi Global -->
-  <section id="sec-preloader" class="rm-preloader" aria-label="Memuat Arsip RADAMERTA">
-    <div class="rm-preloader-inner">
-      <div class="rm-preloader-logo" aria-hidden="true">
-        <svg class="w-8 h-8 text-[var(--rm-on-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-        </svg>
-      </div>
-      <span class="rm-h1 block text-lg font-extrabold tracking-widest text-white mt-3">RADAMERTA</span>
-      <div class="rm-preloader-bar mt-3"><span class="rm-preloader-progress"></span></div>
-      <span id="rm-license-status" class="rm-mono-locked text-slate-300 mt-2 block">Memverifikasi Lisensi Blog...</span>
-    </div>
-  </section>
-
-  <div
-    id="sec-custom-top"
-    class="hidden"
-    aria-hidden="true"
-    data-default-theme="samudra"
-    data-default-font="main"
-    data-default-lang="id"
-    data-default-mode="light"
-    data-preloader="fast"
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      id="rm-dynamic-font"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/radamerta.css" />
+  </head>
+  <body
+    id="top"
+    class="rm-body min-h-screen antialiased selection:bg-[var(--rm-primary)] selection:text-[var(--rm-on-primary)]"
   >
-    <div id="rm-upload-image-slot" data-hero-bg-url="" data-logo-url=""></div>
-    <div id="rm-license-slot" data-blog-id="RDM-2026-001" data-license-key=""></div>
-    <div id="rm-blog-feed-slot" data-feed-source="auto" data-feed-url=""></div>
-    <div id="rm-adsense-slot" data-ad-enabled="false" data-ad-preview="false" data-ad-client=""></div>
-    <div id="rm-theme-config" data-b-widget="theme-config" data-showwidget="yes" class="hidden">
-      <div data-cfg="showTopbar" data-value="yes" data-targets="*"></div>
-      <div data-cfg="showPresetBtn" data-value="yes" data-targets="*"></div>
-      <div data-cfg="showModeBtn" data-value="yes" data-targets="*"></div>
-      <div data-cfg="showSearchBtn" data-value="yes" data-targets="*"></div>
-      <div data-cfg="showNavfloat" data-value="yes" data-targets="*"></div>
-      <div data-cfg="hideHeaderOn" data-value="yes" data-targets="#!clean, #!app"></div>
-      <div data-cfg="hideFooterOn" data-value="yes" data-targets="#!clean, #!app"></div>
-      <div data-cfg="appNavfloatOn" data-value="yes" data-targets="#!app"></div>
-      <div data-cfg="autoToc" data-value="yes" data-open="no" data-targets="*" data-exclude="#!notoc"></div>
-      <div data-cfg="showDropcap" data-value="yes" data-targets="*" data-exclude="#!nodropcap"></div>
-      <div data-cfg="showPostLabels" data-value="yes" data-targets="*"></div>
-      <div data-cfg="showShareBar" data-value="yes" data-targets="*"></div>
-      <div data-cfg="showSavePdf" data-value="yes" data-targets="*"></div>
-      <div data-cfg="showRelatedPosts" data-value="yes" data-targets="*"></div>
-      <div data-cfg="showPostPager" data-value="yes" data-targets="*"></div>
-      <div data-cfg="showComments" data-value="yes" data-targets="*"></div>
-      <div data-cfg="protectArticleCopy" data-value="no" data-targets="*"></div>
-    </div>
-  </div>
-
-  <!-- [SECTION 1: HEADER & NAVIGASI] -->
-  <div id="rm-hero-header-shell" class="rm-hero-header-shell relative" style="background: linear-gradient(135deg, var(--rm-primary) 0%, color-mix(in srgb, var(--rm-accent) 45%, var(--rm-secondary)) 100%);">
-    <section id="sec-topbar" class="rm-topbar relative z-20 border-b border-white/20" aria-label="Kontak dan Media Sosial">
-      <div class="rm-container py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-white/90">
-          <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white transition-colors">
-            <svg class="w-3.5 h-3.5 text-[var(--rm-tint)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-            </svg>
-            <span class="rm-mono-locked">+62 812-3456-7890</span>
-          </a>
-          <a href="mailto:redaksi@radamerta.id" class="inline-flex items-center gap-1.5 hover:text-white transition-colors">
-            <svg class="w-3.5 h-3.5 text-[var(--rm-tint)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-            <span class="text-[12px]">redaksi@radamerta.id</span>
-          </a>
+    <!-- [SECTION 0] Preloader & Slot Konfigurasi Global -->
+    <section
+      id="sec-preloader"
+      class="rm-preloader"
+      aria-label="Memuat Arsip RADAMERTA"
+    >
+      <div class="rm-preloader-inner">
+        <div class="rm-preloader-logo" aria-hidden="true">
+          <svg
+            class="w-8 h-8 text-[var(--rm-on-primary)]"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2.2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+            />
+          </svg>
         </div>
-        <div class="flex items-center gap-1.5">
-          <a href="#facebook" aria-label="Facebook RADAMERTA" class="rm-social-icon"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0022 12z"/></svg></a>
-          <a href="#instagram" aria-label="Instagram RADAMERTA" class="rm-social-icon"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 2A3.75 3.75 0 004 7.75v8.5A3.75 3.75 0 007.75 20h8.5A3.75 3.75 0 0020 16.25v-8.5A3.75 3.75 0 0016.25 4h-8.5zm8.75 1.5a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z"/></svg></a>
-          <a href="#youtube" aria-label="YouTube RADAMERTA" class="rm-social-icon"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2 31.4 31.4 0 000 12a31.4 31.4 0 00.5 5.8 3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1A31.4 31.4 0 0024 12a31.4 31.4 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+        <span
+          class="rm-h1 block text-lg font-extrabold tracking-widest text-white mt-3"
+          >RADAMERTA</span
+        >
+        <div class="rm-preloader-bar mt-3">
+          <span class="rm-preloader-progress"></span>
         </div>
+        <span
+          id="rm-license-status"
+          class="rm-mono-locked text-slate-300 mt-2 block"
+          >Memverifikasi Lisensi Blog...</span
+        >
       </div>
     </section>
 
-    <header id="sec-header" class="rm-navbar relative z-40 border-b border-white/20">
-      <div class="rm-container">
-        <div class="flex items-center justify-between gap-3 py-3">
-          <a href="index.html" class="flex items-center gap-2.5 min-w-0 shrink-0 group">
-            <img id="rm-site-logo" src="" alt="Logo RADAMERTA" width="36" height="36" decoding="async" class="rm-site-logo shrink-0" />
-            <span class="rm-h1 block text-base sm:text-xl font-extrabold tracking-tight text-white leading-none whitespace-nowrap">RADAMERTA</span>
-          </a>
+    <div
+      id="sec-custom-top"
+      class="hidden"
+      aria-hidden="true"
+      data-default-theme="samudra"
+      data-default-font="main"
+      data-default-lang="id"
+      data-default-mode="light"
+      data-preloader="fast"
+    >
+      <div id="rm-upload-image-slot" data-hero-bg-url="" data-logo-url=""></div>
+      <div
+        id="rm-license-slot"
+        data-blog-id="RDM-2026-001"
+        data-license-key=""
+      ></div>
+      <div
+        id="rm-blog-feed-slot"
+        data-feed-source="auto"
+        data-feed-url=""
+      ></div>
+      <div
+        id="rm-adsense-slot"
+        data-ad-enabled="false"
+        data-ad-preview="false"
+        data-ad-client=""
+      ></div>
+      <div
+        id="rm-theme-config"
+        data-b-widget="theme-config"
+        data-showwidget="yes"
+        class="hidden"
+      >
+        <div data-cfg="showTopbar" data-value="yes" data-targets="*"></div>
+        <div data-cfg="showPresetBtn" data-value="yes" data-targets="*"></div>
+        <div data-cfg="showModeBtn" data-value="yes" data-targets="*"></div>
+        <div data-cfg="showSearchBtn" data-value="yes" data-targets="*"></div>
+        <div data-cfg="showNavfloat" data-value="yes" data-targets="*"></div>
+        <div
+          data-cfg="hideHeaderOn"
+          data-value="yes"
+          data-targets="#!clean, #!app"
+        ></div>
+        <div
+          data-cfg="hideFooterOn"
+          data-value="yes"
+          data-targets="#!clean, #!app"
+        ></div>
+        <div
+          data-cfg="appNavfloatOn"
+          data-value="yes"
+          data-targets="#!app"
+        ></div>
+        <div
+          data-cfg="autoToc"
+          data-value="yes"
+          data-open="no"
+          data-targets="*"
+          data-exclude="#!notoc"
+        ></div>
+        <div
+          data-cfg="showDropcap"
+          data-value="yes"
+          data-targets="*"
+          data-exclude="#!nodropcap"
+        ></div>
+        <div data-cfg="showPostLabels" data-value="yes" data-targets="*"></div>
+        <div data-cfg="showShareBar" data-value="yes" data-targets="*"></div>
+        <div data-cfg="showSavePdf" data-value="yes" data-targets="*"></div>
+        <div
+          data-cfg="showRelatedPosts"
+          data-value="yes"
+          data-targets="*"
+        ></div>
+        <div data-cfg="showPostPager" data-value="yes" data-targets="*"></div>
+        <div data-cfg="showComments" data-value="yes" data-targets="*"></div>
+        <div
+          data-cfg="protectArticleCopy"
+          data-value="no"
+          data-targets="*"
+        ></div>
+      </div>
+    </div>
 
-          <div class="flex items-center gap-2 shrink-0">
-            <nav class="hidden lg:flex items-center gap-0.5" aria-label="Navigasi Utama Desktop">
-              <a href="index.html" class="rm-nav-link" data-i18n="nav_home">Beranda</a>
-              <a href="archive.html" class="rm-nav-link is-active" data-i18n="nav_article">Artikel</a>
-              <a href="page.html" class="rm-nav-link" data-i18n="nav_profile">Profil</a>
-              <a href="404.html" class="rm-nav-link" data-i18n="nav_info">Informasi</a>
-              <a href="index.html#sec-banner" class="rm-nav-product-btn ml-1">
-                <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>
-                <span>Produk Digital</span>
-              </a>
-            </nav>
-            <span class="hidden lg:inline-block w-px h-5 bg-white/25 mx-1" aria-hidden="true"></span>
-            <div class="flex items-center gap-1.5">
-              <button type="button" id="rm-header-preset-btn" class="rm-icon-btn" data-open-drawer="all" title="Preset" aria-label="Buka Panel Preset" aria-controls="rm-top-drawer" aria-expanded="false">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" /></svg>
+    <!-- [SECTION 1: HEADER & NAVIGASI] -->
+    <div
+      id="rm-hero-header-shell"
+      class="rm-hero-header-shell relative"
+      style="
+        background: linear-gradient(
+          135deg,
+          var(--rm-primary) 0%,
+          color-mix(in srgb, var(--rm-accent) 45%, var(--rm-secondary)) 100%
+        );
+      "
+    >
+      <section
+        id="sec-topbar"
+        class="rm-topbar relative z-20 border-b border-white/20"
+        aria-label="Kontak dan Media Sosial"
+      >
+        <div
+          class="rm-container py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs"
+        >
+          <div
+            class="flex flex-wrap items-center gap-x-4 gap-y-1 text-white/90"
+          >
+            <a
+              href="https://wa.me/6281234567890"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+            >
+              <svg
+                class="w-3.5 h-3.5 text-[var(--rm-tint)] shrink-0"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                />
+              </svg>
+              <span class="rm-mono-locked">+62 812-3456-7890</span>
+            </a>
+            <a
+              href="mailto:redaksi@radamerta.id"
+              class="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+            >
+              <svg
+                class="w-3.5 h-3.5 text-[var(--rm-tint)] shrink-0"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                />
+              </svg>
+              <span class="text-[12px]">redaksi@radamerta.id</span>
+            </a>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <a
+              href="#facebook"
+              aria-label="Facebook RADAMERTA"
+              class="rm-social-icon"
+              ><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0022 12z"
+                /></svg
+            ></a>
+            <a
+              href="#instagram"
+              aria-label="Instagram RADAMERTA"
+              class="rm-social-icon"
+              ><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 2A3.75 3.75 0 004 7.75v8.5A3.75 3.75 0 007.75 20h8.5A3.75 3.75 0 0020 16.25v-8.5A3.75 3.75 0 0016.25 4h-8.5zm8.75 1.5a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z"
+                /></svg
+            ></a>
+            <a
+              href="#youtube"
+              aria-label="YouTube RADAMERTA"
+              class="rm-social-icon"
+              ><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2 31.4 31.4 0 000 12a31.4 31.4 0 00.5 5.8 3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1A31.4 31.4 0 0024 12a31.4 31.4 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"
+                /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+
+      <header
+        id="sec-header"
+        class="rm-navbar relative z-40 border-b border-white/20"
+      >
+        <div class="rm-container">
+          <div class="flex items-center justify-between gap-3 py-3">
+            <a
+              href="index.html"
+              class="flex items-center gap-2.5 min-w-0 shrink-0 group"
+            >
+              <img
+                id="rm-site-logo"
+                src=""
+                alt="Logo RADAMERTA"
+                width="36"
+                height="36"
+                decoding="async"
+                class="rm-site-logo shrink-0"
+              />
+              <span
+                class="rm-h1 block text-base sm:text-xl font-extrabold tracking-tight text-white leading-none whitespace-nowrap"
+                >RADAMERTA</span
+              >
+            </a>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <nav
+                class="hidden lg:flex items-center gap-0.5"
+                aria-label="Navigasi Utama Desktop"
+              >
+                <a href="index.html" class="rm-nav-link" data-i18n="nav_home"
+                  >Beranda</a
+                >
+                <a
+                  href="archive.html"
+                  class="rm-nav-link is-active"
+                  data-i18n="nav_article"
+                  >Artikel</a
+                >
+                <a href="page.html" class="rm-nav-link" data-i18n="nav_profile"
+                  >Profil</a
+                >
+                <a href="404.html" class="rm-nav-link" data-i18n="nav_info"
+                  >Informasi</a
+                >
+                <a href="index.html#sec-banner" class="rm-nav-product-btn ml-1">
+                  <svg
+                    class="w-3.5 h-3.5 shrink-0"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
+                    />
+                  </svg>
+                  <span>Produk Digital</span>
+                </a>
+              </nav>
+              <span
+                class="hidden lg:inline-block w-px h-5 bg-white/25 mx-1"
+                aria-hidden="true"
+              ></span>
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  id="rm-header-preset-btn"
+                  class="rm-icon-btn"
+                  data-open-drawer="all"
+                  title="Preset"
+                  aria-label="Buka Panel Preset"
+                  aria-controls="rm-top-drawer"
+                  aria-expanded="false"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"
+                    />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  id="rm-mode-toggle"
+                  class="rm-icon-btn"
+                  title="Ganti Mode Terang / Gelap"
+                  aria-label="Ganti Mode Terang atau Gelap"
+                  aria-pressed="true"
+                >
+                  <svg
+                    id="rm-icon-sun"
+                    class="w-4 h-4 hidden"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+                    />
+                  </svg>
+                  <svg
+                    id="rm-icon-moon"
+                    class="w-4 h-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+                    />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  id="rm-search-toggle"
+                  class="rm-icon-btn"
+                  title="Cari Artikel"
+                  aria-label="Buka Pencarian"
+                  aria-controls="rm-search-bar"
+                  aria-expanded="false"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            id="rm-search-bar"
+            class="hidden pb-3 pt-2 border-t border-white/15"
+          >
+            <form id="rm-search-form" class="flex items-center gap-2">
+              <div class="relative flex-1">
+                <input
+                  type="search"
+                  id="rm-search-input"
+                  placeholder="Cari simulasi CBT, kalkulator UT/SE2026, atau artikel..."
+                  data-i18n-placeholder="search_placeholder"
+                  class="rm-search-input-mode w-full rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm focus:outline-none"
+                />
+                <svg
+                  class="w-4 h-4 rm-search-lead-icon absolute left-3 top-1/2 -translate-y-1/2"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"
+                  />
+                </svg>
+              </div>
+              <button
+                type="submit"
+                class="rm-search-submit-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold"
+              >
+                <span data-i18n="search_btn">Cari</span>
               </button>
-              <button type="button" id="rm-mode-toggle" class="rm-icon-btn" title="Ganti Mode Terang / Gelap" aria-label="Ganti Mode Terang atau Gelap" aria-pressed="true">
-                <svg id="rm-icon-sun" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
-                <svg id="rm-icon-moon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
-              </button>
-              <button type="button" id="rm-search-toggle" class="rm-icon-btn" title="Cari Artikel" aria-label="Buka Pencarian" aria-controls="rm-search-bar" aria-expanded="false">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" /></svg>
-              </button>
+            </form>
+          </div>
+        </div>
+
+        <div
+          id="rm-top-drawer"
+          class="rm-top-drawer hidden"
+          role="region"
+          aria-label="Panel Preset"
+        >
+          <div class="rm-container py-3">
+            <div
+              class="rm-top-drawer-card rm-thin-scroll rounded-2xl p-4 sm:p-5"
+            >
+              <div
+                class="flex items-center justify-between gap-2 pb-2.5 border-b border-current/10 rm-preset-header-divider"
+              >
+                <h2 class="rm-sub text-sm sm:text-base font-bold">Preset</h2>
+                <button
+                  type="button"
+                  id="rm-drawer-close"
+                  class="rm-drawer-close-btn"
+                  aria-label="Tutup Panel Preset"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div id="rm-preset-stacked-list" class="mt-3 space-y-2.5"></div>
             </div>
           </div>
         </div>
 
-        <div id="rm-search-bar" class="hidden pb-3 pt-2 border-t border-white/15">
-          <form id="rm-search-form" class="flex items-center gap-2">
-            <div class="relative flex-1">
-              <input type="search" id="rm-search-input" placeholder="Cari simulasi CBT, kalkulator UT/SE2026, atau artikel..." data-i18n-placeholder="search_placeholder" class="rm-search-input-mode w-full rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm focus:outline-none" />
-              <svg class="w-4 h-4 rm-search-lead-icon absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" /></svg>
+        <div
+          id="rm-mobile-drawer"
+          class="hidden lg:hidden rm-mobile-drawer-wrap"
+        >
+          <div class="rm-container py-3">
+            <div
+              class="rm-mobile-menu-card rm-thin-scroll rounded-2xl p-3 space-y-1.5 max-h-[72vh] overflow-y-auto"
+            >
+              <a href="index.html" class="rm-mobile-link" data-i18n="nav_home"
+                >Beranda</a
+              >
+              <a
+                href="archive.html"
+                class="rm-mobile-link"
+                data-i18n="nav_article"
+                >Artikel</a
+              >
+              <a href="page.html" class="rm-mobile-link" data-i18n="nav_profile"
+                >Profil</a
+              >
+              <a href="404.html" class="rm-mobile-link" data-i18n="nav_info"
+                >Informasi</a
+              >
             </div>
-            <button type="submit" class="rm-search-submit-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold"><span data-i18n="search_btn">Cari</span></button>
-          </form>
-        </div>
-      </div>
-
-      <div id="rm-top-drawer" class="rm-top-drawer hidden" role="region" aria-label="Panel Preset">
-        <div class="rm-container py-3">
-          <div class="rm-top-drawer-card rm-thin-scroll rounded-2xl p-4 sm:p-5">
-            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-current/10 rm-preset-header-divider">
-              <h2 class="rm-sub text-sm sm:text-base font-bold">Preset</h2>
-              <button type="button" id="rm-drawer-close" class="rm-drawer-close-btn" aria-label="Tutup Panel Preset">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
-              </button>
-            </div>
-            <div id="rm-preset-stacked-list" class="mt-3 space-y-2.5"></div>
           </div>
         </div>
-      </div>
+      </header>
+    </div>
 
-      <div id="rm-mobile-drawer" class="hidden lg:hidden rm-mobile-drawer-wrap">
-        <div class="rm-container py-3">
-          <div class="rm-mobile-menu-card rm-thin-scroll rounded-2xl p-3 space-y-1.5 max-h-[72vh] overflow-y-auto">
-            <a href="index.html" class="rm-mobile-link" data-i18n="nav_home">Beranda</a>
-            <a href="archive.html" class="rm-mobile-link" data-i18n="nav_article">Artikel</a>
-            <a href="page.html" class="rm-mobile-link" data-i18n="nav_profile">Profil</a>
-            <a href="404.html" class="rm-mobile-link" data-i18n="nav_info">Informasi</a>
-          </div>
-        </div>
-      </div>
-    </header>
-  </div>
-
-  <!-- =========================================================
+    <!-- =========================================================
        [BLOG1: ARCHIVE / LABEL / SEARCH VIEW]
        ========================================================= -->
-  <main id="rm-main-content" data-b-section="main-blog" data-showaddelement="yes">
+    <main
+      id="rm-main-content"
+      data-b-section="main-blog"
+      data-showaddelement="yes"
+    >
+      <!-- 1. Headline Full-Width Beraksen Tema Aktif -->
+      <section
+        class="rm-b1-headline py-8 sm:py-11"
+        aria-label="Judul Halaman Arsip"
+      >
+        <div class="rm-hero-tech-pattern" aria-hidden="true"></div>
+        <div class="rm-b1-headline-orb" aria-hidden="true"></div>
 
-    <!-- 1. Headline Full-Width Beraksen Tema Aktif -->
-    <section class="rm-b1-headline py-8 sm:py-11" aria-label="Judul Halaman Arsip">
-      <div class="rm-hero-tech-pattern" aria-hidden="true"></div>
-      <div class="rm-b1-headline-orb" aria-hidden="true"></div>
+        <div class="rm-container relative z-10">
+          <nav class="rm-b1-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Beranda</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-white/95 font-medium"
+              >Arsip &amp; Direktori Artikel</span
+            >
+          </nav>
 
-      <div class="rm-container relative z-10">
-        <nav class="rm-b1-breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Beranda</a>
-          <span aria-hidden="true">/</span>
-          <span class="text-white/95 font-medium">Arsip &amp; Direktori Artikel</span>
-        </nav>
+          <h1
+            class="rm-b1-title rm-h1-locked text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white mt-3"
+          >
+            Arsip &amp; Indeks Pembelajaran RADAMERTA
+          </h1>
 
-        <h1 class="rm-b1-title rm-h1-locked text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white mt-3">
-          Arsip &amp; Indeks Pembelajaran RADAMERTA
-        </h1>
+          <p
+            class="mt-2 text-sm sm:text-base text-white/85 leading-relaxed max-w-3xl"
+          >
+            Jelajahi seluruh kumpulan modul pendidikan lintas jenjang, kajian
+            literasi, serta bank soal simulasi CBT berdasarkan topik atau kata
+            kunci.
+          </p>
 
-        <p class="mt-2 text-sm sm:text-base text-white/85 leading-relaxed max-w-3xl">
-          Jelajahi seluruh kumpulan modul pendidikan lintas jenjang, kajian literasi, serta bank soal simulasi CBT berdasarkan topik atau kata kunci.
-        </p>
-
-        <div class="rm-b1-meta-bar mt-5 pt-4 border-t border-white/20">
-          <span id="rm-b1-archive-count" class="rm-b1-meta-pill rm-mono-locked font-semibold">0 Artikel Ditemukan</span>
-          <span class="rm-b1-meta-pill">Urutan: Terbaru</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Filter Topik, Pencarian Cepat & Grid Artikel -->
-    <section class="py-8 sm:py-10" aria-label="Daftar Arsip Artikel" data-b-widget="Blog1" data-showwidget="yes">
-      <div class="rm-container space-y-6">
-
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-current/10 rm-section-divider">
-          <div id="rm-b1-archive-filters" class="rm-b1-tag-list flex-1" role="tablist" aria-label="Filter Label Arsip"></div>
-
-          <div class="w-full md:w-72 shrink-0 relative">
-            <input
-              type="search"
-              id="rm-b1-archive-search"
-              placeholder="Saring judul atau penulis..."
-              class="rm-search-input-mode w-full rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm focus:outline-none"
-            />
-            <svg class="w-4 h-4 rm-search-lead-icon absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-            </svg>
+          <div class="rm-b1-meta-bar mt-5 pt-4 border-t border-white/20">
+            <span
+              id="rm-b1-archive-count"
+              class="rm-b1-meta-pill rm-mono-locked font-semibold"
+              >0 Artikel Ditemukan</span
+            >
+            <span class="rm-b1-meta-pill">Urutan: Terbaru</span>
           </div>
         </div>
+      </section>
 
-        <!-- Grid Kartu Arsip -->
-        <div id="rm-b1-archive-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <!-- 2. Filter Topik, Pencarian Cepat & Grid Artikel -->
+      <section
+        class="py-8 sm:py-10"
+        aria-label="Daftar Arsip Artikel"
+        data-b-widget="Blog1"
+        data-showwidget="yes"
+      >
+        <div class="rm-container space-y-6">
+          <div
+            class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-current/10 rm-section-divider"
+          >
+            <div
+              id="rm-b1-archive-filters"
+              class="rm-b1-tag-list flex-1"
+              role="tablist"
+              aria-label="Filter Label Arsip"
+            ></div>
 
-        <!-- Paginasi Arsip -->
-        <div id="rm-b1-archive-pager" class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 items-center"></div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- [SECTION 0B] Indikator Uji Coba 2 Menit & Modal Kunci Lisensi -->
-  <button type="button" id="rm-trial-pill" class="rm-trial-pill hidden" title="Lihat Status Lisensi Tema RADAMERTA" aria-label="Status Uji Coba Tema RADAMERTA">
-    <span class="rm-trial-dot" aria-hidden="true"></span>
-    <span class="text-[11px] font-semibold">Uji Coba</span>
-    <span id="rm-trial-countdown" class="rm-mono-locked font-bold">02:00</span>
-  </button>
-
-  <div id="rm-license-lock-modal" class="rm-license-lock-backdrop hidden fixed inset-0 flex items-center justify-center p-3.5 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="rm-lic-title">
-    <div class="rm-license-lock-card rm-glass-card rm-thin-scroll w-full max-w-lg rounded-3xl overflow-hidden max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-white/15">
-        <h2 id="rm-lic-title" class="rm-sub text-base sm:text-lg font-bold text-white truncate">Aktivasi Lisensi RADAMERTA</h2>
-        <button type="button" id="rm-license-close-btn" class="hidden rounded-xl px-3 py-1 text-xs font-semibold bg-white/10 text-white hover:bg-white/20 transition shrink-0">Tutup</button>
-      </div>
-      <div class="p-5 space-y-4">
-        <p id="rm-lic-subtitle" class="text-xs sm:text-sm text-slate-300 leading-relaxed">Masa uji coba 2 menit telah berakhir.</p>
-        <div class="rm-license-info-box rounded-2xl p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between gap-2 text-xs"><span class="text-slate-400">Blog ID Terdeteksi</span><strong id="rm-lic-blog-id" class="rm-mono-locked text-white select-all">-</strong></div>
-          <div class="flex items-center justify-between gap-2 text-xs pt-2 border-t border-white/10"><span class="text-slate-400">Host Aktif</span><strong id="rm-lic-host" class="rm-mono-locked text-[var(--rm-tint)] truncate max-w-[60%]">-</strong></div>
-        </div>
-        <div class="flex flex-wrap items-center gap-2.5">
-          <button type="button" id="rm-lic-copy-btn" class="flex-1 px-4 py-2.5 rounded-xl text-xs font-semibold bg-white/10 border border-white/20 text-white"><span id="rm-lic-copy-label">Salin ID</span></button>
-          <button type="button" id="rm-lic-reload-btn" class="rm-btn-primary flex-1 px-4 py-2.5 rounded-xl text-xs">Verifikasi Ulang</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- [SECTION 7: FOOTER, NAVFLOAT & BACK-TO-TOP] -->
-  <footer id="sec-footer" class="rm-footer-themed relative overflow-hidden" aria-label="Footer RADAMERTA">
-    <div class="rm-hero-tech-pattern" aria-hidden="true"></div>
-    <div class="rm-container relative z-10 pt-10 sm:pt-12 pb-6">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
-        <div>
-          <a href="index.html" class="inline-flex items-center gap-2.5">
-            <span class="rm-logo-mark shrink-0"><svg class="w-5 h-5 text-[var(--rm-on-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg></span>
-            <span class="rm-h1 text-lg font-extrabold tracking-tight text-white">RADAMERTA</span>
-          </a>
-          <p class="mt-3.5 text-sm text-white/80 leading-relaxed" data-i18n="footer_desc">Portal blog pendidikan, simulasi tes CBT CAT, dan artikel kajian umum untuk mendukung kemandirian belajar pelajar, mahasiswa, dan praktisi literasi statistik.</p>
-        </div>
-        <div>
-          <h3 class="rm-mono-locked font-semibold uppercase tracking-widest text-white/90" data-i18n="footer_info_title">INFORMASI SITUS</h3>
-          <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 mt-4 text-sm">
-            <div class="space-y-2.5"><a href="page.html" class="rm-footer-link" data-i18n="footer_about">Tentang RADAMERTA</a><a href="archive.html" class="rm-footer-link" data-i18n="footer_archive">Arsip Jenjang</a></div>
-            <div class="space-y-2.5"><a href="post.html" class="rm-footer-link" data-i18n="footer_module">Contoh Modul</a><a href="page.html" class="rm-footer-link" data-i18n="footer_privacy">Kebijakan Privasi</a></div>
+            <div class="w-full md:w-72 shrink-0 relative">
+              <input
+                type="search"
+                id="rm-b1-archive-search"
+                placeholder="Saring judul atau penulis..."
+                class="rm-search-input-mode w-full rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm focus:outline-none"
+              />
+              <svg
+                class="w-4 h-4 rm-search-lead-icon absolute left-3 top-1/2 -translate-y-1/2"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"
+                />
+              </svg>
+            </div>
           </div>
-        </div>
-        <div>
-          <h3 class="rm-mono-locked font-semibold uppercase tracking-widest text-white/90" data-i18n="footer_addr_title">ALAMAT KAMI &amp; MEDIA SOSIAL</h3>
-          <div class="mt-4 space-y-2 text-sm text-white/80"><p>Jl. Literasi Akademik No. 26, Indonesia</p><p>Email: <a href="mailto:redaksi@radamerta.id" class="text-[var(--rm-tint)] hover:text-white font-medium">redaksi@radamerta.id</a></p></div>
-        </div>
-      </div>
-      <div class="mt-8 pt-5 border-t border-white/15 text-center text-xs text-white/85"><p>&copy; 2026 RADAMERTA &mdash; All Rights Reserved</p></div>
-    </div>
-  </footer>
 
-  <nav id="rm-navfloat" class="rm-navfloat is-hidden" aria-label="Navigasi Cepat Mengambang">
-    <a href="index.html" class="rm-navfloat-btn" title="Beranda"><svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg><span class="hidden sm:inline" data-i18n="nf_home">Beranda</span></a>
-    <button type="button" id="rm-nf-menu-btn" class="rm-navfloat-btn rm-nf-desktop-inactive" title="Menu Navigasi"><svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg><span class="hidden sm:inline" data-i18n="nf_menu">Menu</span></button>
-    <button type="button" id="rm-nf-ai-btn" class="rm-navfloat-ai" title="Asisten AI RADAMERTA" aria-label="Buka Asisten AI RADAMERTA">
-      <svg class="rm-ai-progress-svg" viewBox="0 0 64 64" aria-hidden="true"><circle class="rm-ai-ring-track" cx="32" cy="32" r="27"></circle><circle id="rm-ai-ring-fill" class="rm-ai-ring-fill" cx="32" cy="32" r="27"></circle></svg>
-      <span class="rm-ai-core"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg></span>
+          <!-- Grid Kartu Arsip -->
+          <div
+            id="rm-b1-archive-grid"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+          ></div>
+
+          <!-- Paginasi Arsip -->
+          <div
+            id="rm-b1-archive-pager"
+            class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 items-center"
+          ></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- [SECTION 0B] Indikator Uji Coba 2 Menit & Modal Kunci Lisensi -->
+    <button
+      type="button"
+      id="rm-trial-pill"
+      class="rm-trial-pill hidden"
+      title="Lihat Status Lisensi Tema RADAMERTA"
+      aria-label="Status Uji Coba Tema RADAMERTA"
+    >
+      <span class="rm-trial-dot" aria-hidden="true"></span>
+      <span class="text-[11px] font-semibold">Uji Coba</span>
+      <span id="rm-trial-countdown" class="rm-mono-locked font-bold"
+        >02:00</span
+      >
     </button>
-    <a href="index.html#sec-banner" class="rm-navfloat-btn" title="Pelatihan"><svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg><span class="hidden sm:inline" data-i18n="nf_training">Pelatihan</span></a>
-    <a href="archive.html" class="rm-navfloat-btn" title="Kreativitas"><svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" /></svg><span class="hidden sm:inline" data-i18n="nf_creative">Kreativitas</span></a>
-  </nav>
 
-  <button type="button" id="rm-btt-float" class="rm-btt-float is-hidden" title="Kembali ke Atas" aria-label="Kembali ke Atas">
-    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" /></svg>
-  </button>
+    <div
+      id="rm-license-lock-modal"
+      class="rm-license-lock-backdrop [&:not(.hidden)]:fixed inset-0 flex items-center justify-center p-3.5 sm:p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="rm-lic-title"
+    >
+      <div
+        class="rm-license-lock-card rm-glass-card rm-thin-scroll w-full max-w-lg rounded-3xl overflow-hidden max-h-[92vh] overflow-y-auto"
+      >
+        <div
+          class="flex items-center justify-between gap-3 px-5 py-4 border-b border-white/15"
+        >
+          <h2
+            id="rm-lic-title"
+            class="rm-sub text-base sm:text-lg font-bold text-white truncate"
+          >
+            Aktivasi Lisensi RADAMERTA
+          </h2>
+          <button
+            type="button"
+            id="rm-license-close-btn"
+            class="hidden rounded-xl px-3 py-1 text-xs font-semibold bg-white/10 text-white hover:bg-white/20 transition shrink-0"
+          >
+            Tutup
+          </button>
+        </div>
+        <div class="p-5 space-y-4">
+          <p
+            id="rm-lic-subtitle"
+            class="text-xs sm:text-sm text-slate-300 leading-relaxed"
+          >
+            Masa uji coba 2 menit telah berakhir.
+          </p>
+          <div class="rm-license-info-box rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="text-slate-400">Blog ID Terdeteksi</span
+              ><strong
+                id="rm-lic-blog-id"
+                class="rm-mono-locked text-white select-all"
+                >-</strong
+              >
+            </div>
+            <div
+              class="flex items-center justify-between gap-2 text-xs pt-2 border-t border-white/10"
+            >
+              <span class="text-slate-400">Host Aktif</span
+              ><strong
+                id="rm-lic-host"
+                class="rm-mono-locked text-[var(--rm-tint)] truncate max-w-[60%]"
+                >-</strong
+              >
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              id="rm-lic-copy-btn"
+              class="flex-1 px-4 py-2.5 rounded-xl text-xs font-semibold bg-white/10 border border-white/20 text-white"
+            >
+              <span id="rm-lic-copy-label">Salin ID</span>
+            </button>
+            <button
+              type="button"
+              id="rm-lic-reload-btn"
+              class="rm-btn-primary flex-1 px-4 py-2.5 rounded-xl text-xs"
+            >
+              Verifikasi Ulang
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
 
-  <script src="js/radamerta.js" defer></script>
-</body>
+    <!-- [SECTION 7: FOOTER, NAVFLOAT & BACK-TO-TOP] -->
+    <footer
+      id="sec-footer"
+      class="rm-footer-themed relative overflow-hidden"
+      aria-label="Footer RADAMERTA"
+    >
+      <div class="rm-hero-tech-pattern" aria-hidden="true"></div>
+      <div class="rm-container relative z-10 pt-10 sm:pt-12 pb-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+          <div>
+            <a href="index.html" class="inline-flex items-center gap-2.5">
+              <span class="rm-logo-mark shrink-0"
+                ><svg
+                  class="w-5 h-5 text-[var(--rm-on-primary)]"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                  /></svg
+              ></span>
+              <span
+                class="rm-h1 text-lg font-extrabold tracking-tight text-white"
+                >RADAMERTA</span
+              >
+            </a>
+            <p
+              class="mt-3.5 text-sm text-white/80 leading-relaxed"
+              data-i18n="footer_desc"
+            >
+              Portal blog pendidikan, simulasi tes CBT CAT, dan artikel kajian
+              umum untuk mendukung kemandirian belajar pelajar, mahasiswa, dan
+              praktisi literasi statistik.
+            </p>
+          </div>
+          <div>
+            <h3
+              class="rm-mono-locked font-semibold uppercase tracking-widest text-white/90"
+              data-i18n="footer_info_title"
+            >
+              INFORMASI SITUS
+            </h3>
+            <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 mt-4 text-sm">
+              <div class="space-y-2.5">
+                <a
+                  href="page.html"
+                  class="rm-footer-link"
+                  data-i18n="footer_about"
+                  >Tentang RADAMERTA</a
+                ><a
+                  href="archive.html"
+                  class="rm-footer-link"
+                  data-i18n="footer_archive"
+                  >Arsip Jenjang</a
+                >
+              </div>
+              <div class="space-y-2.5">
+                <a
+                  href="post.html"
+                  class="rm-footer-link"
+                  data-i18n="footer_module"
+                  >Contoh Modul</a
+                ><a
+                  href="page.html"
+                  class="rm-footer-link"
+                  data-i18n="footer_privacy"
+                  >Kebijakan Privasi</a
+                >
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3
+              class="rm-mono-locked font-semibold uppercase tracking-widest text-white/90"
+              data-i18n="footer_addr_title"
+            >
+              ALAMAT KAMI &amp; MEDIA SOSIAL
+            </h3>
+            <div class="mt-4 space-y-2 text-sm text-white/80">
+              <p>Jl. Literasi Akademik No. 26, Indonesia</p>
+              <p>
+                Email:
+                <a
+                  href="mailto:redaksi@radamerta.id"
+                  class="text-[var(--rm-tint)] hover:text-white font-medium"
+                  >redaksi@radamerta.id</a
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+        <div
+          class="mt-8 pt-5 border-t border-white/15 text-center text-xs text-white/85"
+        >
+          <p>&#169; 2026 RADAMERTA &#8212; All Rights Reserved</p>
+        </div>
+      </div>
+    </footer>
+
+    <nav
+      id="rm-navfloat"
+      class="rm-navfloat is-hidden"
+      aria-label="Navigasi Cepat Mengambang"
+    >
+      <a href="index.html" class="rm-navfloat-btn" title="Beranda"
+        ><svg
+          class="w-4 h-4 shrink-0"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+          /></svg
+        ><span class="hidden sm:inline" data-i18n="nf_home">Beranda</span></a
+      >
+      <button
+        type="button"
+        id="rm-nf-menu-btn"
+        class="rm-navfloat-btn rm-nf-desktop-inactive"
+        title="Menu Navigasi"
+      >
+        <svg
+          class="w-4 h-4 shrink-0"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M4 6h16M4 12h16M4 18h16"
+          /></svg
+        ><span class="hidden sm:inline" data-i18n="nf_menu">Menu</span>
+      </button>
+      <button
+        type="button"
+        id="rm-nf-ai-btn"
+        class="rm-navfloat-ai"
+        title="Asisten AI RADAMERTA"
+        aria-label="Buka Asisten AI RADAMERTA"
+      >
+        <svg class="rm-ai-progress-svg" viewBox="0 0 64 64" aria-hidden="true">
+          <circle class="rm-ai-ring-track" cx="32" cy="32" r="27"></circle>
+          <circle
+            id="rm-ai-ring-fill"
+            class="rm-ai-ring-fill"
+            cx="32"
+            cy="32"
+            r="27"
+          ></circle>
+        </svg>
+        <span class="rm-ai-core"
+          ><svg
+            class="w-6 h-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"
+            /></svg
+        ></span>
+      </button>
+      <a href="index.html#sec-banner" class="rm-navfloat-btn" title="Pelatihan"
+        ><svg
+          class="w-4 h-4 shrink-0"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+          /></svg
+        ><span class="hidden sm:inline" data-i18n="nf_training"
+          >Pelatihan</span
+        ></a
+      >
+      <a href="archive.html" class="rm-navfloat-btn" title="Kreativitas"
+        ><svg
+          class="w-4 h-4 shrink-0"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"
+          /></svg
+        ><span class="hidden sm:inline" data-i18n="nf_creative"
+          >Kreativitas</span
+        ></a
+      >
+    </nav>
+
+    <button
+      type="button"
+      id="rm-btt-float"
+      class="rm-btt-float is-hidden"
+      title="Kembali ke Atas"
+      aria-label="Kembali ke Atas"
+    >
+      <svg
+        class="w-5 h-5"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2.6"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M5 15l7-7 7 7"
+        />
+      </svg>
+    </button>
+
+    <script src="js/radamerta.js" defer></script>
+  </body>
 </html>
