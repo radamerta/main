@@ -1314,7 +1314,7 @@
   <!-- [SECTION 6: DOKUMENTASI] Bagian C: Modal Preview Media & Morph Mini Player (Zero Reload) -->
   <div
     id="rm-media-modal"
-    class="rm-modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4"
+    class="rm-modal-backdrop hidden [&:not(.hidden)]:flex fixed inset-0 z-50 items-center justify-center p-4"
     role="dialog"
     aria-modal="true"
     aria-labelledby="rm-media-modal-title"
@@ -1329,7 +1329,7 @@
           <button
             type="button"
             id="rm-media-minimize-btn"
-            class="hidden inline-flex items-center gap-1 rounded-xl px-2.5 py-1 text-xs font-semibold bg-[var(--rm-primary)] text-[var(--rm-on-primary)] hover:brightness-110 transition"
+            class="hidden [&:not(.hidden)]:inline-flex items-center gap-1 rounded-xl px-2.5 py-1 text-xs font-semibold bg-[var(--rm-primary)] text-[var(--rm-on-primary)] hover:brightness-110 transition"
             aria-label="Kecilkan Video"
             title="Kecilkan video sambil scroll"
           >
@@ -1339,7 +1339,7 @@
           <button
             type="button"
             id="rm-media-expand-btn"
-            class="hidden inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white/15 text-white hover:bg-white/25 transition"
+            class="hidden [&:not(.hidden)]:inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white/15 text-white hover:bg-white/25 transition"
             aria-label="Perbesar Video"
             title="Perbesar Video"
           >
