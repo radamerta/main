@@ -109,8 +109,8 @@
   <link href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;600;700&amp;display=swap' id='rm-dynamic-font' rel='stylesheet' />
 
   <!-- Stylesheet CDN jsDelivr (Tailwind v3.4.19 sudah ter-compile di radamerta.min.css) -->
-  <link href='https://cdn.jsdelivr.net/gh/radamerta/main/css/radamerta.min.css' rel='stylesheet' />
-  <link href='https://cdn.jsdelivr.net/gh/radamerta/main/css/assisten.min.css' rel='stylesheet' />
+  <link href='https://cdn.jsdelivr.net/gh/radamerta/main@v1.5.1/css/radamerta.min.css' rel='stylesheet' />
+  <link href='https://cdn.jsdelivr.net/gh/radamerta/main@v1.5.1/css/assisten.min.css' rel='stylesheet' />
 
   <b:skin><![CDATA[
     /*
@@ -1692,7 +1692,7 @@
   </div>
 
   <!-- [SCRIPT UTAMA CDN JSDELIVR] -->
-  <script defer='defer' src='https://cdn.jsdelivr.net/gh/radamerta/main/js/assisten.min.js'></script>
-  <script defer='defer' src='https://cdn.jsdelivr.net/gh/radamerta/main/js/radamerta.min.js'></script>
+  <script defer='defer' src='https://cdn.jsdelivr.net/gh/radamerta/main@v1.5.1/js/assisten.min.js'></script>
+  <script defer='defer' src='https://cdn.jsdelivr.net/gh/radamerta/main@v1.5.1/js/radamerta.min.js'></script>
 </body>
 </html>

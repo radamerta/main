@@ -5,16 +5,24 @@
 (function () {
   const aiCfg = document.getElementById("rm-ai-config");
   const GAS_URL =
-    (aiCfg && aiCfg.getAttribute("data-gas-url") && aiCfg.getAttribute("data-gas-url").trim()) ||
+    (aiCfg &&
+      aiCfg.getAttribute("data-gas-url") &&
+      aiCfg.getAttribute("data-gas-url").trim()) ||
     "https://script.google.com/macros/s/AKfycby4NJgvRILQCxKEgELJhBe4irCLMW-EgqgUCLIcIaLhw-bKMr63VlpoHv5E-3F33ihg8Q/exec";
   const STORAGE_KEY = "radamerta_ai_session_v2";
 
   function makeDummyAvatar(initials, c1, c2) {
     const svg =
       '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">' +
-      '<defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + c1 + '"/><stop offset="100%" stop-color="' + c2 + '"/></linearGradient></defs>' +
+      '<defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' +
+      c1 +
+      '"/><stop offset="100%" stop-color="' +
+      c2 +
+      '"/></linearGradient></defs>' +
       '<rect width="128" height="128" rx="64" fill="url(#ag)"/>' +
-      '<text x="64" y="76" text-anchor="middle" font-family="sans-serif" font-size="40" font-weight="800" fill="#ffffff">' + initials + "</text></svg>";
+      '<text x="64" y="76" text-anchor="middle" font-family="sans-serif" font-size="40" font-weight="800" fill="#ffffff">' +
+      initials +
+      "</text></svg>";
     return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
   }
 
@@ -44,10 +52,10 @@
       jobdesk: [
         "Membedah detail teknis, data, dan rumus di artikel Radamerta.",
         "Membantu konsultasi mendalam dan pertanyaan riset di malam hari.",
-        "Menyarankan kata kunci pencarian resmi jika topik belum tersedia di blog."
+        "Menyarankan kata kunci pencarian resmi jika topik belum tersedia di blog.",
       ],
       greet:
-        "Selamat malam! Saya Radar (Staf Analis, Riset & Konsultan). Saya siap membantu membedah data, menjelaskan detail artikel, atau berdiskusi seputar referensi di Radamerta. Ada topik yang ingin ditelusuri?"
+        "Selamat malam! Saya Radar (Staf Analis, Riset & Konsultan). Saya siap membantu membedah data, menjelaskan detail artikel, atau berdiskusi seputar referensi di Radamerta. Ada topik yang ingin ditelusuri?",
     },
     {
       id: "Amerta",
@@ -65,16 +73,34 @@
       jobdesk: [
         "Menyederhanakan materi pelajaran dan merangkum artikel edukasi.",
         "Memandu pengunjung menemukan simulasi CBT, panduan, dan kalkulator.",
-        "Melayani pertanyaan umum serta informasi layanan pembaca pagi–siang."
+        "Melayani pertanyaan umum serta informasi layanan pembaca pagi–siang.",
       ],
       greet:
-        "Halo, selamat datang! Saya Amerta (Staf Kurator, Edukasi & Layanan). Saya siap membantu merangkum materi, menjawab pertanyaan, atau memandu Anda menjelajahi Radamerta. Apa yang ingin dipelajari hari ini?"
-    }
+        "Halo, selamat datang! Saya Amerta (Staf Kurator, Edukasi & Layanan). Saya siap membantu merangkum materi, menjawab pertanyaan, atau memandu Anda menjelajahi Radamerta. Apa yang ingin dipelajari hari ini?",
+    },
   ];
 
   function getDefaultIndexByHour() {
     const h = new Date().getHours();
-    return h >= 6 && h < 18 ? 1 : 0; // Pagi/Siang = Amerta (1), Malam = Radar (0)
+    return h >= 6 && h < 18 ? 1 : 0; // Pagi/Siang/Sore = Amerta (1), Malam = Radar (0)
+  }
+
+  function getTimeWord() {
+    const h = new Date().getHours();
+    if (h >= 4 && h < 11) return "pagi";
+    if (h >= 11 && h < 15) return "siang";
+    if (h >= 15 && h < 18) return "sore";
+    return "malam";
+  }
+
+  function getDynamicGreeting(ast) {
+    return (
+      "Halo, selamat " +
+      getTimeWord() +
+      " dan selamat datang di RADAMERTA. Saya " +
+      ast.name +
+      " sebagai asisten kamu hari ini. Beri tahu saya jika ada yang ingin kamu pelajari, rangkum, atau cari di sini."
+    );
   }
 
   let currentIdx = getDefaultIndexByHour();
@@ -83,7 +109,11 @@
   let replyCount = 0;
   let selectedRating = 0;
   let hasActiveSession = false;
-  let sessionId = "rm_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
+  let sessionId =
+    "rm_" +
+    Date.now().toString(36) +
+    "_" +
+    Math.random().toString(36).slice(2, 6);
 
   const mainNavBtn = document.getElementById("rm-nf-ai-btn");
   const navCore = mainNavBtn ? mainNavBtn.querySelector(".rm-ai-core") : null;
@@ -164,8 +194,8 @@
           currentIdx: currentIdx,
           isManualOverride: isManualOverride,
           chatHistory: chatHistory,
-          replyCount: replyCount
-        })
+          replyCount: replyCount,
+        }),
       );
     } catch (e) {}
   }
@@ -175,9 +205,16 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return false;
       const saved = JSON.parse(raw);
-      if (saved && Array.isArray(saved.chatHistory) && saved.chatHistory.length > 0) {
+      if (
+        saved &&
+        Array.isArray(saved.chatHistory) &&
+        saved.chatHistory.length > 0
+      ) {
         if (saved.sessionId) sessionId = saved.sessionId;
-        currentIdx = saved.currentIdx === 0 || saved.currentIdx === 1 ? saved.currentIdx : getDefaultIndexByHour();
+        currentIdx =
+          saved.currentIdx === 0 || saved.currentIdx === 1
+            ? saved.currentIdx
+            : getDefaultIndexByHour();
         isManualOverride = Boolean(saved.isManualOverride);
         chatHistory = saved.chatHistory;
         replyCount = saved.replyCount || 0;
@@ -189,8 +226,14 @@
   }
 
   function clearSessionLocal() {
-    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-    sessionId = "rm_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (e) {}
+    sessionId =
+      "rm_" +
+      Date.now().toString(36) +
+      "_" +
+      Math.random().toString(36).slice(2, 6);
     chatHistory = [];
     replyCount = 0;
     hasActiveSession = false;
@@ -210,10 +253,17 @@
       const trimmed = line.trim();
       if (!trimmed) return;
       if (/^([-•]|\d+\.)\s+/.test(trimmed)) {
-        if (!inList) { html += "<ul>"; inList = true; }
-        html += "<li>" + escHtml(trimmed.replace(/^([-•]|\d+\.)\s+/, "")) + "</li>";
+        if (!inList) {
+          html += "<ul>";
+          inList = true;
+        }
+        html +=
+          "<li>" + escHtml(trimmed.replace(/^([-•]|\d+\.)\s+/, "")) + "</li>";
       } else {
-        if (inList) { html += "</ul>"; inList = false; }
+        if (inList) {
+          html += "</ul>";
+          inList = false;
+        }
         html += "<p>" + escHtml(trimmed) + "</p>";
       }
     });
@@ -235,7 +285,10 @@
   function addAndSaveMessage(text, isUser, isHtml) {
     const htmlContent = isHtml ? text : formatBotHtml(text);
     renderBubble(isUser ? text : htmlContent, isUser, !isUser);
-    chatHistory.push({ text: isUser ? escHtml(text) : htmlContent, isUser: isUser });
+    chatHistory.push({
+      text: isUser ? escHtml(text) : htmlContent,
+      isUser: isUser,
+    });
     if (isUser) hasActiveSession = true;
     saveSessionToLocal();
   }
@@ -254,7 +307,9 @@
     if (profDesc) profDesc.textContent = ast.persona;
     if (formAstName) formAstName.textContent = ast.name;
     if (profJobs) {
-      profJobs.innerHTML = ast.jobdesk.map((j) => "<li>" + escHtml(j) + "</li>").join("");
+      profJobs.innerHTML = ast.jobdesk
+        .map((j) => "<li>" + escHtml(j) + "</li>")
+        .join("");
     }
 
     selectedRating = 0;
@@ -265,22 +320,27 @@
     if (resetChat) {
       clearSessionLocal();
       if (msgContainer) msgContainer.innerHTML = "";
-      addAndSaveMessage(ast.greet, false, false);
+      addAndSaveMessage(getDynamicGreeting(ast), false, false);
     }
   }
 
   function getPageContext() {
-    const singlePostEl = document.querySelector("#rm-b1-article-body, .post-outer .post-body, article.post .entry-content, #article-content");
+    const singlePostEl = document.querySelector(
+      "#rm-b1-article-body, .post-outer .post-body, article.post .entry-content, #article-content",
+    );
     const isArticlePage = Boolean(singlePostEl);
     let text = "";
     if (singlePostEl) {
-      text = singlePostEl.innerText.replace(/\s+/g, " ").trim().substring(0, 3200);
+      text = singlePostEl.innerText
+        .replace(/\s+/g, " ")
+        .trim()
+        .substring(0, 3200);
     }
     return {
       isArticlePage: isArticlePage,
       pageUrl: window.location.href,
       pageTitle: document.title,
-      pageContent: text
+      pageContent: text,
     };
   }
 
@@ -291,7 +351,14 @@
 
     const ast = ASSISTANTS[currentIdx] || ASSISTANTS[1];
     const now = new Date();
-    const dateStr = now.toLocaleString("id-ID", { day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }) + " WIB";
+    const dateStr =
+      now.toLocaleString("id-ID", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      }) + " WIB";
 
     const sheet = document.createElement("div");
     sheet.id = "rm-chat-pdf-sheet";
@@ -300,19 +367,41 @@
     const msgsHtml = chatHistory
       .map(function (item) {
         const cls = item.isUser ? "is-user" : "is-bot";
-        const sender = item.isUser ? "Anda" : ast.name + " (" + ast.shortRole + ")";
+        const sender = item.isUser
+          ? "Anda"
+          : ast.name + " (" + ast.shortRole + ")";
         const body = item.isUser ? "<p>" + item.text + "</p>" : item.text;
-        return "<div class='rm-cpdf-msg " + cls + "'><div class='rm-cpdf-sender'>" + escHtml(sender) + "</div>" + body + "</div>";
+        return (
+          "<div class='rm-cpdf-msg " +
+          cls +
+          "'><div class='rm-cpdf-sender'>" +
+          escHtml(sender) +
+          "</div>" +
+          body +
+          "</div>"
+        );
       })
       .join("");
 
     sheet.innerHTML =
       "<div class='rm-cpdf-header'>" +
       "<h1>Transkrip Percakapan Asisten AI RADAMERTA</h1>" +
-      "<div class='rm-cpdf-meta'>Asisten: " + escHtml(ast.name) + " — " + escHtml(ast.fullRole) +
-      "<br/>Tanggal Unduh: " + escHtml(dateStr) +
-      "<br/>Halaman: " + escHtml(window.location.href) + "</div></div>" +
-      "<div>" + msgsHtml + "</div>";
+      "<div class='rm-cpdf-meta'>" +
+      "<div class='rm-cpdf-meta-row'>Asisten: " +
+      escHtml(ast.name) +
+      " &#8212; " +
+      escHtml(ast.fullRole) +
+      "</div>" +
+      "<div class='rm-cpdf-meta-row'>Tanggal Unduh: " +
+      escHtml(dateStr) +
+      "</div>" +
+      "<div class='rm-cpdf-meta-row'>Halaman: " +
+      escHtml(window.location.href) +
+      "</div>" +
+      "</div></div>" +
+      "<div class='rm-cpdf-list'>" +
+      msgsHtml +
+      "</div>";
 
     document.body.appendChild(sheet);
     document.body.classList.add("rm-printing-chat-pdf");
@@ -368,20 +457,35 @@
   }
 
   if (mainNavBtn) {
-    mainNavBtn.addEventListener("click", function (e) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      if (chatBox.classList.contains("active")) minimizeChat();
-      else openChat();
-    }, true);
+    mainNavBtn.addEventListener(
+      "click",
+      function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (chatBox.classList.contains("active")) minimizeChat();
+        else openChat();
+      },
+      true,
+    );
   }
 
-  if (minBtn) minBtn.addEventListener("click", (e) => { e.stopPropagation(); minimizeChat(); });
-  if (savePdfBtn) savePdfBtn.addEventListener("click", (e) => { e.stopPropagation(); exportChatToPdf(); });
+  if (minBtn)
+    minBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      minimizeChat();
+    });
+  if (savePdfBtn)
+    savePdfBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      exportChatToPdf();
+    });
 
   document.addEventListener("click", function (e) {
     if (!chatBox.classList.contains("active")) return;
-    if (!chatBox.contains(e.target) && (!mainNavBtn || !mainNavBtn.contains(e.target))) {
+    if (
+      !chatBox.contains(e.target) &&
+      (!mainNavBtn || !mainNavBtn.contains(e.target))
+    ) {
       minimizeChat();
     }
   });
@@ -392,26 +496,29 @@
       if (profileView) profileView.classList.remove("active");
       if (chatView) chatView.style.display = "flex";
       const oldConfirm = document.getElementById("rdmConfirmBox");
-      if (oldConfirm) { oldConfirm.remove(); return; }
+      if (oldConfirm) {
+        oldConfirm.remove();
+        return;
+      }
 
       const confirmDiv = document.createElement("div");
       confirmDiv.id = "rdmConfirmBox";
       confirmDiv.className = "rdm-close-confirm";
       confirmDiv.innerHTML =
-        "<div><strong>Akhiri percakapan?</strong> Simpan riwayat, unduh PDF percakapan, atau beri rating asisten:</div>" +
+        "<div>Terimakasih sudah berkunjung hari ini, penilaian Anda berharga untuk pengembangan saya.</div>" +
         "<div class='rdm-confirm-btns'>" +
-        "<button type='button' class='rdm-btn-sm rdm-btn-save' id='rdmYesSave'>Ya, simpan</button>" +
-        "<button type='button' class='rdm-btn-sm rdm-btn-save' id='rdmConfirmPdf'>Unduh PDF</button>" +
-        "<button type='button' class='rdm-btn-sm rdm-btn-clear' id='rdmNoClear'>Tidak, akhiri</button>" +
         "<button type='button' class='rdm-btn-sm rdm-btn-rate' id='rdmGoRate'>&#9733; Rating</button>" +
-        "</div>" +
-        "<div class='rdm-confirm-note'>Chat tersimpan di <em>Local Storage</em> browser dan terhapus bila cache/data situs dibersihkan.</div>";
+        "<button type='button' class='rdm-btn-sm rdm-btn-clear' id='rdmNoClear'>Keluar</button>" +
+        "</div>";
       msgContainer.appendChild(confirmDiv);
       msgContainer.scrollTop = msgContainer.scrollHeight;
 
-      document.getElementById("rdmYesSave").addEventListener("click", (ev) => { ev.stopPropagation(); confirmDiv.remove(); saveSessionToLocal(); minimizeChat(); });
-      document.getElementById("rdmConfirmPdf").addEventListener("click", (ev) => { ev.stopPropagation(); confirmDiv.remove(); exportChatToPdf(); });
-      document.getElementById("rdmNoClear").addEventListener("click", (ev) => { ev.stopPropagation(); confirmDiv.remove(); updateAssistantUI(true); minimizeChat(); });
+      document.getElementById("rdmNoClear").addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        confirmDiv.remove();
+        updateAssistantUI(true);
+        minimizeChat();
+      });
       document.getElementById("rdmGoRate").addEventListener("click", (ev) => {
         ev.stopPropagation();
         confirmDiv.remove();
@@ -460,30 +567,56 @@
 
   // Geser Jendela (Desktop)
   if (aiHeader) {
-    let startX = 0, startY = 0, initLeft = 0, initTop = 0, dragging = false;
+    let startX = 0,
+      startY = 0,
+      initLeft = 0,
+      initTop = 0,
+      dragging = false;
     aiHeader.addEventListener("pointerdown", function (e) {
-      if (window.innerWidth <= 767 || e.target.closest(".rdm-ai-actions") || e.target.closest("#rdmProfileTrigger")) return;
+      if (
+        window.innerWidth <= 767 ||
+        e.target.closest(".rdm-ai-actions") ||
+        e.target.closest("#rdmProfileTrigger")
+      )
+        return;
       const rect = chatBox.getBoundingClientRect();
       chatBox.style.left = rect.left + "px";
       chatBox.style.top = rect.top + "px";
       chatBox.style.right = "auto";
       chatBox.style.bottom = "auto";
-      startX = e.clientX; startY = e.clientY; initLeft = rect.left; initTop = rect.top;
-      dragging = true; isDraggingFlag = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      initLeft = rect.left;
+      initTop = rect.top;
+      dragging = true;
+      isDraggingFlag = false;
       aiHeader.setPointerCapture(e.pointerId);
     });
     aiHeader.addEventListener("pointermove", function (e) {
       if (!dragging) return;
-      const dx = e.clientX - startX, dy = e.clientY - startY;
+      const dx = e.clientX - startX,
+        dy = e.clientY - startY;
       if (Math.abs(dx) > 4 || Math.abs(dy) > 4) isDraggingFlag = true;
-      chatBox.style.left = Math.min(Math.max(0, initLeft + dx), Math.max(0, window.innerWidth - chatBox.offsetWidth)) + "px";
-      chatBox.style.top = Math.min(Math.max(0, initTop + dy), Math.max(0, window.innerHeight - chatBox.offsetHeight)) + "px";
+      chatBox.style.left =
+        Math.min(
+          Math.max(0, initLeft + dx),
+          Math.max(0, window.innerWidth - chatBox.offsetWidth),
+        ) + "px";
+      chatBox.style.top =
+        Math.min(
+          Math.max(0, initTop + dy),
+          Math.max(0, window.innerHeight - chatBox.offsetHeight),
+        ) + "px";
     });
     const stopDrag = (e) => {
       if (!dragging) return;
       dragging = false;
-      try { aiHeader.releasePointerCapture(e.pointerId); } catch (err) {}
-      setTimeout(() => { isDraggingFlag = false; }, 100);
+      try {
+        aiHeader.releasePointerCapture(e.pointerId);
+      } catch (err) {}
+      setTimeout(() => {
+        isDraggingFlag = false;
+      }, 100);
     };
     aiHeader.addEventListener("pointerup", stopDrag);
     aiHeader.addEventListener("pointercancel", stopDrag);
@@ -491,27 +624,47 @@
 
   // Resize Jendela (Desktop)
   if (resizeHandle) {
-    let rStartX = 0, rStartY = 0, rInitW = 0, rInitH = 0, resizing = false;
+    let rStartX = 0,
+      rStartY = 0,
+      rInitW = 0,
+      rInitH = 0,
+      resizing = false;
     resizeHandle.addEventListener("pointerdown", function (e) {
       if (window.innerWidth <= 767) return;
-      e.preventDefault(); e.stopPropagation();
+      e.preventDefault();
+      e.stopPropagation();
       const rect = chatBox.getBoundingClientRect();
-      chatBox.style.left = rect.left + "px"; chatBox.style.top = rect.top + "px";
-      chatBox.style.right = "auto"; chatBox.style.bottom = "auto";
-      rStartX = e.clientX; rStartY = e.clientY; rInitW = rect.width; rInitH = rect.height;
+      chatBox.style.left = rect.left + "px";
+      chatBox.style.top = rect.top + "px";
+      chatBox.style.right = "auto";
+      chatBox.style.bottom = "auto";
+      rStartX = e.clientX;
+      rStartY = e.clientY;
+      rInitW = rect.width;
+      rInitH = rect.height;
       resizing = true;
       resizeHandle.setPointerCapture(e.pointerId);
     });
     resizeHandle.addEventListener("pointermove", function (e) {
       if (!resizing) return;
       const rect = chatBox.getBoundingClientRect();
-      chatBox.style.width = Math.min(Math.max(285, rInitW + (e.clientX - rStartX)), window.innerWidth - rect.left - 6) + "px";
-      chatBox.style.height = Math.min(Math.max(350, rInitH + (e.clientY - rStartY)), window.innerHeight - rect.top - 6) + "px";
+      chatBox.style.width =
+        Math.min(
+          Math.max(285, rInitW + (e.clientX - rStartX)),
+          window.innerWidth - rect.left - 6,
+        ) + "px";
+      chatBox.style.height =
+        Math.min(
+          Math.max(350, rInitH + (e.clientY - rStartY)),
+          window.innerHeight - rect.top - 6,
+        ) + "px";
     });
     const stopResize = (e) => {
       if (!resizing) return;
       resizing = false;
-      try { resizeHandle.releasePointerCapture(e.pointerId); } catch (err) {}
+      try {
+        resizeHandle.releasePointerCapture(e.pointerId);
+      } catch (err) {}
     };
     resizeHandle.addEventListener("pointerup", stopResize);
     resizeHandle.addEventListener("pointercancel", stopResize);
@@ -524,7 +677,12 @@
     btn.addEventListener("click", function (e) {
       e.stopPropagation();
       selectedRating = parseInt(this.getAttribute("data-val"), 10);
-      starBtns.forEach((s) => s.classList.toggle("active", parseInt(s.getAttribute("data-val"), 10) <= selectedRating));
+      starBtns.forEach((s) =>
+        s.classList.toggle(
+          "active",
+          parseInt(s.getAttribute("data-val"), 10) <= selectedRating,
+        ),
+      );
     });
   });
 
@@ -546,18 +704,23 @@
             sessionId: sessionId,
             assistantName: ast.name,
             rating: selectedRating,
-            visitorName: (visitorNameInput?.value || "").trim() || "Pembaca Radamerta",
+            visitorName:
+              (visitorNameInput?.value || "").trim() || "Pembaca Radamerta",
             comment: (commentInput?.value || "").trim(),
-            pageUrl: window.location.href
-          })
-          
+            pageUrl: window.location.href,
+          }),
         });
         const data = await res.json();
         if (data.success && data.stats) {
           totalScoreBadge.textContent = data.stats.average + " / 5.0";
           totalScoreBadge.classList.add("show");
           if (commentInput) commentInput.value = "";
-          if (data.stats.reviews && data.stats.reviews.length > 0 && reviewsList && reviewsWrap) {
+          if (
+            data.stats.reviews &&
+            data.stats.reviews.length > 0 &&
+            reviewsList &&
+            reviewsWrap
+          ) {
             reviewsList.innerHTML = data.stats.reviews
               .map(
                 (rev) =>
@@ -567,7 +730,7 @@
                   escHtml(rev.rating) +
                   "</span></div><div class='rdm-rev-text'>" +
                   escHtml(rev.comment) +
-                  "</div></div>"
+                  "</div></div>",
               )
               .join("");
             reviewsWrap.classList.add("show");
@@ -579,7 +742,8 @@
           const thankYouMsg = `Terima kasih banyak atas penilaian bintang ${selectedRating} untuk ${ast.name}! Salam sehat dan semoga sukses selalu.`;
           addAndSaveMessage(thankYouMsg, false, false);
         } else {
-          submitRateBtn.textContent = data.error || "Gagal menyimpan penilaian.";
+          submitRateBtn.textContent =
+            data.error || "Gagal menyimpan penilaian.";
         }
       } catch (err) {
         submitRateBtn.textContent = "Gagal terhubung ke server.";
@@ -591,7 +755,7 @@
     });
   }
 
-    // Pengiriman Chat dengan Alur Sapaan Terkontrol & Cooldown 4 Detik
+  // Pengiriman Chat dengan Alur Sapaan Terkontrol & Cooldown 4 Detik
   const sendBtn = document.getElementById("rdmAiSend");
   const COOLDOWN_MS = 4000;
   let lastSendAt = 0;
@@ -602,7 +766,9 @@
     return (
       "<div class='rdm-typing-wrap'>" +
       "<div class='rdm-typing-dots' aria-hidden='true'><span></span><span></span><span></span></div>" +
-      "<div class='rdm-typing-text'>" + escHtml(messageText) + "</div>" +
+      "<div class='rdm-typing-text'>" +
+      escHtml(messageText) +
+      "</div>" +
       "</div>"
     );
   }
@@ -666,18 +832,19 @@
 
       const ast = ASSISTANTS[currentIdx] || ASSISTANTS[1];
       const ctx = getPageContext();
-      const liveTime = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) + " WIB";
-      const userQuestionsCount = chatHistory.filter((m) => m.isUser).length;
-
-      // ATURAN 2: Jika ini pertanyaan PERTAMA, kirim sapaan terpisah terlebih dahulu
-      if (userQuestionsCount === 1) {
-        const firstGreeting = `${getTimeGreeting()}! Saya ${ast.name}, asisten kamu di sini. Pertanyaanmu sedang saya pelajari dan siapkan jawabannya ya...`;
-        addAndSaveMessage(firstGreeting, false, false);
-      }
+      const liveTime =
+        new Date().toLocaleTimeString("id-ID", {
+          hour: "2-digit",
+          minute: "2-digit",
+        }) + " WIB";
 
       // Animasi Loading Berpikir
       const loadingText = `${ast.name} sedang menelaah materi di Radamerta...`;
-      const statusBubble = renderBubble(buildLoadingHtml(loadingText), false, true);
+      const statusBubble = renderBubble(
+        buildLoadingHtml(loadingText),
+        false,
+        true,
+      );
 
       const payloadBase = {
         action: "chat",
@@ -686,28 +853,36 @@
         message: text,
         personaName: ast.name,
         personaRole: ast.fullRole,
-        personaPrompt: ast.persona,
+        personaPrompt:
+          ast.persona +
+          " Jawab langsung sesuai pertanyaan atau instruksi pengguna tanpa salam pembuka, tanpa menyebut jam/waktu, dan tanpa basa-basi.",
         liveTime: liveTime,
         isArticlePage: ctx.isArticlePage,
         pageUrl: ctx.pageUrl,
         pageTitle: ctx.pageTitle,
-        pageContent: ctx.pageContent
+        pageContent: ctx.pageContent,
       };
 
       try {
         const fetchStart = Date.now();
         let res = await fetch(GAS_URL, {
           method: "POST",
-          body: JSON.stringify(Object.assign({}, payloadBase, { searchPhase: "internal" }))
+          body: JSON.stringify(
+            Object.assign({}, payloadBase, { searchPhase: "internal" }),
+          ),
         });
         let data = await res.json();
 
         if (data.needExternal) {
-          statusBubble.innerHTML = buildLoadingHtml(`${ast.name} sedang merangkum referensi edukasi tambahan...`);
+          statusBubble.innerHTML = buildLoadingHtml(
+            `${ast.name} sedang merangkum referensi edukasi tambahan...`,
+          );
           msgContainer.scrollTop = msgContainer.scrollHeight;
           res = await fetch(GAS_URL, {
             method: "POST",
-            body: JSON.stringify(Object.assign({}, payloadBase, { searchPhase: "external" }))
+            body: JSON.stringify(
+              Object.assign({}, payloadBase, { searchPhase: "external" }),
+            ),
           });
           data = await res.json();
         }
@@ -721,17 +896,22 @@
           replyCount += 1;
           let finalHtml = formatBotHtml(data.reply);
           if (replyCount >= 2 && replyCount <= 3) {
-            finalHtml += "<p style='font-size:11.5px;opacity:0.85;margin-top:8px;'><em>Merasa terbantu? Klik foto profil " + escHtml(ast.name) + " di atas untuk memberi rating bintang 1–5 ya.</em></p>";
+            finalHtml +=
+              "<p style='font-size:11.5px;opacity:0.85;margin-top:8px;'><em>Merasa terbantu? Klik foto profil " +
+              escHtml(ast.name) +
+              " di atas untuk memberi rating bintang 1–5 ya.</em></p>";
             if (profileDot) profileDot.classList.add("show");
           }
           statusBubble.innerHTML = finalHtml;
           chatHistory.push({ text: finalHtml, isUser: false });
           saveSessionToLocal();
         } else {
-          statusBubble.textContent = data.error || "Maaf, terjadi gangguan saat menyusun jawaban.";
+          statusBubble.textContent =
+            data.error || "Maaf, terjadi gangguan saat menyusun jawaban.";
         }
       } catch (err) {
-        statusBubble.textContent = "Koneksi ke Asisten Radamerta sedang sibuk. Mohon coba sesaat lagi.";
+        statusBubble.textContent =
+          "Koneksi ke Asisten Radamerta sedang sibuk. Mohon coba sesaat lagi.";
       } finally {
         isAiBusy = false;
         lastSendAt = Date.now();
@@ -744,8 +924,11 @@
   if (loadSessionFromLocal()) {
     updateAssistantUI(false);
     if (msgContainer) msgContainer.innerHTML = "";
-    chatHistory.forEach((item) => renderBubble(item.text, item.isUser, !item.isUser));
-    if (replyCount >= 2 && replyCount <= 3 && profileDot) profileDot.classList.add("show");
+    chatHistory.forEach((item) =>
+      renderBubble(item.text, item.isUser, !item.isUser),
+    );
+    if (replyCount >= 2 && replyCount <= 3 && profileDot)
+      profileDot.classList.add("show");
   } else {
     updateAssistantUI(true);
   }
@@ -760,4 +943,3 @@
     }
   }, 60000);
 })();
-

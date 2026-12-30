@@ -4,7 +4,7 @@ npm-debug.log*
 .npm
 
 # Lokal Environment Files
-appscript/
+assistant/
 license/
 admin-keygen-local.html
 .env
