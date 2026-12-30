@@ -1,2 +1,18 @@
-AppsScript/ 
+# Dependensi & Log Node.js
+node_modules/
+npm-debug.log*
+.npm
+
+# Alat Lokal
+AppScript/
 admin-keygen-local.html
+.env
+*-local.html
+
+# Sampah Sistem Operasi (Windows / macOS)
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Pengaturan Sementara Editor (Opsional)
+.vscode/
