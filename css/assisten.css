@@ -862,6 +862,11 @@ body.rdm-ai-active #rm-btt-float {
   display: none;
 }
 
+@page rm-chat-pdf {
+  size: A4 portrait;
+  margin: 14mm;
+}
+
 @media print {
   html:has(body.rm-printing-chat-pdf),
   body.rm-printing-chat-pdf {

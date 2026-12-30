@@ -55,7 +55,7 @@
 
   <!-- Structured Data Homepage -->
   <b:if cond='data:view.isHomepage'>
-    <script id='rm-schema-org' type='application/ld+json'>//<![CDATA[
+    <script id='rm-schema-org' type='application/ld+json'><![CDATA[
     {
       "@context": "https://schema.org",
       "@graph": [
@@ -82,7 +82,7 @@
         }
       ]
     }
-    //]]></script>
+    ]]></script>
   </b:if>
 
   <!-- Anti-FOUC Tema, Mode & Hash Mode -->
@@ -109,8 +109,8 @@
   <link href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;600;700&amp;display=swap' id='rm-dynamic-font' rel='stylesheet' />
 
   <!-- Stylesheet CDN jsDelivr (Tailwind v3.4.19 sudah ter-compile di radamerta.min.css) -->
-  <link href='https://cdn.jsdelivr.net/gh/radamerta/main@v1.5.1/css/radamerta.min.css' rel='stylesheet' />
-  <link href='https://cdn.jsdelivr.net/gh/radamerta/main@v1.5.1/css/assisten.min.css' rel='stylesheet' />
+  <link href='https://cdn.jsdelivr.net/gh/radamerta/main@v1.6.0/css/radamerta.min.css' rel='stylesheet' />
+  <link href='https://cdn.jsdelivr.net/gh/radamerta/main@v1.6.0/css/assisten.min.css' rel='stylesheet' />
 
   <b:skin><![CDATA[
     /*
@@ -1454,7 +1454,7 @@
   <button aria-label='Status Uji Coba Tema RADAMERTA' class='rm-trial-pill hidden' id='rm-trial-pill' title='Lihat Status Lisensi Tema RADAMERTA' type='button'>
     <span aria-hidden='true' class='rm-trial-dot'></span>
     <span class='text-[11px] font-semibold'>Uji Coba</span>
-    <span class='rm-mono-locked font-bold' id='rm-trial-countdown'>02:00</span>
+    <span class='rm-mono-locked font-bold' id='rm-trial-countdown'>09:00</span>
   </button>
 
   <div aria-labelledby='rm-lic-title' aria-modal='true' class='rm-license-lock-backdrop hidden fixed inset-0 flex items-center justify-center p-3.5 sm:p-4' id='rm-license-lock-modal' role='dialog'>
@@ -1464,7 +1464,7 @@
         <button class='hidden rounded-xl px-3 py-1 text-xs font-semibold bg-white/10 text-white hover:bg-white/20 transition shrink-0' id='rm-license-close-btn' type='button'>Tutup</button>
       </div>
       <div class='p-5 space-y-4'>
-        <p class='text-xs sm:text-sm text-slate-300 leading-relaxed' id='rm-lic-subtitle'>Masa uji coba 2 menit telah berakhir.</p>
+        <p class='text-xs sm:text-sm text-slate-300 leading-relaxed' id='rm-lic-subtitle'>Masa uji coba 9 menit telah berakhir.</p>
         <div class='rm-license-info-box rounded-2xl p-3.5 space-y-2.5'>
           <div class='flex items-center justify-between gap-2 text-xs'>
             <span class='text-slate-400'>Blog ID Terdeteksi</span>
@@ -1661,7 +1661,7 @@
       </div>
 
       <div class='rdm-note-card'>
-        <strong>Penyimpanan Lokal:</strong> Riwayat percakapan disimpan secara lokal di browser Anda (<em>Local Storage</em>) agar tetap ada saat berpindah halaman, dan otomatis terhapus ketika cache/data situs dibersihkan atau saat memilih <em>Tidak, akhiri</em>.
+        <strong>Penyimpanan Lokal:</strong> Riwayat percakapan disimpan secara lokal di browser Anda (<em>Local Storage</em>) agar tetap ada saat berpindah halaman, dan otomatis terhapus ketika cache/data situs dibersihkan atau saat memilih <em>Keluar</em>.
       </div>
 
       <div class='rdm-prof-card' id='rdmRatingSection'>
@@ -1692,7 +1692,7 @@
   </div>
 
   <!-- [SCRIPT UTAMA CDN JSDELIVR] -->
-  <script defer='defer' src='https://cdn.jsdelivr.net/gh/radamerta/main@v1.5.1/js/assisten.min.js'></script>
-  <script defer='defer' src='https://cdn.jsdelivr.net/gh/radamerta/main@v1.5.1/js/radamerta.min.js'></script>
+  <script defer='defer' src='https://cdn.jsdelivr.net/gh/radamerta/main@v1.6.0/js/assisten.min.js'></script>
+  <script defer='defer' src='https://cdn.jsdelivr.net/gh/radamerta/main@v1.6.0/js/radamerta.min.js'></script>
 </body>
 </html>
